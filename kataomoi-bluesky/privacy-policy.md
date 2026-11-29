@@ -7,7 +7,7 @@ image: /assets/og/kataomoi-bluesky-privacy.jpg
 
 # 片思いチェッカー for Bluesky プライバシーポリシー
 
-最終更新日: 2026年11月27日
+最終更新日: 2026年11月29日
 
 本アプリの開発者（以下「私たち」）は、Android アプリ「片思いチェッカー for Bluesky」（以下「本アプリ」）における利用者の情報の取り扱いについて、以下のとおり定めます。
 
@@ -50,7 +50,7 @@ Bluesky のサーバーに送った情報は、そのサーバーの運営者の
 共有ボタンを押したときは、人数（ヒストリーの画面ではグラフ）を描いた画像と文章を端末の中で作り、利用者が選んだアプリに渡します。画像には表示名・アイコン・ハンドルは入りません。私たちに送られることはありません。
 
 ## 4. 通知（デイリーレポート・リマインド）
-- **デイリーレポート**: オンにしている間、1日に1回バックグラウンドで Bluesky のサーバーと通信してフォロワーの一覧を取得し、前回と比べて、新しくフォローした人数とフォローを解除した人数を通知します。比べるために、前回のフォロワーの ID を端末に保存します。設定画面からいつでもオフにでき、オフにすると保存した前回のフォロワーを消します
+- **デイリーレポート**: オンにしている間、1日に1回バックグラウンドで Bluesky のサーバーと通信してフォロワーとフォローの一覧を取得し、前回と比べて、新しくフォローした人数とフォローを解除した人数を通知します。その日の人数は、日ごとの人数の記録（ヒストリー）にも残します。比べるために、前回のフォロワーの ID を端末に保存します。設定画面からいつでもオフにでき、オフにすると保存した前回のフォロワーを消します
 - **リマインド**: しばらく本アプリを開いていないときに、フォロワーのチェックをおすすめする通知です。通信は行いません
 
 どちらの通知も端末の中で作ります。通知の内容を私たちや第三者に送ることはありません。通知は端末の設定から種類ごとにオフにできます。
@@ -105,7 +105,7 @@ AdMob は、広告の配信、広告の効果の測定、不正の防止など�
 
 # Follower Checker for Bluesky Privacy Policy
 
-Last updated: November 27, 2026
+Last updated: November 29, 2026
 
 The developer of the Android app "Follower Checker for Bluesky" (the "App", "we") explains below how the App handles user information.
 
@@ -148,7 +148,7 @@ Tapping a person's avatar in a list opens their profile on the Bluesky website (
 When you tap the share button, the App creates an image of your counts (or of the chart on the History screen) and a short text on your device, and passes them to the app you choose. The image does not include your display name, avatar or handle. Nothing is sent to us.
 
 ## 4. Notifications (daily report and reminders)
-- **Daily report**: while it is turned on, the App connects to Bluesky servers once a day in the background to retrieve your followers, compares them with the previous ones, and notifies you how many people newly followed you and how many unfollowed you. To make the comparison, the App saves the IDs of your previous followers on your device. You can turn it off at any time in the App's settings; turning it off deletes the saved previous followers
+- **Daily report**: while it is turned on, the App connects to Bluesky servers once a day in the background to retrieve your followers and follows, compares them with the previous ones, and notifies you how many people newly followed you and how many unfollowed you. That day's numbers are also added to your daily records (history). To make the comparison, the App saves the IDs of your previous followers on your device. You can turn it off at any time in the App's settings; turning it off deletes the saved previous followers
 - **Reminders**: a notification suggesting you check your followers when you haven't opened the App for a while. It does not involve any communication
 
 Both notifications are created on your device. Their contents are never sent to us or to any third party. You can turn off each type of notification in your device settings.
