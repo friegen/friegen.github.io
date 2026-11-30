@@ -20,7 +20,7 @@ image: /assets/og/kataomoi-bluesky-privacy.jpg
 - ログインしたアカウントのプロフィール（表示名、アイコンの画像の URL）
 - フォローしている人・フォロワーの一覧（ハンドル、表示名、自己紹介、アイコンの画像の URL など、Bluesky で公開されている情報）
 - ブロックしている人・ミュートしている人の一覧（ハンドル、表示名など）
-- 日ごとの人数の記録（フォロー数・フォロワー数・片思い／両思い／片思われの人数と、前の日と比べた増減。ヒストリーの表示に使います）
+- 日ごとの人数の記録（フォロー数・フォロワー数・片思い／両思い／片思われの人数と、それより前の日と比べた増減。ヒストリーの表示に使います）
 - ログインするサーバー、データがあるサーバー（PDS）のアドレス
 - アプリの設定（ダークモード、デイリーレポートのオン／オフなど）
 
@@ -30,7 +30,7 @@ image: /assets/og/kataomoi-bluesky-privacy.jpg
 上記の情報は、利用者の端末の中（本アプリ専用の領域）に保存します。
 
 - パスワードと認証用のトークンは、端末の Android キーストアの鍵で暗号化して保存します。この鍵は端末の外に出ないため、保存したパスワードを端末の外で読むことはできません
-- フォロー・フォロワーの一覧は、次にアプリを開いたときにすぐ表示するため、前の日と比べて新しくフォローした人・フォローを解除した人などを表示するため（前の日の一覧も保存します）、またデイリーレポートで前回と比べるために保存します
+- フォロー・フォロワーの一覧は、次にアプリを開いたときにすぐ表示するため、新しくフォローしてくれた人・フォローを解除した人などを表示するため（比べる相手として、それより前の日の一覧も保存します）、またデイリーレポートで前回と比べるために保存します
 - 日ごとの人数の記録は、ヒストリーを表示するために保存します（人の一覧は含みません）
 - ブロック・ミュートしている人の一覧は、表示のために一時的に使うだけで、端末に保存しません
 
@@ -118,7 +118,7 @@ The App handles the following information:
 - The profile of the account you signed in with (display name and avatar image URL)
 - The lists of people you follow and your followers (handles, display names, bios, avatar image URLs, and other information that is public on Bluesky)
 - The lists of people you block and mute (handles, display names, and so on)
-- Daily records of your numbers (follows, followers, the numbers in each list, and the changes from the previous day), used to show your history
+- Daily records of your numbers (follows, followers, the numbers in each list, and the changes since an earlier day), used to show your history
 - The addresses of the server you sign in to and the server that hosts your data (PDS)
 - App settings (dark mode, whether the daily report is on, and so on)
 
@@ -128,7 +128,7 @@ We recommend using an "App Password", which you can create in Bluesky's settings
 The information above is stored on your device, in storage that only the App can access.
 
 - Your password and authentication tokens are encrypted with a key in your device's Android Keystore. This key never leaves your device, so the saved password cannot be read outside your device
-- The lists of follows and followers are saved so that they can be shown immediately the next time you open the App, so that the App can show who newly followed or unfollowed you compared with the previous day (the previous day's lists are also saved), and so that the daily report can compare them with the previous ones
+- The lists of follows and followers are saved so that they can be shown immediately the next time you open the App, so that the App can show who newly followed or unfollowed you (an earlier day's lists are also saved for comparison), and so that the daily report can compare them with the previous ones
 - Daily records of your numbers are saved to show your history (they do not include lists of people)
 - The lists of people you block and mute are used only for display and are not saved on your device
 
