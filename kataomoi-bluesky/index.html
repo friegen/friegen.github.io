@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<!--
+  片思いチェッカー for Bluesky の紹介ページ（https://friegen.github.io/kataomoi-bluesky/）。手書き（Jekyll の枠は使わず、このファイルだけで完結）。
+  アプリの共有の文章にこの URL が付く（b_kataomoi の R.string.share_url）。URL を変えない。
+  日本語と英語を両方書いておき、ブラウザの言語（または右上の切り替え）で片方だけを表示する（トップページと同じ仕組み。選んだ言語は friegen-lang に覚える）。
+  スクリーンショットは assets/（*_ja.webp / *_en.webp。架空のアカウントのデータで撮ったもの）。iOS 版が出たら App Store のボタンを足す。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>片思いチェッカー for Bluesky — 片思い・両思い・片思われをチェック / Follower Checker for Bluesky</title>
+<meta name="description" content="Bluesky のフォロー・フォロワーを見比べて、片思い・両思い・片思われをひと目でチェック。フォローを解除した人やフォロワーの増減もわかる無料アプリ。See who follows you back on Bluesky, who unfollowed you, and how your followers change.">
+<meta name="theme-color" content="#1185FE">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://friegen.github.io/kataomoi-bluesky/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="friegen">
+<meta property="og:title" content="片思いチェッカー for Bluesky">
+<meta property="og:description" content="Bluesky の片思い・両思い・片思われをチェック。フォローを解除した人やフォロワーの増減もわかる無料アプリ。See who follows you back on Bluesky.">
+<meta property="og:url" content="https://friegen.github.io/kataomoi-bluesky/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://friegen.github.io/kataomoi-bluesky/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="片思いチェッカー for Bluesky — 片思い・両思い・片思われをチェック">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://friegen.github.io/kataomoi-bluesky/assets/og.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/apps/kataomoi-bluesky.png">
+<link rel="apple-touch-icon" href="/assets/apps/kataomoi-bluesky.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"片思いチェッカー for Bluesky","alternateName":"Follower Checker for Bluesky","description":"Bluesky のフォロー・フォロワーを見比べて、片思い・両思い・片思われをチェックできる無料アプリ","operatingSystem":"Android 9+","applicationCategory":"SocialNetworkingApplication","inLanguage":["ja","en"],"url":"https://friegen.github.io/kataomoi-bluesky/","image":"https://friegen.github.io/kataomoi-bluesky/assets/og.jpg","installUrl":"https://play.google.com/store/apps/details?id=xyz.frigen.bsky.kataomoi","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"friegen","url":"https://friegen.github.io/"}}</script>
+<script>
+  // 表示する言語を決める（選んだことがあればそれ、なければブラウザの言語。日本語以外は英語）
+  (function () {
+    var lang = null;
+    try { lang = localStorage.getItem("friegen-lang"); } catch (err) {}
+    if (lang !== "ja" && lang !== "en") {
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || "ja";
+      lang = String(l).toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
+    }
+    document.documentElement.lang = lang;
+    document.documentElement.classList.add("js");
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f5f8fd;
+    --surface: #ffffff;
+    --text: #13171c;
+    --muted: #5b626b;
+    --line: rgba(17, 60, 120, 0.12);
+    --brand: #0b6fdc;
+    --brand-soft: #e7f1ff;
+    --hero-a: #58b9fe;
+    --hero-b: #0f7dff;
+    --shadow: 0 24px 60px rgba(10, 50, 110, 0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1318;
+      --surface: #181d24;
+      --text: #e8ecf1;
+      --muted: #a1a9b3;
+      --line: rgba(255, 255, 255, 0.10);
+      --brand: #5cb4ff;
+      --brand-soft: #16263a;
+      --hero-a: #1f5fae;
+      --hero-b: #0a3f8a;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+    line-height: 1.75; overflow-x: hidden;
+  }
+  /* 表示していない方の言語を隠す */
+  html[lang="ja"] [lang="en"]:not(html):not(button), html[lang="en"] [lang="ja"]:not(html):not(button) { display: none !important; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--brand); }
+  .wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+
+  .site-header { position: absolute; inset: 0 0 auto 0; z-index: 2; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; min-width: 0; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; flex: none; }
+  .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lang-switch { display: flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); flex: none; visibility: hidden; }
+  .js .lang-switch { visibility: visible; }
+  .lang-switch button { border: 0; background: transparent; color: #fff; font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+  html[lang="ja"] .lang-switch [data-lang="ja"], html[lang="en"] .lang-switch [data-lang="en"] { background: #fff; color: #0b5fc4; }
+
+  /* 上の大きな部分（ストアの画像と同じ青のグラデーション） */
+  .hero { position: relative; color: #fff; background: linear-gradient(225deg, var(--hero-b), var(--hero-a)); overflow: hidden; padding: 84px 0 0; }
+  .hero::before, .hero::after {
+    content: ""; position: absolute; width: 520px; height: 480px; opacity: .12; background: #fff;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M16 29S1 19.5 1 9.5A7.5 7.5 0 0 1 16 6a7.5 7.5 0 0 1 15 3.5C31 19.5 16 29 16 29z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M16 29S1 19.5 1 9.5A7.5 7.5 0 0 1 16 6a7.5 7.5 0 0 1 15 3.5C31 19.5 16 29 16 29z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .hero::before { left: -180px; top: 60px; transform: rotate(12deg); }
+  .hero::after { right: -200px; top: -40px; transform: rotate(-10deg); }
+  .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: end; }
+  .hero-text { padding-bottom: 64px; }
+  .eyebrow { margin: 0 0 6px; font-weight: 700; letter-spacing: .04em; opacity: .9; }
+  .hero h1 { margin: 0; font-size: clamp(32px, 6vw, 54px); line-height: 1.2; letter-spacing: .01em; }
+  .hero h1 small { display: block; font-size: .45em; font-weight: 700; opacity: .85; margin-top: 8px; letter-spacing: .02em; }
+  .lead { font-size: clamp(16px, 2.2vw, 19px); margin: 22px 0 26px; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #0b5fc4; text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0, 40, 110, .25); }
+  .cta svg { width: 20px; height: 20px; fill: currentColor; }
+  .meta { margin: 14px 0 0; font-size: 13px; opacity: .85; }
+  .hero-shots { position: relative; height: 520px; }
+  .phone { border-radius: 30px; border: 8px solid #e8f2ff; background: #e8f2ff; overflow: hidden; box-shadow: var(--shadow); }
+  .phone img { border-radius: 22px; }
+  .hero-shots .phone { position: absolute; width: 250px; }
+  .hero-shots .back { right: 200px; top: 70px; transform: rotate(-6deg); opacity: .96; }
+  .hero-shots .front { right: 10px; top: 20px; }
+
+  section { padding: 72px 0; }
+  .intro p { max-width: 760px; margin: 0 auto; font-size: 17px; text-align: center; }
+  .section-title { text-align: center; font-size: clamp(24px, 4vw, 32px); margin: 0 0 40px; }
+
+  .feature { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; margin-bottom: 72px; }
+  .feature:nth-of-type(even) { grid-template-columns: 300px 1fr; }
+  .feature:nth-of-type(even) .feature-text { order: 2; }
+  .feature h3 { font-size: clamp(20px, 3vw, 26px); margin: 0 0 12px; line-height: 1.4; }
+  .feature p { margin: 0 0 10px; color: var(--muted); }
+  .feature ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+  .num { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-weight: 700; margin-bottom: 10px; }
+  .feature .phone { width: 100%; max-width: 300px; margin-inline: auto; }
+
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+  .more li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; }
+  .more b { display: block; margin-bottom: 4px; }
+  .more span { color: var(--muted); font-size: 14px; }
+
+  .safety { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .safety .wrap { max-width: 760px; }
+  .safety ul { color: var(--muted); padding-left: 1.2em; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; }
+
+  .bottom-cta { text-align: center; }
+  .bottom-cta .cta { background: linear-gradient(225deg, #0f7dff, #58b9fe); color: #fff; }
+  footer { padding: 32px 0 48px; text-align: center; color: var(--muted); font-size: 13px; }
+  footer a { color: inherit; }
+
+  /* スクロールで表示（JavaScript が動かないときは最初から見える） */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.shown { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 820px) {
+    .hero { padding-top: 76px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 8px; }
+    .hero-text { padding-bottom: 8px; text-align: center; }
+    .hero-shots { height: 420px; }
+    .hero-shots .phone { width: 200px; }
+    .hero-shots .front { right: calc(50% - 190px); top: 30px; }
+    .hero-shots .back { right: calc(50% - 10px); top: 70px; }
+    section { padding: 56px 0; }
+    .feature, .feature:nth-of-type(even) { grid-template-columns: 1fr; gap: 24px; margin-bottom: 56px; }
+    .feature:nth-of-type(even) .feature-text { order: 0; }
+    .feature .phone { max-width: 250px; }
+    .intro p { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/kataomoi-bluesky/"><img src="/assets/apps/kataomoi-bluesky.png" width="32" height="32" alt=""><span lang="ja">片思いチェッカー for Bluesky</span><span lang="en">Follower Checker for Bluesky</span></a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="ja" lang="ja">日本語</button>
+      <button type="button" data-lang="en" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow"><span lang="ja">Bluesky のフォロー整理に</span><span lang="en">Tidy up your Bluesky follows</span></p>
+        <h1><span lang="ja">片思いチェッカー<small>for Bluesky</small></span><span lang="en">Follower Checker<small>for Bluesky</small></span></h1>
+        <p class="lead">
+          <span lang="ja">フォローとフォロワーを見比べて、片思い・両思い・片思われをひと目でチェック。フォローを解除した人やフォロワーの増減もわかります。</span>
+          <span lang="en">Compare your follows and followers to see who follows you back at a glance. Find out who unfollowed you and how your followers change over time.</span>
+        </p>
+        <a class="cta" href="https://play.google.com/store/apps/details?id=xyz.frigen.bsky.kataomoi" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span lang="ja">Google Play で入手</span><span lang="en">Get it on Google Play</span></a>
+        <p class="meta"><span lang="ja">無料・Android 9 以上・日本語／英語</span><span lang="en">Free · Android 9+ · English / Japanese</span></p>
+      </div>
+      <div class="hero-shots" aria-hidden="true">
+        <div class="phone back">
+          <img lang="ja" src="/kataomoi-bluesky/assets/list_ja.webp" width="540" height="1170" fetchpriority="high" alt="">
+          <img lang="en" src="/kataomoi-bluesky/assets/list_en.webp" width="540" height="1170" alt="">
+        </div>
+        <div class="phone front">
+          <img lang="ja" src="/kataomoi-bluesky/assets/home_ja.webp" width="540" height="1170" fetchpriority="high" alt="">
+          <img lang="en" src="/kataomoi-bluesky/assets/home_en.webp" width="540" height="1170" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro wrap reveal">
+    <p lang="ja">「片思いチェッカー for Bluesky」は、Bluesky のフォロー・フォロワーを突き合わせて、自分だけがフォローしている「片思い」、お互いにフォローしている「両思い」、相手だけがフォローしている「片思われ」を一覧にするアプリです。気になった人はその場でフォロー・フォロー解除できます。</p>
+    <p lang="en">Follower Checker for Bluesky compares your follows and followers and lists who you follow but who doesn't follow back ("Watched by"), who follows each other with you ("Friends"), and who follows you that you don't follow back ("Followed by"). You can follow or unfollow right from the list.</p>
+  </section>
+
+  <section class="features wrap" aria-labelledby="features-title">
+    <h2 id="features-title" class="section-title"><span lang="ja">できること</span><span lang="en">Features</span></h2>
+
+    <article class="feature reveal">
+      <div class="feature-text">
+        <span class="num">1</span>
+        <h3><span lang="ja">片思い・両思い・片思われがひと目でわかる</span><span lang="en">See who follows you back at a glance</span></h3>
+        <p lang="ja">ホームに3つの人数をまとめて表示。押すとそれぞれの一覧を開きます。</p>
+        <p lang="en">The home screen shows all three counts. Tap one to open the list.</p>
+      </div>
+      <div class="phone">
+        <img lang="ja" src="/kataomoi-bluesky/assets/home_ja.webp" width="540" height="1170" loading="lazy" decoding="async" alt="ホームの画面。片思い・両思い・片思われの人数">
+        <img lang="en" src="/kataomoi-bluesky/assets/home_en.webp" width="540" height="1170" loading="lazy" decoding="async" alt="Home screen with Watched by, Friends and Followed by counts">
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-text">
+        <span class="num">2</span>
+        <h3><span lang="ja">その場でフォロー・フォロー解除</span><span lang="en">Follow or unfollow from the list</span></h3>
+        <ul lang="ja"><li>一覧のボタンでそのままフォロー・フォロー解除</li><li>名前・ハンドルで検索</li><li>新しい順・古い順・名前順に並び替え</li></ul>
+        <ul lang="en"><li>Follow or unfollow with the button on each row</li><li>Search by name or handle</li><li>Sort by newest, oldest or name</li></ul>
+      </div>
+      <div class="phone">
+        <img lang="ja" src="/kataomoi-bluesky/assets/list_ja.webp" width="540" height="1170" loading="lazy" decoding="async" alt="片思いの一覧。フォロー解除のボタン">
+        <img lang="en" src="/kataomoi-bluesky/assets/list_en.webp" width="540" height="1170" loading="lazy" decoding="async" alt="Watched by list with Unfollow buttons">
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-text">
+        <span class="num">3</span>
+        <h3><span lang="ja">フォローを解除した人がすぐわかる</span><span lang="en">Find out who unfollowed you</span></h3>
+        <p lang="ja">最後にチェックした日と比べて、次の4つの一覧を出します。</p>
+        <p lang="en">Compared with the last day you checked, the app shows four lists:</p>
+        <ul lang="ja"><li>最近フォローをされた人</li><li>最近フォローを解除された人</li><li>最近フォローをした人</li><li>最近フォローを解除した人</li></ul>
+        <ul lang="en"><li>Recently followed by</li><li>Recently unfollowed by</li><li>Recently you followed</li><li>Recently you unfollowed</li></ul>
+      </div>
+      <div class="phone">
+        <img lang="ja" src="/kataomoi-bluesky/assets/lost_ja.webp" width="540" height="1170" loading="lazy" decoding="async" alt="最近フォローを解除された人の一覧">
+        <img lang="en" src="/kataomoi-bluesky/assets/lost_en.webp" width="540" height="1170" loading="lazy" decoding="async" alt="Recently unfollowed by list">
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-text">
+        <span class="num">4</span>
+        <h3><span lang="ja">フォロワーの増減をグラフで振り返り</span><span lang="en">Track your followers over time</span></h3>
+        <p lang="ja">アプリで一覧を読み込むたびに、その日の人数を記録します。フォロワー・フォロー・片思い・両思い・片思われの推移をグラフで見られ、グラフの画像を共有することもできます。</p>
+        <p lang="en">Each time the app loads your lists, that day's numbers are recorded. View your followers, following, Watched by, Friends and Followed by on a chart, and share the chart as an image.</p>
+      </div>
+      <div class="phone">
+        <img lang="ja" src="/kataomoi-bluesky/assets/history_ja.webp" width="540" height="1170" loading="lazy" decoding="async" alt="ヒストリーの画面。フォロワーの推移のグラフ">
+        <img lang="en" src="/kataomoi-bluesky/assets/history_en.webp" width="540" height="1170" loading="lazy" decoding="async" alt="History screen with a follower chart">
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-text">
+        <span class="num">5</span>
+        <h3><span lang="ja">ダークモードにも対応</span><span lang="en">Dark mode</span></h3>
+        <p lang="ja">設定からライト・ダークを切り替えられます。複数のアカウントを登録して、メニューから切り替えることもできます。</p>
+        <p lang="en">Switch between light and dark in the settings. You can also add multiple accounts and switch between them from the menu.</p>
+      </div>
+      <div class="phone">
+        <img lang="ja" src="/kataomoi-bluesky/assets/dark_ja.webp" width="540" height="1170" loading="lazy" decoding="async" alt="ダークモードのホームの画面">
+        <img lang="en" src="/kataomoi-bluesky/assets/dark_en.webp" width="540" height="1170" loading="lazy" decoding="async" alt="Home screen in dark mode">
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap reveal" aria-labelledby="more-title">
+    <h2 id="more-title" class="section-title"><span lang="ja">ほかにも</span><span lang="en">And more</span></h2>
+    <ul class="more">
+      <li><b lang="ja">デイリーレポート</b><b lang="en">Daily report</b><span lang="ja">新しくフォローしてくれた人数・フォローを解除した人数を1日1回お知らせ</span><span lang="en">A once-a-day notification with how many people followed and unfollowed you</span></li>
+      <li><b lang="ja">ブロック・ミュートの一覧</b><b lang="en">Blocks and mutes</b><span lang="ja">ブロック・ミュートしている人の一覧から、そのまま解除できます</span><span lang="en">See who you block and mute, and unblock or unmute them</span></li>
+      <li><b lang="ja">共有</b><b lang="en">Sharing</b><span lang="ja">人数やグラフを画像にして、Bluesky などに共有できます（自分の名前やアイコンは入りません）</span><span lang="en">Share your counts or chart as an image (your name and avatar are not included)</span></li>
+      <li><b lang="ja">いろいろなログインに対応</b><b lang="en">Flexible sign-in</b><span lang="ja">アプリパスワード・メールの2段階認証・bsky.social 以外のサーバー（PDS）にも対応</span><span lang="en">App Passwords, email two-factor authentication and servers (PDS) other than bsky.social</span></li>
+    </ul>
+  </section>
+
+  <section class="safety reveal" aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title" class="section-title"><span lang="ja">安心して使えるように</span><span lang="en">Privacy</span></h2>
+      <ul lang="ja">
+        <li>開発者はサーバーを持っておらず、ログイン情報やフォロー・フォロワーの一覧を受け取ることはありません</li>
+        <li>パスワードは端末の中で暗号化して保存します。Bluesky の「アプリパスワード」を使うのがおすすめです</li>
+        <li>通信先は Bluesky のサーバーと、広告（Google AdMob）だけです</li>
+      </ul>
+      <ul lang="en">
+        <li>We don't run any servers, and we never receive your sign-in information or your lists of follows and followers</li>
+        <li>Your password is encrypted and stored on your device. We recommend using a Bluesky App Password</li>
+        <li>The app only communicates with Bluesky servers and with Google AdMob for ads</li>
+      </ul>
+      <p class="links">
+        <a href="/kataomoi-bluesky/privacy-policy.html" lang="ja">プライバシーポリシー</a>
+        <a href="/kataomoi-bluesky/privacy-policy.html#follower-checker-for-bluesky-privacy-policy" lang="en">Privacy Policy</a>
+        <a href="/kataomoi-bluesky/child-safety.html" lang="ja">子どもの安全基準</a>
+        <a href="/kataomoi-bluesky/child-safety.html#follower-checker-for-bluesky-child-safety-standards" lang="en">Child Safety Standards</a>
+      </p>
+      <p lang="ja"><small>※本アプリは Bluesky Social, PBC の公式アプリではありません。</small></p>
+      <p lang="en"><small>This app is not an official app of Bluesky Social, PBC.</small></p>
+    </div>
+  </section>
+
+  <section class="bottom-cta wrap reveal">
+    <a class="cta" href="https://play.google.com/store/apps/details?id=xyz.frigen.bsky.kataomoi" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span lang="ja">Google Play で入手</span><span lang="en">Get it on Google Play</span></a>
+  </section>
+</main>
+
+<footer>
+  <a href="/"><span lang="ja">friegen のアプリ一覧</span><span lang="en">Apps by friegen</span></a>
+  <p>© friegen</p>
+</footer>
+
+<script>
+  (function () {
+    // 言語の切り替え（選んだ言語を覚える。トップページと同じ friegen-lang）
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var lang = b.getAttribute("data-lang");
+        document.documentElement.lang = lang;
+        try { localStorage.setItem("friegen-lang", lang); } catch (err) {}
+      });
+    });
+    // スクロールで表示
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("shown"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("shown"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>

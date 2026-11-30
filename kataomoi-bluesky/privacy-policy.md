@@ -7,7 +7,7 @@ image: /assets/og/kataomoi-bluesky-privacy.jpg
 
 # 片思いチェッカー for Bluesky プライバシーポリシー
 
-最終更新日: 2026年11月26日
+最終更新日: 2026年11月29日
 
 本アプリの開発者（以下「私たち」）は、Android アプリ「片思いチェッカー for Bluesky」（以下「本アプリ」）における利用者の情報の取り扱いについて、以下のとおり定めます。
 
@@ -20,7 +20,7 @@ image: /assets/og/kataomoi-bluesky-privacy.jpg
 - ログインしたアカウントのプロフィール（表示名、アイコンの画像の URL）
 - フォローしている人・フォロワーの一覧（ハンドル、表示名、自己紹介、アイコンの画像の URL など、Bluesky で公開されている情報）
 - ブロックしている人・ミュートしている人の一覧（ハンドル、表示名など）
-- 日ごとの人数の記録（フォロー数・フォロワー数・片思い／両思い／片思われの人数と、前の日と比べた増減。ヒストリーの表示に使います）
+- 日ごとの人数の記録（フォロー数・フォロワー数・片思い／両思い／片思われの人数と、それより前の日と比べた増減。ヒストリーの表示に使います）
 - ログインするサーバー、データがあるサーバー（PDS）のアドレス
 - アプリの設定（ダークモード、デイリーレポートのオン／オフなど）
 
@@ -30,7 +30,7 @@ image: /assets/og/kataomoi-bluesky-privacy.jpg
 上記の情報は、利用者の端末の中（本アプリ専用の領域）に保存します。
 
 - パスワードと認証用のトークンは、端末の Android キーストアの鍵で暗号化して保存します。この鍵は端末の外に出ないため、保存したパスワードを端末の外で読むことはできません
-- フォロー・フォロワーの一覧は、次にアプリを開いたときにすぐ表示するため、前の日と比べて新しくフォローした人・フォローを解除した人などを表示するため（前の日の一覧も保存します）、またデイリーレポートで前回と比べるために保存します
+- フォロー・フォロワーの一覧は、次にアプリを開いたときにすぐ表示するため、新しくフォローしてくれた人・フォローを解除した人などを表示するため（比べる相手として、それより前の日の一覧も保存します）、またデイリーレポートで前回と比べるために保存します
 - 日ごとの人数の記録は、ヒストリーを表示するために保存します（人の一覧は含みません）
 - ブロック・ミュートしている人の一覧は、表示のために一時的に使うだけで、端末に保存しません
 
@@ -47,8 +47,10 @@ Bluesky のサーバーに送った情報は、そのサーバーの運営者の
 
 一覧で人のアイコンをタップすると、ブラウザなどで Bluesky のウェブサイト（bsky.app）のプロフィールを開きます。
 
+共有ボタンを押したときは、人数（ヒストリーの画面ではグラフ）を描いた画像と文章を端末の中で作り、利用者が選んだアプリに渡します。画像には表示名・アイコン・ハンドルは入りません。私たちに送られることはありません。
+
 ## 4. 通知（デイリーレポート・リマインド）
-- **デイリーレポート**: オンにしている間、1日に1回バックグラウンドで Bluesky のサーバーと通信してフォロワーの一覧を取得し、前回と比べて、新しくフォローした人数とフォローを解除した人数を通知します。比べるために、前回のフォロワーの ID を端末に保存します。設定画面からいつでもオフにでき、オフにすると保存した前回のフォロワーを消します
+- **デイリーレポート**: オンにしている間、1日に1回バックグラウンドで Bluesky のサーバーと通信してフォロワーとフォローの一覧を取得し、前回と比べて、新しくフォローした人数とフォローを解除した人数を通知します。その日の人数は、日ごとの人数の記録（ヒストリー）にも残します。比べるために、前回のフォロワーの ID を端末に保存します。設定画面からいつでもオフにでき、オフにすると保存した前回のフォロワーを消します
 - **リマインド**: しばらく本アプリを開いていないときに、フォロワーのチェックをおすすめする通知です。通信は行いません
 
 どちらの通知も端末の中で作ります。通知の内容を私たちや第三者に送ることはありません。通知は端末の設定から種類ごとにオフにできます。
@@ -103,7 +105,7 @@ AdMob は、広告の配信、広告の効果の測定、不正の防止など�
 
 # Follower Checker for Bluesky Privacy Policy
 
-Last updated: November 26, 2026
+Last updated: November 29, 2026
 
 The developer of the Android app "Follower Checker for Bluesky" (the "App", "we") explains below how the App handles user information.
 
@@ -116,7 +118,7 @@ The App handles the following information:
 - The profile of the account you signed in with (display name and avatar image URL)
 - The lists of people you follow and your followers (handles, display names, bios, avatar image URLs, and other information that is public on Bluesky)
 - The lists of people you block and mute (handles, display names, and so on)
-- Daily records of your numbers (follows, followers, the numbers in each list, and the changes from the previous day), used to show your history
+- Daily records of your numbers (follows, followers, the numbers in each list, and the changes since an earlier day), used to show your history
 - The addresses of the server you sign in to and the server that hosts your data (PDS)
 - App settings (dark mode, whether the daily report is on, and so on)
 
@@ -126,7 +128,7 @@ We recommend using an "App Password", which you can create in Bluesky's settings
 The information above is stored on your device, in storage that only the App can access.
 
 - Your password and authentication tokens are encrypted with a key in your device's Android Keystore. This key never leaves your device, so the saved password cannot be read outside your device
-- The lists of follows and followers are saved so that they can be shown immediately the next time you open the App, so that the App can show who newly followed or unfollowed you compared with the previous day (the previous day's lists are also saved), and so that the daily report can compare them with the previous ones
+- The lists of follows and followers are saved so that they can be shown immediately the next time you open the App, so that the App can show who newly followed or unfollowed you (an earlier day's lists are also saved for comparison), and so that the daily report can compare them with the previous ones
 - Daily records of your numbers are saved to show your history (they do not include lists of people)
 - The lists of people you block and mute are used only for display and are not saved on your device
 
@@ -143,8 +145,10 @@ Information sent to a Bluesky server is handled under the policies of that serve
 
 Tapping a person's avatar in a list opens their profile on the Bluesky website (bsky.app) in your browser or another app.
 
+When you tap the share button, the App creates an image of your counts (or of the chart on the History screen) and a short text on your device, and passes them to the app you choose. The image does not include your display name, avatar or handle. Nothing is sent to us.
+
 ## 4. Notifications (daily report and reminders)
-- **Daily report**: while it is turned on, the App connects to Bluesky servers once a day in the background to retrieve your followers, compares them with the previous ones, and notifies you how many people newly followed you and how many unfollowed you. To make the comparison, the App saves the IDs of your previous followers on your device. You can turn it off at any time in the App's settings; turning it off deletes the saved previous followers
+- **Daily report**: while it is turned on, the App connects to Bluesky servers once a day in the background to retrieve your followers and follows, compares them with the previous ones, and notifies you how many people newly followed you and how many unfollowed you. That day's numbers are also added to your daily records (history). To make the comparison, the App saves the IDs of your previous followers on your device. You can turn it off at any time in the App's settings; turning it off deletes the saved previous followers
 - **Reminders**: a notification suggesting you check your followers when you haven't opened the App for a while. It does not involve any communication
 
 Both notifications are created on your device. Their contents are never sent to us or to any third party. You can turn off each type of notification in your device settings.
