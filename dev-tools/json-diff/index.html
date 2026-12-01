@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+  JSON フォーマッター・差分比較ツール（https://friegen.github.io/dev-tools/json-diff/）。手書き。
+  見た目は ../assets/style.css、動きは ../assets/diff-tool.js（共通）と ../assets/json.js。
+  入力はブラウザの中だけで処理し、どこにも送らない。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON フォーマッター・差分比較ツール（整形・圧縮・diff）| friegen</title>
+<meta name="description" content="2つの JSON を並べて整形（インデント）・圧縮（minify）し、違いを行ごと・文字ごとに色分けして比較できる無料のオンラインツール。キーの順番を無視した比較にも対応。入力はブラウザの中だけで処理し、サーバーには送りません。">
+<meta name="theme-color" content="#0A6CD6">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://friegen.github.io/dev-tools/json-diff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="friegen">
+<meta property="og:title" content="JSON フォーマッター・差分比較ツール">
+<meta property="og:description" content="2つの JSON を整形・圧縮し、違いを行ごと・文字ごとに色分けして比較。キーの順番を無視した比較にも対応。ブラウザの中だけで動く無料ツールです。">
+<meta property="og:url" content="https://friegen.github.io/dev-tools/json-diff/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://friegen.github.io/assets/og/dev-tools-json.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JSON フォーマッター・差分比較ツール — friegen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8DF5'/%3E%3Cstop offset='.5' stop-color='%23C86FD0'/%3E%3Cstop offset='1' stop-color='%23F39A6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dev-tools/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "JSON フォーマッター・差分比較ツール",
+      "url": "https://friegen.github.io/dev-tools/json-diff/",
+      "description": "2つの JSON を並べて整形・圧縮し、違いを行ごと・文字ごとに色分けして比較できる無料のオンラインツール。キーの順番を無視した比較にも対応。入力はブラウザの中だけで処理します。",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "image": "https://friegen.github.io/assets/og/dev-tools-json.jpg",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "author": { "@type": "Person", "name": "friegen", "url": "https://friegen.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "トップ", "item": "https://friegen.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Web ツール", "item": "https://friegen.github.io/dev-tools/" },
+        { "@type": "ListItem", "position": 3, "name": "JSON フォーマッター・差分比較" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "入力した JSON はどこかに送られますか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。整形も差分の計算も、すべてお使いのブラウザの中で行います。入力した内容をサーバーに送ったり、保存したりすることはありません。" } },
+        { "@type": "Question", "name": "「差分でキーをソートして比較」とは何ですか？", "acceptedAnswer": { "@type": "Answer", "text": "オブジェクトのキーを名前の順に並べ替えてから比べます。キーの並び順だけが違う JSON を「同じ」とみなせます。配列は順番に意味があるので並べ替えません。" } },
+        { "@type": "Question", "name": "「JSON の書き方に誤りがあります」と出ます。", "acceptedAnswer": { "@type": "Answer", "text": "JSON では、キーと文字列は必ずダブルクォート（\"）で囲み、最後の要素の後ろにカンマを付けず、コメントは書けません。エラーの欄に出る行・文字の位置のあたりを確かめてください。" } },
+        { "@type": "Question", "name": "大きな数値の桁が変わってしまいます。", "acceptedAnswer": { "@type": "Answer", "text": "JavaScript の数値として読み取るため、9007199254740991 を超える整数や桁の多い小数は丸められることがあります。そうした値を扱うときは、整形した結果で値が変わっていないかを確かめてください。" } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">ツールへ移動</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">f</span>friegen</a>
+    <a class="header-link" href="/dev-tools/">Web ツール一覧</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">トップ</a></li>
+      <li><a href="/dev-tools/">Web ツール</a></li>
+      <li aria-current="page">JSON フォーマッター・差分比較</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <p class="kicker">Web ツール</p>
+    <h1>JSON フォーマッター・差分比較</h1>
+    <p class="lead">2つの JSON を並べて整形（インデント）・圧縮（minify）し、違いを行ごと・文字ごとに色分けして比較できる無料のツールです。キーの順番を無視した比較や、書き間違いの場所の表示にも対応しています。</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/></svg>入力した JSON はブラウザの中だけで処理し、どこにも送りません</p>
+  </section>
+
+  <section class="dt" id="tool" aria-label="JSON フォーマッター・差分比較ツール">
+    <noscript><p class="dt-noscript">このツールは JavaScript を使います。ブラウザの設定で JavaScript をオンにしてください。</p></noscript>
+    <div id="dt-root">
+      <div class="dt-toolbar">
+        <label>字下げ
+          <select data-role="indent">
+            <option value="2" selected>2 文字</option>
+            <option value="4">4 文字</option>
+            <option value="-1">圧縮（minify）</option>
+          </select>
+        </label>
+        <label><input type="checkbox" data-role="sort-output">整形でキーをソート</label>
+        <label><input type="checkbox" data-role="sort-diff">差分でキーをソートして比較</label>
+        <span class="dt-spacer"></span>
+        <div class="dt-buttons">
+          <button type="button" class="primary" data-action="sample">サンプルを入れる</button>
+          <button type="button" data-action="swap">A ⇄ B</button>
+          <button type="button" data-action="clear">クリア</button>
+        </div>
+      </div>
+      <div class="dt-grid">
+        <div class="dt-col dt-col-inputs">
+          <div class="dt-panel">
+            <div class="dt-panel-head"><label for="dt-input-a">入力 A</label></div>
+            <textarea id="dt-input-a" data-role="input-a" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='ここに JSON を貼り付け　例: {"name":"Alice","age":30}'></textarea>
+          </div>
+          <div class="dt-panel">
+            <div class="dt-panel-head"><label for="dt-input-b">入力 B（比べる相手）</label></div>
+            <textarea id="dt-input-b" data-role="input-b" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='ここに JSON を貼り付け　例: {"name":"Alice","age":31}'></textarea>
+          </div>
+        </div>
+        <div class="dt-col">
+          <div class="dt-panel">
+            <div class="dt-panel-head"><span id="dt-out-a-label">整形結果 A</span><button type="button" data-action="copy" data-target="output-a">コピー</button></div>
+            <div class="dt-output" data-role="output-a" tabindex="0" role="region" aria-labelledby="dt-out-a-label"></div>
+          </div>
+          <div class="dt-panel">
+            <div class="dt-panel-head"><span id="dt-out-b-label">整形結果 B</span><button type="button" data-action="copy" data-target="output-b">コピー</button></div>
+            <div class="dt-output" data-role="output-b" tabindex="0" role="region" aria-labelledby="dt-out-b-label"></div>
+          </div>
+          <div class="dt-panel">
+            <div class="dt-panel-head"><span id="dt-diff-label">差分（A → B）</span><span data-role="diff-stat" aria-live="polite"></span></div>
+            <div class="dt-diff" data-role="diff" tabindex="0" role="region" aria-labelledby="dt-diff-label"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="content narrow">
+    <h2>使い方</h2>
+    <ol>
+      <li>「入力 A」に JSON を貼り付けます。右の「整形結果 A」に、読みやすく整えた JSON が出ます。</li>
+      <li>比べたい JSON があれば「入力 B」に貼り付けます。「差分」の欄に、消えた行は赤（−）、増えた行は緑（+）で出ます。変わった行は、変わった文字だけ濃く色が付きます。</li>
+      <li>上の「字下げ」で 2 文字・4 文字・圧縮（1行にまとめる）を選べます。整形した結果は「コピー」で写せます。</li>
+      <li>試しに使うときは「サンプルを入れる」を押してください。</li>
+    </ol>
+
+    <h2>できること</h2>
+    <ul class="features">
+      <li><strong>整形（フォーマット）</strong><span>2 文字・4 文字の字下げで読みやすくします</span></li>
+      <li><strong>圧縮（minify）</strong><span>空白と改行を取り除いて1行にします</span></li>
+      <li><strong>行ごと・文字ごとの差分</strong><span>どの行の、どの文字が変わったかを色で示します</span></li>
+      <li><strong>キーの順番を無視して比較</strong><span>並び順だけが違う JSON を同じとみなせます</span></li>
+      <li><strong>書き間違いの場所を表示</strong><span>エラーのあった行・文字の位置を出します</span></li>
+      <li><strong>ブラウザの中だけで処理</strong><span>社外秘のデータも、外に送らずに確かめられます</span></li>
+    </ul>
+
+    <h2>よくある質問</h2>
+    <details>
+      <summary>入力した JSON はどこかに送られますか？</summary>
+      <p>いいえ。整形も差分の計算も、すべてお使いのブラウザの中で行います。入力した内容をサーバーに送ったり、保存したりすることはありません。</p>
+    </details>
+    <details>
+      <summary>「差分でキーをソートして比較」とは何ですか？</summary>
+      <p>オブジェクトのキーを名前の順に並べ替えてから比べます。キーの並び順だけが違う JSON を「同じ」とみなせます。配列は順番に意味があるので並べ替えません。</p>
+    </details>
+    <details>
+      <summary>「JSON の書き方に誤りがあります」と出ます。</summary>
+      <p>JSON では、キーと文字列は必ずダブルクォート（<code>"</code>）で囲み、最後の要素の後ろにカンマを付けず、コメントは書けません。エラーの欄に出る行・文字の位置のあたりを確かめてください。</p>
+    </details>
+    <details>
+      <summary>大きな数値の桁が変わってしまいます。</summary>
+      <p>JavaScript の数値として読み取るため、<code>9007199254740991</code> を超える整数や桁の多い小数は丸められることがあります。そうした値を扱うときは、整形した結果で値が変わっていないかを確かめてください。</p>
+    </details>
+    <details>
+      <summary>どのくらい大きな JSON まで使えますか？</summary>
+      <p>整形は数 MB 程度まで動きます。差分は、A と B の行数をかけた数が 400 万を超えると、重くなりすぎるため計算をやめます（たとえば 2,000 行どうしまでは比べられます）。</p>
+    </details>
+
+    <h2>ほかのツール</h2>
+    <div class="cards related">
+      <a class="card" href="/dev-tools/xml-diff/">
+        <span class="card-icon xml" aria-hidden="true">&lt;/&gt;</span>
+        <div><h3>XML フォーマッター・差分比較</h3><p>XML の整形・圧縮と、違いの色分け。コメントや CDATA もそのまま残します。</p></div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><a href="/">トップページ</a> · <a href="/dev-tools/">Web ツール一覧</a> · © 2026 friegen</div>
+</footer>
+
+<script src="/dev-tools/assets/diff-tool.js" defer></script>
+<script src="/dev-tools/assets/json.js" defer></script>
+</body>
+</html>

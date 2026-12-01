@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+  XML フォーマッター・差分比較ツール（https://friegen.github.io/dev-tools/xml-diff/）。手書き。
+  見た目は ../assets/style.css、動きは ../assets/diff-tool.js（共通）と ../assets/xml.js。
+  入力はブラウザの中だけで処理し、どこにも送らない。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XML フォーマッター・差分比較ツール（整形・圧縮・diff）| friegen</title>
+<meta name="description" content="2つの XML を並べて整形・圧縮（minify）し、違いを行ごと・文字ごとに色分けして比較できる無料のオンラインツール。属性の順番を無視した比較や書き間違いの表示に対応し、コメント・CDATA も残します。入力はブラウザの中だけで処理します。">
+<meta name="theme-color" content="#0A6CD6">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://friegen.github.io/dev-tools/xml-diff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="friegen">
+<meta property="og:title" content="XML フォーマッター・差分比較ツール">
+<meta property="og:description" content="2つの XML を整形・圧縮し、違いを行ごと・文字ごとに色分けして比較。属性の順番を無視した比較にも対応。ブラウザの中だけで動く無料ツールです。">
+<meta property="og:url" content="https://friegen.github.io/dev-tools/xml-diff/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://friegen.github.io/assets/og/dev-tools-xml.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XML フォーマッター・差分比較ツール — friegen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F39A6B'/%3E%3Cstop offset='.5' stop-color='%23C86FD0'/%3E%3Cstop offset='1' stop-color='%234F8DF5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='white'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dev-tools/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "XML フォーマッター・差分比較ツール",
+      "url": "https://friegen.github.io/dev-tools/xml-diff/",
+      "description": "2つの XML を並べて整形・圧縮し、違いを行ごと・文字ごとに色分けして比較できる無料のオンラインツール。属性の順番を無視した比較にも対応。XML 宣言・コメント・CDATA はそのまま残します。入力はブラウザの中だけで処理します。",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "image": "https://friegen.github.io/assets/og/dev-tools-xml.jpg",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "author": { "@type": "Person", "name": "friegen", "url": "https://friegen.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "トップ", "item": "https://friegen.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Web ツール", "item": "https://friegen.github.io/dev-tools/" },
+        { "@type": "ListItem", "position": 3, "name": "XML フォーマッター・差分比較" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "入力した XML はどこかに送られますか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。整形も差分の計算も、すべてお使いのブラウザの中で行います。入力した内容をサーバーに送ったり、保存したりすることはありません。" } },
+        { "@type": "Question", "name": "「差分で属性をソートして比較」とは何ですか？", "acceptedAnswer": { "@type": "Answer", "text": "タグの属性を名前の順に並べ替えてから比べます。XML では属性の順番に意味がないので、並び順だけが違う XML を「同じ」とみなせます。要素の順番はそのままです。" } },
+        { "@type": "Question", "name": "「XML の書き方に誤りがあります」と出ます。", "acceptedAnswer": { "@type": "Answer", "text": "開始タグと終了タグの対応、属性の値を引用符で囲んでいるか、一番外側の要素が1つだけか、& を &amp; と書いているかなどを確かめてください。エラーの欄に、誤りのある行と文字の位置が出ます。" } },
+        { "@type": "Question", "name": "コメントや CDATA は消えませんか？", "acceptedAnswer": { "@type": "Answer", "text": "消えません。XML 宣言・コメント・CDATA・DOCTYPE・処理命令は、書かれていたまま残します。整形で取り除くのは、タグの前後の空白と改行だけです。" } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">ツールへ移動</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">f</span>friegen</a>
+    <a class="header-link" href="/dev-tools/">Web ツール一覧</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">トップ</a></li>
+      <li><a href="/dev-tools/">Web ツール</a></li>
+      <li aria-current="page">XML フォーマッター・差分比較</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <p class="kicker">Web ツール</p>
+    <h1>XML フォーマッター・差分比較</h1>
+    <p class="lead">2つの XML を並べて整形（インデント）・圧縮（minify）し、違いを行ごと・文字ごとに色分けして比較できる無料のツールです。属性の順番を無視した比較や、書き間違いの場所の表示に対応。XML 宣言・コメント・CDATA はそのまま残します。</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/></svg>入力した XML はブラウザの中だけで処理し、どこにも送りません</p>
+  </section>
+
+  <section class="dt" id="tool" aria-label="XML フォーマッター・差分比較ツール">
+    <noscript><p class="dt-noscript">このツールは JavaScript を使います。ブラウザの設定で JavaScript をオンにしてください。</p></noscript>
+    <div id="dt-root">
+      <div class="dt-toolbar">
+        <label>字下げ
+          <select data-role="indent">
+            <option value="2" selected>2 文字</option>
+            <option value="4">4 文字</option>
+            <option value="-1">圧縮（minify）</option>
+          </select>
+        </label>
+        <label><input type="checkbox" data-role="sort-output">整形で属性をソート</label>
+        <label><input type="checkbox" data-role="sort-diff">差分で属性をソートして比較</label>
+        <span class="dt-spacer"></span>
+        <div class="dt-buttons">
+          <button type="button" class="primary" data-action="sample">サンプルを入れる</button>
+          <button type="button" data-action="swap">A ⇄ B</button>
+          <button type="button" data-action="clear">クリア</button>
+        </div>
+      </div>
+      <div class="dt-grid">
+        <div class="dt-col dt-col-inputs">
+          <div class="dt-panel">
+            <div class="dt-panel-head"><label for="dt-input-a">入力 A</label></div>
+            <textarea id="dt-input-a" data-role="input-a" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='ここに XML を貼り付け　例: <user id="1"><name>Alice</name></user>'></textarea>
+          </div>
+          <div class="dt-panel">
+            <div class="dt-panel-head"><label for="dt-input-b">入力 B（比べる相手）</label></div>
+            <textarea id="dt-input-b" data-role="input-b" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='ここに XML を貼り付け　例: <user id="2"><name>Bob</name></user>'></textarea>
+          </div>
+        </div>
+        <div class="dt-col">
+          <div class="dt-panel">
+            <div class="dt-panel-head"><span id="dt-out-a-label">整形結果 A</span><button type="button" data-action="copy" data-target="output-a">コピー</button></div>
+            <div class="dt-output" data-role="output-a" tabindex="0" role="region" aria-labelledby="dt-out-a-label"></div>
+          </div>
+          <div class="dt-panel">
+            <div class="dt-panel-head"><span id="dt-out-b-label">整形結果 B</span><button type="button" data-action="copy" data-target="output-b">コピー</button></div>
+            <div class="dt-output" data-role="output-b" tabindex="0" role="region" aria-labelledby="dt-out-b-label"></div>
+          </div>
+          <div class="dt-panel">
+            <div class="dt-panel-head"><span id="dt-diff-label">差分（A → B）</span><span data-role="diff-stat" aria-live="polite"></span></div>
+            <div class="dt-diff" data-role="diff" tabindex="0" role="region" aria-labelledby="dt-diff-label"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="content narrow">
+    <h2>使い方</h2>
+    <ol>
+      <li>「入力 A」に XML を貼り付けます。右の「整形結果 A」に、字下げして読みやすく整えた XML が出ます。</li>
+      <li>比べたい XML があれば「入力 B」に貼り付けます。「差分」の欄に、消えた行は赤（−）、増えた行は緑（+）で出ます。変わった行は、変わった文字だけ濃く色が付きます。</li>
+      <li>上の「字下げ」で 2 文字・4 文字・圧縮（1行にまとめる）を選べます。整形した結果は「コピー」で写せます。</li>
+      <li>試しに使うときは「サンプルを入れる」を押してください。</li>
+    </ol>
+
+    <h2>できること</h2>
+    <ul class="features">
+      <li><strong>整形（フォーマット）</strong><span>2 文字・4 文字の字下げで読みやすくします</span></li>
+      <li><strong>圧縮（minify）</strong><span>タグの間の空白と改行を取り除きます</span></li>
+      <li><strong>行ごと・文字ごとの差分</strong><span>どの行の、どの文字が変わったかを色で示します</span></li>
+      <li><strong>属性の順番を無視して比較</strong><span>並び順だけが違う XML を同じとみなせます</span></li>
+      <li><strong>書き間違いを見つける</strong><span>タグの対応の誤りなどを、行・文字の位置つきで出します</span></li>
+      <li><strong>コメント・CDATA を残す</strong><span>XML 宣言・DOCTYPE・処理命令もそのままです</span></li>
+    </ul>
+
+    <h2>よくある質問</h2>
+    <details>
+      <summary>入力した XML はどこかに送られますか？</summary>
+      <p>いいえ。整形も差分の計算も、すべてお使いのブラウザの中で行います。入力した内容をサーバーに送ったり、保存したりすることはありません。</p>
+    </details>
+    <details>
+      <summary>「差分で属性をソートして比較」とは何ですか？</summary>
+      <p>タグの属性を名前の順に並べ替えてから比べます。XML では属性の順番に意味がないので、並び順だけが違う XML を「同じ」とみなせます。要素の順番はそのままです。</p>
+    </details>
+    <details>
+      <summary>「XML の書き方に誤りがあります」と出ます。</summary>
+      <p>開始タグと終了タグの対応、属性の値を引用符で囲んでいるか、一番外側の要素が1つだけか、<code>&amp;</code> を <code>&amp;amp;</code> と書いているかなどを確かめてください。エラーの欄に、誤りのある行と文字の位置が出ます。</p>
+    </details>
+    <details>
+      <summary>コメントや CDATA は消えませんか？</summary>
+      <p>消えません。XML 宣言・コメント・CDATA・DOCTYPE・処理命令は、書かれていたまま残します。整形で取り除くのは、タグの前後の空白と改行だけです（文の途中の空白は残します）。</p>
+    </details>
+    <details>
+      <summary>HTML も整形できますか？</summary>
+      <p>XML の決まりに合う書き方（XHTML）なら使えます。<code>&lt;br&gt;</code> のように閉じないタグや、<code>&amp;nbsp;</code> などの HTML 独自の文字の書き方があると、XML としては誤りになります。</p>
+    </details>
+
+    <h2>ほかのツール</h2>
+    <div class="cards related">
+      <a class="card" href="/dev-tools/json-diff/">
+        <span class="card-icon" aria-hidden="true">{ }</span>
+        <div><h3>JSON フォーマッター・差分比較</h3><p>JSON の整形・圧縮と、違いの色分け。キーの順番を無視した比較にも対応。</p></div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><a href="/">トップページ</a> · <a href="/dev-tools/">Web ツール一覧</a> · © 2026 friegen</div>
+</footer>
+
+<script src="/dev-tools/assets/diff-tool.js" defer></script>
+<script src="/dev-tools/assets/xml.js" defer></script>
+</body>
+</html>

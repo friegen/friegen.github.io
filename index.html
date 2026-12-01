@@ -11,7 +11,7 @@
 <!-- Google Search Console の所有権の確認（消すと確認が外れる） -->
 <meta name="google-site-verification" content="a8SLpt_z_TZEy713gi_N8C0ski4Bc2rlwTU8j1c1zg8" />
 <title>friegen — 毎日をちょっと便利にするアプリ / Apps by friegen</title>
-<meta name="description" content="個人でスマホアプリを作っています。いろどりメモ、片思いチェッカー for Bluesky、ごはん屋さんで何食べよう？ など。Indie apps by friegen: Irodori Notes, Follower Checker for Bluesky, and more.">
+<meta name="description" content="個人でスマホアプリを作っています。いろどりメモ、片思いチェッカー for Bluesky、ごはん屋さんで何食べよう？ など。JSON・XML の整形・差分比較の Web ツールもあります。Indie apps by friegen: Irodori Notes, Follower Checker for Bluesky, and more. Also free JSON / XML formatter &amp; diff tools.">
 <meta name="theme-color" content="#0A6CD6">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://friegen.github.io/">
@@ -159,6 +159,19 @@
   .links a { color: var(--muted); }
   .links a:hover { color: var(--brand); }
 
+  /* Web ツール（/dev-tools/）へのカード */
+  .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding-bottom: 72px; }
+  .tool {
+    display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 20px; text-decoration: none; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: transform 0.25s ease;
+  }
+  .tool:hover { transform: translateY(-3px); }
+  .tool-icon { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: #fff; font: 800 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: linear-gradient(135deg, #4f8df5, #c86fd0 60%, #f39a6b); }
+  .tool-icon.xml { background: linear-gradient(135deg, #f39a6b, #c86fd0 55%, #4f8df5); }
+  .tool strong { display: block; font-size: 16px; line-height: 1.45; }
+  .tool .tool-desc { display: block; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .tools-more { grid-column: 1 / -1; text-align: center; margin: 0; font-size: 14px; }
   footer { padding: 28px 0 44px; text-align: center; color: var(--muted); font-size: 13px; }
 
   /* 表示のアニメーション（JavaScript が動くときだけ） */
@@ -167,11 +180,11 @@
   @media (prefers-reduced-motion: reduce) {
     .aurora i, .hero h1 .grad, .scroll-hint svg { animation: none; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
-    .app, .btn { transition: none; }
+    .app, .btn, .tool { transition: none; }
   }
   @media (max-width: 760px) {
     .hero { padding: 40px 0 40px; }
-    .apps { grid-template-columns: 1fr; }
+    .apps, .tools { grid-template-columns: 1fr; }
     .app { padding: 22px; }
     .app-icon { width: 60px; height: 60px; border-radius: 15px; }
   }
@@ -287,6 +300,27 @@
         </p>
       </article>
 
+    </div>
+  </section>
+
+  <section id="tools" class="wrap" aria-labelledby="tools-title">
+    <h2 id="tools-title" class="section-title reveal"><span lang="ja">Web ツール</span><span lang="en">Web tools</span></h2>
+    <div class="tools">
+      <a class="tool reveal" href="/dev-tools/json-diff/">
+        <span class="tool-icon" aria-hidden="true">{ }</span>
+        <span>
+          <strong><span lang="ja">JSON フォーマッター・差分比較</span><span lang="en">JSON Formatter &amp; Diff</span></strong>
+          <span class="tool-desc"><span lang="ja">JSON の整形・圧縮と、2つの JSON の違いを色分け</span><span lang="en">Format, minify and compare two JSON documents (Japanese UI)</span></span>
+        </span>
+      </a>
+      <a class="tool reveal" href="/dev-tools/xml-diff/">
+        <span class="tool-icon xml" aria-hidden="true">&lt;/&gt;</span>
+        <span>
+          <strong><span lang="ja">XML フォーマッター・差分比較</span><span lang="en">XML Formatter &amp; Diff</span></strong>
+          <span class="tool-desc"><span lang="ja">XML の整形・圧縮と、違いの色分け。書き間違いも見つけます</span><span lang="en">Format, validate and compare two XML documents (Japanese UI)</span></span>
+        </span>
+      </a>
+      <p class="tools-more reveal"><a href="/dev-tools/"><span lang="ja">Web ツールの一覧</span><span lang="en">All web tools</span></a> · <span lang="ja">入力はブラウザの中だけで処理します</span><span lang="en">Everything runs in your browser</span></p>
     </div>
   </section>
 </main>

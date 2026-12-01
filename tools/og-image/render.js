@@ -12,6 +12,9 @@ const JOBS = [
   { name: "irodori-notes-privacy", page: "policy.html?app=irodori-notes", out: "assets/og/irodori-notes-privacy.jpg" },
   { name: "kataomoi-bluesky-privacy", page: "policy.html?app=kataomoi-bluesky", out: "assets/og/kataomoi-bluesky-privacy.jpg" },
   { name: "gohan-privacy", page: "policy.html?app=gohan", out: "assets/og/gohan-privacy.jpg" },
+  { name: "dev-tools", page: "devtool.html?tool=index", out: "assets/og/dev-tools.jpg" },
+  { name: "dev-tools-json", page: "devtool.html?tool=json", out: "assets/og/dev-tools-json.jpg" },
+  { name: "dev-tools-xml", page: "devtool.html?tool=xml", out: "assets/og/dev-tools-xml.jpg" },
 ];
 
 (async () => {
@@ -22,7 +25,7 @@ const JOBS = [
   for (const job of jobs) {
     await page.goto("file://" + path.join(__dirname, job.page), { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
-    if (job.page.startsWith("policy.html")) await page.waitForSelector("body[data-ready]");
+    if (job.page.includes("?")) await page.waitForSelector("body[data-ready]");
     const out = path.join(ROOT, job.out);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     await page.screenshot({ path: out, type: "jpeg", quality: 90 });

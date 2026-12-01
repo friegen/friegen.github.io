@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  Web ツール（/dev-tools/）の og:image（SNS で共有したときに出る画像、1200×630）の元。公開はしない。
+  devtool.html?tool=<下の TOOLS の名前> で開くと、そのページの画像になる。render.js がまとめて作る。
+  ツールを足すときは TOOLS に1つ足し、render.js の JOBS にも足す
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=JetBrains+Mono:wght@700;800&family=Noto+Sans+JP:wght@600;800&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    position: relative; overflow: hidden; background: #f6f8fc; color: #15191e;
+    font-family: "Inter", "Noto Sans JP", sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .aurora i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.55; }
+  .aurora i:nth-child(1) { background: #9cc5f7; width: 620px; height: 620px; top: -300px; left: -180px; }
+  .aurora i:nth-child(2) { background: #f3b6d9; width: 560px; height: 560px; top: -120px; right: -220px; }
+  .aurora i:nth-child(3) { background: #fde59a; width: 600px; height: 600px; bottom: -380px; left: 300px; }
+  .aurora i:nth-child(4) { background: #b8f0c8; width: 420px; height: 420px; bottom: -200px; right: -120px; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: linear-gradient(90deg, #4f8df5, #c86fd0 30%, #f39a6b 55%, #f6d365 78%, #7bd88f); }
+
+  .site { position: absolute; top: 34px; left: 44px; display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: #3a4048; }
+  .site .mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #4f8df5, #c86fd0 55%, #f39a6b); display: grid; place-items: center; color: #fff; font-size: 19px; }
+  .kind { position: absolute; top: 34px; right: 44px; padding: 6px 18px; border-radius: 999px; background: rgba(255,255,255,0.8); border: 1px solid rgba(20,40,70,0.1); font-size: 20px; font-weight: 800; color: #5d636b; }
+
+  .icons { position: relative; display: flex; gap: 22px; }
+  .icon { width: 150px; height: 150px; border-radius: 38px; display: grid; place-items: center; color: #fff; font-family: "JetBrains Mono", monospace; font-weight: 800; font-size: 54px; box-shadow: 0 16px 40px rgba(18, 44, 84, 0.20); background: linear-gradient(135deg, #4f8df5, #c86fd0 60%, #f39a6b); }
+  .icon.xml { background: linear-gradient(135deg, #f39a6b, #c86fd0 55%, #4f8df5); }
+  h1 { position: relative; margin-top: 34px; font-size: 62px; line-height: 1.2; font-weight: 800; white-space: nowrap; }
+  .sub { position: relative; margin-top: 10px; font-size: 28px; font-weight: 600; color: #5d636b; white-space: nowrap; }
+  .chips { position: relative; display: flex; gap: 12px; margin-top: 30px; }
+  .chips span { padding: 10px 22px; border-radius: 999px; background: #fff; border: 1px solid rgba(20,40,70,0.10); box-shadow: 0 8px 22px rgba(18,44,84,0.10); font-size: 24px; font-weight: 800; }
+  .chips .add { color: #1b7f3a; } .chips .rm { color: #c62828; }
+</style>
+</head>
+<body>
+  <div class="aurora"><i></i><i></i><i></i><i></i></div>
+  <div class="site"><span class="mark">f</span>friegen</div>
+  <div class="kind">Web ツール</div>
+  <div class="icons" id="icons"></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="chips" id="chips"></div>
+  <div class="bar"></div>
+<script>
+  var TOOLS = {
+    "json": { icons: [["{ }", ""]], title: "JSON フォーマッター・差分比較", sub: "整形・圧縮・違いの色分けを、ブラウザの中だけで", chips: ["整形", "圧縮", "<b class='rm'>−</b> 差分 <b class='add'>+</b>", "キー順を無視して比較"] },
+    "xml": { icons: [["&lt;/&gt;", "xml"]], title: "XML フォーマッター・差分比較", sub: "整形・圧縮・違いの色分けを、ブラウザの中だけで", chips: ["整形", "圧縮", "<b class='rm'>−</b> 差分 <b class='add'>+</b>", "コメント・CDATA も残す"] },
+    "index": { icons: [["{ }", ""], ["&lt;/&gt;", "xml"]], title: "開発で使える Web ツール", sub: "JSON・XML の整形と差分比較。無料・登録なし", chips: ["ブラウザの中だけで処理", "インストール不要"] }
+  };
+  var t = TOOLS[new URLSearchParams(location.search).get("tool")];
+  document.getElementById("icons").innerHTML = t.icons.map(function (i) { return '<div class="icon ' + i[1] + '">' + i[0] + "</div>"; }).join("");
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("sub").textContent = t.sub;
+  document.getElementById("chips").innerHTML = t.chips.map(function (c) { return "<span>" + c + "</span>"; }).join("");
+  document.fonts.ready.then(function () { document.body.dataset.ready = "1"; });
+</script>
+</body>
+</html>

@@ -30,6 +30,7 @@
 | `gohan/menu/` | 「ごはん屋さんで何食べよう？」（Android: `friegen/gohan_android`。2026-11-30 公開）がアプリから読むメニュー JSON。`manifest.json`（店ごとの最新版・URL・sha256・隠す印 `disabled`）と `<店>/menu-<版>.json`。**手で直さない**: gohan_android の `tools/menu/publish.py` で置く（手順は `friegen/app-idea` の `apps/gohan-gacha/menu-update.md`）。ここに `index.html` を置かない・どのページからもリンクしない。`robots.txt` の `Disallow: /gohan/menu/` を消さない。前の版は1つだけ残す |
 | `gohan/index.html`・`gohan/assets/` | 「ごはん屋さんで何食べよう？」の紹介ページ（日本語のみ）。**手で直さない**: gohan_android の `tools/lp/build.py` が作る（`python3 tools/lp/build.py ../friegen.github.io`）。アプリの共有の文章にこの URL が付く。2026-11-30 の公開で、`build.py` の `PUBLISHED` を True にして「近日公開」の札を Google Play へのボタンにした |
 | `gohan/privacy-policy.md` | 「ごはん屋さんで何食べよう？」のプライバシーポリシー（日本語のみ。アプリが日本語だけのため）。元は gohan_android の `store/privacy-policy.md`（直すときは両方を直す）。トップページのカードと紹介ページからリンクしている（2026-11-25 ユーザー指示）。2026-11-30 の公開で `sitemap: false` を外した |
+| `dev-tools/` | Web ツール（JSON・XML のフォーマッター・差分比較。2026-12-01 にユーザーのブログから移した）。下の「Web ツール」 |
 | `kataomoi-bluesky/` | 片思いチェッカー for Bluesky の紹介ページ（`index.html`・`assets/`）、プライバシーポリシー（Android・iOS）、子どもの安全基準（`child-safety.md`）、iOS 版のサポート |
 
 ### 言語
@@ -56,6 +57,16 @@
 - **iOS 版は未公開**。`privacy-policy-ios.md`・`support-ios.md` は App Store の審査で使うので置いてあるが、トップページからリンクせず、`sitemap: false` で検索に出していない
   - iOS 版が公開されたら: トップページのカードに「iOS」のタグ・App Store のボタン・iOS 版のサポートとプライバシーポリシーへのリンクを足し、2つのページの `sitemap: false` を外す
   - `support-ios.md` にはメールアドレス（`friegen.apps@gmail.com`。2026-11-25 に変えた）が書いてある（App Store のサポート先として別の作業で入れたもの）。外すなら問い合わせフォームなどに置き換える
+
+## Web ツール（`dev-tools/`）
+- 2026-12-01 に、ユーザーが前にブログに載せていた JSON・XML のフォーマッター・差分比較ツールを移した。**手書き**（Jekyll の枠を使わない静的な HTML）。日本語だけ
+  - `dev-tools/index.html`: 一覧。`json-diff/index.html`・`xml-diff/index.html`: ツールのページ（ツールの下に「使い方」「できること」「よくある質問」）
+  - `dev-tools/assets/`: `style.css`（見た目。ライト・ダーク）、`diff-tool.js`（共通: 差分の計算＝LCS、画面の動き）、`json.js`・`xml.js`（読み取りと整形）。入力はブラウザの中だけで処理し、どこにも送らない（ページにもそう書いている）
+  - XML は、正しい XML かどうかをブラウザの `DOMParser` で確かめてから、自前で字句に分けて整形する（宣言・コメント・CDATA・DOCTYPE を残すため）
+- `tools/` は公開しない作業用のフォルダなので、公開するツールは `dev-tools/` に置く
+- SEO: title・description・canonical・OGP・構造化データ（WebApplication・BreadcrumbList・FAQPage。一覧は CollectionPage）。og:image は `assets/og/dev-tools*.jpg`（元は `tools/og-image/devtool.html?tool=`、作り直しは `node tools/og-image/render.js dev-tools dev-tools-json dev-tools-xml`）
+- トップページのアプリの下の「Web ツール」（`<div class="tools">`）からリンクしている。ツールを足すときは、一覧のページ・トップページ・各ツールの「ほかのツール」・og:image にも足す
+- 動きを変えたら、サンプル・エラー（JSON の書き間違い、XML のタグの対応の誤り）・キー／属性のソートでの一致・圧縮・コピーを Playwright で確かめる
 
 ## 検索（SEO）
 - Google Search Console に `https://friegen.github.io/`（URL プレフィックス）を登録済み。確認は HTML タグで、**`index.html` と `_layouts/default.html` の両方の `google-site-verification` の行を消さない**（消すと確認が外れる）

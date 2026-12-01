@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  Web ツールの一覧（https://friegen.github.io/dev-tools/）。手書き。見た目は assets/style.css。
+  ツールを足すときは、このページの .cards にカードを1つ足し、トップページ（/index.html）の「Web ツール」にも足す。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web ツール — JSON・XML の整形と差分比較 | friegen</title>
+<meta name="description" content="開発で使える無料の Web ツール。JSON・XML の整形（フォーマット）・圧縮（minify）と、2つのデータの差分比較ができます。入力はブラウザの中だけで処理し、サーバーには送りません。">
+<meta name="theme-color" content="#0A6CD6">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://friegen.github.io/dev-tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="friegen">
+<meta property="og:title" content="Web ツール — JSON・XML の整形と差分比較">
+<meta property="og:description" content="JSON・XML の整形・圧縮と差分比較ができる無料の Web ツール。ブラウザの中だけで動きます。">
+<meta property="og:url" content="https://friegen.github.io/dev-tools/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://friegen.github.io/assets/og/dev-tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Web ツール — JSON・XML の整形と差分比較 — friegen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8DF5'/%3E%3Cstop offset='.5' stop-color='%23C86FD0'/%3E%3Cstop offset='1' stop-color='%23F39A6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='white'%3Ef%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dev-tools/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Web ツール — JSON・XML の整形と差分比較",
+      "url": "https://friegen.github.io/dev-tools/",
+      "inLanguage": "ja",
+      "hasPart": [
+        { "@type": "WebApplication", "name": "JSON フォーマッター・差分比較ツール", "url": "https://friegen.github.io/dev-tools/json-diff/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" } },
+        { "@type": "WebApplication", "name": "XML フォーマッター・差分比較ツール", "url": "https://friegen.github.io/dev-tools/xml-diff/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "トップ", "item": "https://friegen.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Web ツール" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">f</span>friegen</a>
+    <a class="header-link" href="/">トップページ</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">トップ</a></li>
+      <li aria-current="page">Web ツール</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <p class="kicker">Web ツール</p>
+    <h1>開発で使える Web ツール</h1>
+    <p class="lead">JSON や XML を読みやすく整えたり、2つのデータの違いを確かめたりできる無料のツールです。インストールも登録もいりません。</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/></svg>どのツールも、入力はブラウザの中だけで処理し、どこにも送りません</p>
+  </section>
+
+  <div class="cards">
+    <a class="card" href="/dev-tools/json-diff/">
+      <span class="card-icon" aria-hidden="true">{ }</span>
+      <div><h2>JSON フォーマッター・差分比較</h2><p>JSON の整形・圧縮と、2つの JSON の違いを行ごと・文字ごとに色分け。キーの順番を無視した比較にも対応。</p></div>
+    </a>
+    <a class="card" href="/dev-tools/xml-diff/">
+      <span class="card-icon xml" aria-hidden="true">&lt;/&gt;</span>
+      <div><h2>XML フォーマッター・差分比較</h2><p>XML の整形・圧縮と、違いの色分け。書き間違いの場所の表示、属性の順番を無視した比較。コメントや CDATA も残します。</p></div>
+    </a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><a href="/">トップページ</a> · © 2026 friegen</div>
+</footer>
+</body>
+</html>
