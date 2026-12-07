@@ -9,7 +9,7 @@
 - 開発者の名前は、日本語・英語とも「**friegen**」（2026-11-24 に「すとれん / stren」から戻した。ユーザーの指示）。本名・SNS で使っているハンドルネームは書かない
 - **メールアドレスはトップページ・紹介ページに載せない**（ユーザーの指示）
 - ユーザーのスクリーンショットに写った個人情報（番号・住所など）を書かない
-- 公開されていないアプリ・機能へのリンクは載せない（iOS 版は未公開。下の「片思いチェッカー」）。「ごはん屋さんで何食べよう？」は 2026-11-30 に Google Play で公開した（トップページのカードに Google Play のボタンを付け、プライバシーポリシーの `sitemap: false` を外した）
+- 公開されていないアプリ・機能へのリンクは載せない（iOS 版は未公開。下の「片思いチェッカー」）。「ごはん屋さんで何食べよう？」は 2026-11-30 に Google Play、2026-12-07 に App Store で公開した（トップページのカードに両方のボタンを付け、プライバシーポリシー・iOS 版のサポートの `sitemap: false` を外した）
 - 直したら、スマホの幅（390px）で横にはみ出さないこと、ライト・ダークの両方で読めることを確かめる（Playwright で表示してスクリーンショットを撮る）
   - 紹介ページの画像は `loading="lazy"`（見える所まで来たら読み込む）なので、全体のスクリーンショットはスクロールしてから撮る（撮らないと白く写る）
   - ローカルで Jekyll を動かすときは `gem install --install-dir <作業用のフォルダ> jekyll jekyll-sitemap` で入れて `jekyll build -d <出力先>`（`_site/`・`.jekyll-cache/` はコミットしない）
@@ -28,10 +28,10 @@
 | `assets/apps/` | トップページに出すアプリのアイコン（192×192）。ごはん屋さんは gohan_android の `app/src/main/ic_launcher-playstore.png` を縮めたもの |
 | `irodori-notes/` | いろどりメモの紹介ページ（9言語）とプライバシーポリシー、iOS 版のサポート |
 | `gohan/menu/` | 「ごはん屋さんで何食べよう？」（Android: `friegen/gohan_android`。2026-11-30 公開）がアプリから読むメニュー JSON。`manifest.json`（店ごとの最新版・URL・sha256・隠す印 `disabled`）と `<店>/menu-<版>.json`。**手で直さない**: gohan_android の `tools/menu/publish.py` で置く（手順は `friegen/app-idea` の `apps/gohan-gacha/menu-update.md`）。ここに `index.html` を置かない・どのページからもリンクしない。`robots.txt` の `Disallow: /gohan/menu/` を消さない。前の版は1つだけ残す |
-| `gohan/index.html`・`gohan/assets/` | 「ごはん屋さんで何食べよう？」の紹介ページ（日本語のみ）。**手で直さない**: gohan_android の `tools/lp/build.py` が作る（`python3 tools/lp/build.py ../friegen.github.io`）。アプリの共有の文章にこの URL が付く。2026-11-30 の公開で、`build.py` の `PUBLISHED` を True にして「近日公開」の札を Google Play へのボタンにした |
+| `gohan/index.html`・`gohan/assets/` | 「ごはん屋さんで何食べよう？」の紹介ページ（日本語のみ）。**手で直さない**: gohan_android の `tools/lp/build.py` が作る（`python3 tools/lp/build.py ../friegen.github.io`）。アプリの共有の文章にこの URL が付く。2026-11-30 の公開で、`build.py` の `PUBLISHED` を True にして「近日公開」の札を Google Play へのボタンにした。2026-12-07 の iOS 版の公開で、`APP_STORE_URL` を入れて App Store へのボタンも足した |
 | `gohan/privacy-policy.md` | 「ごはん屋さんで何食べよう？」のプライバシーポリシー（日本語のみ。アプリが日本語だけのため）。元は gohan_android の `store/privacy-policy.md`（直すときは両方を直す）。トップページのカードと紹介ページからリンクしている（2026-11-25 ユーザー指示）。2026-11-30 の公開で `sitemap: false` を外した |
-| `gohan/privacy-policy-ios.md` | 「ごはん屋さんで何食べよう？」**iOS 版**のプライバシーポリシー（日本語のみ。2026-12-01）。Android 版との違いは、共有（iOS の共有シート）・iCloud バックアップと機種変更・ATT（トラッキングの許可）。原稿はこのファイル（iOS のアプリ `friegen/gohan_iOS` の設定画面から開く）。**iOS 版は未公開**なので `sitemap: false` で、トップページ・紹介ページからリンクしない。公開したら `sitemap: false` を外し、トップページのカードにもリンクを足す。共通の内容（保存する情報・メニューの取得・広告）を直すときは Android 版のページもそろえる |
-| `gohan/support-ios.md` | 「ごはん屋さんで何食べよう？」**iOS 版**のサポート（App Store の「サポート URL」。日本語のみ。2026-12-01）。よくある質問と問い合わせ先のメールアドレス（`friegen.apps@gmail.com`。ほかのアプリの `support-ios.md` と同じ）、お店の運営会社からの削除・変更の依頼の受け口。**iOS 版は未公開**なので `sitemap: false` で、トップページ・紹介ページからリンクしない（アプリの中からもリンクしない。アプリにはメールアドレスを入れない決まり）。画面の文言・設定の項目・広告の出し方を変えたら、このページも直す |
+| `gohan/privacy-policy-ios.md` | 「ごはん屋さんで何食べよう？」**iOS 版**のプライバシーポリシー（日本語のみ。2026-12-01）。Android 版との違いは、共有（iOS の共有シート）・iCloud バックアップと機種変更・ATT（トラッキングの許可）。原稿はこのファイル（iOS のアプリ `friegen/gohan_iOS` の設定画面から開く）。iOS 版は 2026-12-07 に App Store で公開した（https://apps.apple.com/jp/app/id6841816218 ）ので、`sitemap: false` を外し、トップページのカードと紹介ページからリンクしている。共通の内容（保存する情報・メニューの取得・広告）を直すときは Android 版のページもそろえる |
+| `gohan/support-ios.md` | 「ごはん屋さんで何食べよう？」**iOS 版**のサポート（App Store の「サポート URL」。日本語のみ。2026-12-01）。よくある質問と問い合わせ先のメールアドレス（`friegen.apps@gmail.com`。ほかのアプリの `support-ios.md` と同じ）、お店の運営会社からの削除・変更の依頼の受け口。2026-12-07 の iOS 版の公開で `sitemap: false` を外し、トップページのカードと紹介ページからリンクしている（アプリの中からはリンクしない。アプリにはメールアドレスを入れない決まり）。画面の文言・設定の項目・広告の出し方を変えたら、このページも直す |
 | `dev-tools/` | Web ツール（JSON・XML のフォーマッター・差分比較。2026-12-01 にユーザーのブログから移した）。下の「Web ツール」 |
 | `kataomoi-bluesky/` | 片思いチェッカー for Bluesky の紹介ページ（`index.html`・`assets/`）、プライバシーポリシー（Android・iOS）、子どもの安全基準（`child-safety.md`）、iOS 版のサポート |
 
