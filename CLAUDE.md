@@ -22,6 +22,7 @@
 | `_config.yml` | サイトの題名・URL・jekyll-sitemap・公開しないファイル |
 | `robots.txt` | すべて許可（`/gohan/menu/` だけ禁止）＋サイトマップの場所。**消さない**（ないと AdMob が app-ads.txt を読めず「robots.txt が原因でクロールできない」になった） |
 | `app-ads.txt` | AdMob の確認用（`google.com, pub-6010304246508855, DIRECT, f08c47fec0942fa0`）。**変えない・消さない** |
+| `ads.txt` | AdSense の確認用（2026-12-09。サイトの所有権の確認に ads.txt の方法を選んだ）。中身は `app-ads.txt` と同じ1行（同じ AdSense / AdMob のアカウント `pub-6010304246508855`）。**変えない・消さない**（消すと確認が外れ、広告を出すようになったときに配信が止まる）。AdSense は審査を出したところ（github.io は通りにくいことがある） |
 | `assets/og.jpg` | トップページの og:image（SNS で共有したときに出る画像、1200×630）。元は `tools/og-image/og.html`。作り直すときは `node tools/og-image/render.js top`（Playwright で撮る）。アプリを足したら画像の中のアプリも足す |
 | `assets/og/` | プライバシーポリシーのページの og:image。元は `tools/og-image/policy.html`（`?app=` でアプリを選ぶ）、作り直しは `node tools/og-image/render.js`（`render.js` の `JOBS` に一覧がある）。ページの先頭の設定の `image:` で指定し、`_layouts/default.html` が og のタグを出す。iOS 版のページは未公開なので付けていない |
 | `tools/` | 公開しない作業用のもの（`_config.yml` の `exclude`） |
