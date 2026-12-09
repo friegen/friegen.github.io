@@ -77,6 +77,7 @@
 - 紹介ページには hreflang・canonical・meta description・OGP・構造化データ（SoftwareApplication）が入っている
 
 ## 広告・ストアとの関係
+- Google Play のアプリ（いろどりメモ・片思いチェッカー・ごはん屋さん）は、2026-12-09 に新しいデベロッパー アカウント「**friegen apps**」に移した（自宅の住所を出さないため。経緯と、新しいアプリの出し方は `friegen/app-idea` の `docs/play-account.md`・`docs/release-flow.md`）。移してもアプリ ID・ストアの掲載情報・ウェブサイトの欄は変わらない
 - Play Console の「ウェブサイト」はどちらのアプリも `https://friegen.github.io`。AdMob はこのドメインの `app-ads.txt` で確認している（確認済み）。ドメインを変える（独自ドメインにする）ときは、Play Console のウェブサイトと app-ads.txt の置き場所も合わせて変える必要がある
 - AdSense をこのサイトに載せることは技術的にはできるが、github.io は審査に通りにくいことがある（ユーザーがブログ化を検討中。本気でやるなら独自ドメインがおすすめと伝えてある）
 
