@@ -1,10 +1,198 @@
 {
   "schemaVersion": 1,
   "chain": "kfc",
-  "version": "2026.11.23",
-  "source": "公式サイトのメニュー（朝・夜）。カロリー・塩分は使わない",
-  "updatedAt": "2026-11-23",
+  "version": "2026.12.09",
+  "source": "公式サイトのメニュー（朝・夜・ランチ）。カロリー・塩分は使わない",
+  "updatedAt": "2026-12-09",
   "items": [
+    {
+      "id": "032870007",
+      "code": null,
+      "name": "フライングクリスマスシェアパック",
+      "nameEn": null,
+      "price": 2470,
+      "calorie": null,
+      "salt": null,
+      "category": "pack",
+      "covers": [],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": true,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032871007",
+      "code": null,
+      "name": "フライングクリスマスセット",
+      "nameEn": null,
+      "price": 1370,
+      "calorie": null,
+      "salt": null,
+      "category": "set",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": true,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032872007",
+      "code": null,
+      "name": "フライングクリスマスバーレル１０ピース",
+      "nameEn": null,
+      "price": 3730,
+      "calorie": null,
+      "salt": null,
+      "category": "pack",
+      "covers": [],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": true,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032873007",
+      "code": null,
+      "name": "フライングクリスマスバーレル１２ピース",
+      "nameEn": null,
+      "price": 4380,
+      "calorie": null,
+      "salt": null,
+      "category": "pack",
+      "covers": [],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": true,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032810007",
+      "code": null,
+      "name": "ドゥーム バーレル",
+      "nameEn": null,
+      "price": 1650,
+      "calorie": null,
+      "salt": null,
+      "category": "pack",
+      "covers": [],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": true,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032743007",
+      "code": null,
+      "name": "チキンクリームポットパイ",
+      "nameEn": null,
+      "price": 490,
+      "calorie": null,
+      "salt": null,
+      "category": "side",
+      "covers": [],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": true,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032751007",
+      "code": null,
+      "name": "チキンクリームポットパイセット",
+      "nameEn": null,
+      "price": 950,
+      "calorie": null,
+      "salt": null,
+      "category": "set",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": true,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032752007",
+      "code": null,
+      "name": "チキンクリームポットパイよくばりセット",
+      "nameEn": null,
+      "price": 1250,
+      "calorie": null,
+      "salt": null,
+      "category": "set",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": true,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
     {
       "id": "032776007",
       "code": null,
@@ -158,28 +346,6 @@
       "available": true
     },
     {
-      "id": "032810007",
-      "code": null,
-      "name": "ドゥーム バーレル",
-      "nameEn": null,
-      "price": 1650,
-      "calorie": null,
-      "salt": null,
-      "category": "pack",
-      "covers": [],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
       "id": "032815007",
       "code": null,
       "name": "生姜香る温辛チキン",
@@ -188,6 +354,28 @@
       "calorie": null,
       "salt": null,
       "category": "chicken",
+      "covers": [],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "033581007",
+      "code": null,
+      "name": "生姜香る温辛チキン４ピースパック",
+      "nameEn": null,
+      "price": 1240,
+      "calorie": null,
+      "salt": null,
+      "category": "pack",
       "covers": [],
       "requires": null,
       "flags": {
@@ -267,28 +455,6 @@
         "lunch": false,
         "topping": false,
         "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "032311007",
-      "code": null,
-      "name": "おもちと濃厚カスタードの月見パイ",
-      "nameEn": null,
-      "price": 320,
-      "calorie": null,
-      "salt": null,
-      "category": "side",
-      "covers": [],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": true,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
         "takeoutOnly": false
       },
       "available": true
@@ -1579,6 +1745,600 @@
         "dessert": false,
         "drinkBar": false,
         "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "031834007",
+      "code": null,
+      "name": "オリジナルチキンバーガーコンビ",
+      "nameEn": null,
+      "price": 590,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032604007",
+      "code": null,
+      "name": "和風チキンカツバーガーコンビ",
+      "nameEn": null,
+      "price": 590,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032595007",
+      "code": null,
+      "name": "オリジナルチキンバーガーセット",
+      "nameEn": null,
+      "price": 790,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032597007",
+      "code": null,
+      "name": "オリジナルチキンレッドホットバーガーセット",
+      "nameEn": null,
+      "price": 840,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032598007",
+      "code": null,
+      "name": "オリジナルチキンチーズバーガーセット",
+      "nameEn": null,
+      "price": 840,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032599007",
+      "code": null,
+      "name": "オリジナルチキンてりやきバーガーセット",
+      "nameEn": null,
+      "price": 840,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032804007",
+      "code": null,
+      "name": "プレミアバーガーセット",
+      "nameEn": null,
+      "price": 1050,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032805007",
+      "code": null,
+      "name": "プレミアチーズバーガーセット",
+      "nameEn": null,
+      "price": 1090,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032596007",
+      "code": null,
+      "name": "和風チキンカツバーガーセット",
+      "nameEn": null,
+      "price": 790,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032600007",
+      "code": null,
+      "name": "てりやきツイスターセット",
+      "nameEn": null,
+      "price": 690,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032601007",
+      "code": null,
+      "name": "ペッパーマヨツイスターセット",
+      "nameEn": null,
+      "price": 690,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032602007",
+      "code": null,
+      "name": "オリジナルチキン2ピースセット",
+      "nameEn": null,
+      "price": 940,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032603007",
+      "code": null,
+      "name": "チキン＆ビスケットセット",
+      "nameEn": null,
+      "price": 590,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032605007",
+      "code": null,
+      "name": "オリジナルチキンバーガーよくばりセット",
+      "nameEn": null,
+      "price": 1090,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032607007",
+      "code": null,
+      "name": "オリジナルチキンレッドホットバーガーよくばりセット",
+      "nameEn": null,
+      "price": 1140,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032608007",
+      "code": null,
+      "name": "オリジナルチキンチーズバーガーよくばりセット",
+      "nameEn": null,
+      "price": 1140,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032609007",
+      "code": null,
+      "name": "オリジナルチキンてりやきバーガーよくばりセット",
+      "nameEn": null,
+      "price": 1140,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032806007",
+      "code": null,
+      "name": "プレミアバーガーよくばりセット",
+      "nameEn": null,
+      "price": 1350,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032808007",
+      "code": null,
+      "name": "プレミアチーズバーガーよくばりセット",
+      "nameEn": null,
+      "price": 1390,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032606007",
+      "code": null,
+      "name": "和風チキンカツバーガーよくばりセット",
+      "nameEn": null,
+      "price": 1090,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032610007",
+      "code": null,
+      "name": "てりやきツイスターよくばりセット",
+      "nameEn": null,
+      "price": 990,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032611007",
+      "code": null,
+      "name": "ペッパーマヨツイスターよくばりセット",
+      "nameEn": null,
+      "price": 990,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "032612007",
+      "code": null,
+      "name": "オリジナルチキン3ピースよくばりセット",
+      "nameEn": null,
+      "price": 1240,
+      "calorie": null,
+      "salt": null,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "fries",
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
         "topping": false,
         "limited": false,
         "takeoutOnly": false

@@ -3,21 +3,21 @@
   "chains": [
     {
       "id": "bikkuri-donkey",
-      "latest": "2026.11.23",
-      "url": "bikkuri-donkey/menu-2026.11.23.json",
-      "sha256": "6d33bcf6161a5a30c4ed23922cd8e299708a2570b56811127f68dc89e9e00992"
+      "latest": "2026.12.09",
+      "url": "bikkuri-donkey/menu-2026.12.09.json",
+      "sha256": "8cf1aac57dfc0a3d3689e9298c064e341169f5b1371e68412b1b2a51db5b711f"
     },
     {
       "id": "dennys",
-      "latest": "2026.11.23",
-      "url": "dennys/menu-2026.11.23.json",
-      "sha256": "8204e7536b01d9e867eb39d57a8eea280a8f29491d5e1fb79a1a7d3a8d350c1e"
+      "latest": "2026.12.09",
+      "url": "dennys/menu-2026.12.09.json",
+      "sha256": "9c894dd510c6bddb842071530f421f908389d918e30f3989009ff2f0f006153f"
     },
     {
       "id": "hidakaya",
-      "latest": "2026.11.25",
-      "url": "hidakaya/menu-2026.11.25.json",
-      "sha256": "7d94901146a45a4590f0bb8d919e67b8eb572bda7fa7e1824b1a7b1adb54e5be"
+      "latest": "2026.12.09",
+      "url": "hidakaya/menu-2026.12.09.json",
+      "sha256": "9dedcd754ba21666650d727ebfe77d684dfb5e32a3a816dc3a9a62cca54c79ed"
     },
     {
       "id": "ikinari-steak",
@@ -27,15 +27,15 @@
     },
     {
       "id": "joyfull",
-      "latest": "2026.11.23",
-      "url": "joyfull/menu-2026.11.23.json",
-      "sha256": "773f9651da0585e0fa7902223f5cffe0db6a2aa45129ab56013ff1f6cd1c3335"
+      "latest": "2026.12.09",
+      "url": "joyfull/menu-2026.12.09.json",
+      "sha256": "a28ad81f3d4e74de1cf71695404bf6645c4705219f8c8d3a5602f78d0b358575"
     },
     {
       "id": "kfc",
-      "latest": "2026.11.25",
-      "url": "kfc/menu-2026.11.25.json",
-      "sha256": "adc65463a935d3dd9d16ae9e5e17e19ea9eb5550593d8be829b500d1eb050560"
+      "latest": "2026.12.09",
+      "url": "kfc/menu-2026.12.09.json",
+      "sha256": "14cfbaf65170888aff1a1f40564facddb1f0f5e248240b0267886de2e65e02a8"
     },
     {
       "id": "marugame",
@@ -45,9 +45,9 @@
     },
     {
       "id": "ootoya",
-      "latest": "2026.11.25",
-      "url": "ootoya/menu-2026.11.25.json",
-      "sha256": "72b3fc4b1ef817b4c9b90878de8b850757d65822894557df8bfe4d8e40679faa"
+      "latest": "2026.12.09",
+      "url": "ootoya/menu-2026.12.09.json",
+      "sha256": "280a9d4874c93e27b39b746c22f56c2e2b94826525a9e212e489e5cadfbdff93"
     },
     {
       "id": "saizeriya",
@@ -57,9 +57,9 @@
     },
     {
       "id": "zetteria",
-      "latest": "2026.11.23",
-      "url": "zetteria/menu-2026.11.23.json",
-      "sha256": "64869a2d09b4e9cc845e03a0af8342487fdb0c5b0c64152c82429348f223876b"
+      "latest": "2026.12.09",
+      "url": "zetteria/menu-2026.12.09.json",
+      "sha256": "c04b5150496b14e663bdd736a87c0805c7f882c2c374e64087ce2143bd29a526"
     }
   ]
 }
