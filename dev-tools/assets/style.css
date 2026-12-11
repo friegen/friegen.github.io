@@ -38,6 +38,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--text); line-height: 1.8; font-size: 16px;
@@ -86,6 +87,8 @@ a { color: var(--brand); }
 .dt button:hover { border-color: var(--brand); color: var(--brand); }
 .dt button.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
 @media (prefers-color-scheme: dark) { .dt button.primary { color: #0d1116; } }
+.dt button:disabled { opacity: 0.45; cursor: default; }
+.dt button:disabled:hover { border-color: var(--line); color: var(--text); }
 .dt button.primary:hover { filter: brightness(1.08); color: #fff; }
 @media (prefers-color-scheme: dark) { .dt button.primary:hover { color: #0d1116; } }
 .dt button:focus-visible, .dt select:focus-visible, .dt textarea:focus-visible, .dt [tabindex]:focus-visible, .dt input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
@@ -136,6 +139,13 @@ mark.dt-ch-add { background: var(--add-strong); color: inherit; border-radius: 3
 .content ul, .content ol { padding-left: 1.4em; }
 .content li + li { margin-top: 4px; }
 .content code { font-family: var(--mono); font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); }
+.content kbd { font-family: var(--mono); font-size: 0.85em; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); border-bottom-width: 2px; background: var(--surface); }
+.content pre { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-family: var(--mono); font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre; }
+.content pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+/* 本文の表（class のない table。ツールだけの表は各ツールの CSS） */
+.content table:not([class]) { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.6; }
+.content table:not([class]) th, .content table:not([class]) td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.content table:not([class]) thead th { background: var(--surface-2); }
 .features { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .features li { margin: 0 !important; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
 .features strong { display: block; }
@@ -151,11 +161,36 @@ details > p { margin: 8px 0 0; color: var(--muted); }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
 .card { display: flex; gap: 16px; align-items: flex-start; padding: 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--text); text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease; }
 .card:hover { transform: translateY(-3px); border-color: var(--brand); }
-.card-icon { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-family: var(--mono); font-weight: 800; font-size: 20px; color: #fff; background: linear-gradient(135deg, #4f8df5, #c86fd0 60%, #f39a6b); }
-.card-icon.xml { background: linear-gradient(135deg, #f39a6b, #c86fd0 55%, #4f8df5); }
+.card-icon { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-family: var(--mono); font-weight: 800; font-size: var(--ti-fs, 20px); letter-spacing: -0.02em; color: #fff; background: linear-gradient(135deg, #4f8df5, #c86fd0 60%, #f39a6b); }
 .card h2, .card h3 { margin: 0; font-size: 18px; line-height: 1.4; border: 0; padding: 0; }
+.card-title { display: block; font-size: 16px; font-weight: 700; line-height: 1.45; }
 .card p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+/* ツールのアイコン（ほかのツール・一覧で共通。色は og:image の tools/og-image/devtool.html と同じ。トップページ index.html にも同じ色がある）
+   ti-json は .card-icon のままの色 */
+.card-icon.ti-xml { background: linear-gradient(135deg, #f39a6b, #c86fd0 55%, #4f8df5); }
+.card-icon.ti-diff { background: linear-gradient(135deg, #7bd88f, #4f8df5 60%, #c86fd0); }
+.card-icon.ti-yaml, .card-icon.ti-csv { background: linear-gradient(135deg, #f6d365, #f39a6b 55%, #c86fd0); }
+.card-icon.ti-b64, .card-icon.ti-url, .card-icon.ti-jwt { background: linear-gradient(135deg, #c86fd0, #4f8df5 60%, #7bd88f); }
+.card-icon.ti-time { background: linear-gradient(135deg, #4f8df5, #7bd88f 60%, #f6d365); }
+.card-icon.ti-strings { background: linear-gradient(135deg, #4f8df5, #0a6cd6); }
+.card-icon.ti-yaml, .card-icon.ti-csv, .card-icon.ti-jwt { --ti-fs: 15px; }
+
+/* 一覧のページの種類ごとの見出し */
+.cat { margin: 32px 0 0; }
+.cat-title { margin: 0 0 4px; font-size: 20px; line-height: 1.4; }
+.cat-desc { margin: 0; color: var(--muted); font-size: 14px; }
+.cat .cards { margin: 14px 0 0; }
+
+/* 各ツールの下の「ほかのツール」（種類ごとに小さなカード） */
 .related { margin: 8px 0 0; }
+.content .related-cat { margin: 20px 0 8px; font-size: 14px; color: var(--muted); }
+.content .related-cat:first-child { margin-top: 4px; }
+.cards-sm { gap: 10px; margin: 0; }
+.cards-sm .card { gap: 12px; padding: 12px 14px; border-radius: 14px; box-shadow: none; }
+.cards-sm .card-icon { width: 44px; height: 44px; border-radius: 12px; --ti-fs: 16px; }
+.cards-sm .card-icon.ti-yaml, .cards-sm .card-icon.ti-csv, .cards-sm .card-icon.ti-jwt { --ti-fs: 12.5px; }
+.cards-sm .card p { margin-top: 2px; font-size: 13px; line-height: 1.6; }
 
 .site-footer { padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: 13px; }
 .site-footer a { color: var(--muted); }

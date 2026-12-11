@@ -181,11 +181,55 @@
     </details>
 
     <h2>ほかのツール</h2>
-    <div class="cards related">
-      <a class="card" href="/dev-tools/xml-diff/">
-        <span class="card-icon xml" aria-hidden="true">&lt;/&gt;</span>
-        <div><h3>XML フォーマッター・差分比較</h3><p>XML の整形・圧縮と、違いの色分け。コメントや CDATA もそのまま残します。</p></div>
-      </a>
+    <div class="related">
+      <h3 class="related-cat">整形・比較</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/xml-diff/">
+          <span class="card-icon ti-xml" aria-hidden="true">&lt;/&gt;</span>
+          <div><strong class="card-title">XML フォーマッター・差分比較</strong><p>XML の整形・圧縮と、違いの色分け。書き間違いの場所を示し、コメントや CDATA も残します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/text-diff/">
+          <span class="card-icon ti-diff" aria-hidden="true">±</span>
+          <div><strong class="card-title">テキスト比較・差分チェック</strong><p>2つの文章やコードの違いを、行ごと・文字ごとに色分け。全角・半角や空白の違いを無視しても比べられます。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">変換</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-yaml-csv/">
+          <span class="card-icon ti-yaml" aria-hidden="true">YML</span>
+          <div><strong class="card-title">JSON ⇄ YAML 変換・YAML 整形</strong><p>JSON と YAML の相互変換と、YAML の整形・圧縮。書き間違いの行や YAML の落とし穴も教えます。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/csv-json/">
+          <span class="card-icon ti-csv" aria-hidden="true">CSV</span>
+          <div><strong class="card-title">CSV ⇄ JSON 変換</strong><p>CSV と JSON の相互変換。入れ子の列、Excel 向けの BOM、Shift_JIS の CSV にも対応。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">エンコード・デコード</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/base64/">
+          <span class="card-icon ti-b64" aria-hidden="true">64</span>
+          <div><strong class="card-title">Base64 エンコード・デコード</strong><p>文字列・画像を Base64 に変換し、元に戻します。日本語（UTF-8・Shift_JIS）や Base64URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/url-encode/">
+          <span class="card-icon ti-url" aria-hidden="true">%</span>
+          <div><strong class="card-title">URL エンコード・デコード</strong><p>日本語を含む URL のエンコード・デコード。フォーム形式（+）や Shift_JIS の URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/jwt-decode/">
+          <span class="card-icon ti-jwt" aria-hidden="true">JWT</span>
+          <div><strong class="card-title">JWT デコード</strong><p>JWT のヘッダー・ペイロードを読みやすく表示。exp・iat を日本時間にし、期限切れかどうかも示します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/unix-time/">
+          <span class="card-icon ti-time" aria-hidden="true">時</span>
+          <div><strong class="card-title">Unix 時間 変換</strong><p>Unix 時間（タイムスタンプ）と日本時間・UTC・ISO 8601 を相互に変換。秒・ミリ秒は桁数で自動で判定。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">スマホアプリ開発</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/strings-xcstrings/">
+          <span class="card-icon ti-strings" aria-hidden="true">文</span>
+          <div><strong class="card-title">strings.xml ⇄ xcstrings 変換</strong><p>Android の strings.xml と iOS の Localizable.xcstrings を相互に変換。複数の言語・plurals に対応。</p></div>
+        </a>
+      </div>
     </div>
   </div>
 </main>

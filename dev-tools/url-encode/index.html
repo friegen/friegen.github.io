@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<!--
+  URL エンコード・デコード（https://friegen.github.io/dev-tools/url-encode/）。手書き。
+  見た目は ../assets/style.css（共通）と ../assets/encode-decode.css、動きは ../assets/encode-decode.js（Base64・URL・JWT・Unix 時間の4ページで共通）。
+  入力はブラウザの中だけで処理し、どこにも送らない。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL エンコード・デコード（日本語・Shift_JIS 対応）| friegen</title>
+<meta name="description" content="URL エンコード・デコードの無料ツール。encodeURIComponent・encodeURI・フォーム形式（+ と %20）を切り替え、日本語の UTF-8・Shift_JIS・EUC-JP に対応。入力はブラウザの外に送りません。">
+<meta name="theme-color" content="#0A6CD6">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://friegen.github.io/dev-tools/url-encode/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="friegen">
+<meta property="og:title" content="URL エンコード・デコード">
+<meta property="og:description" content="encodeURIComponent・encodeURI・フォーム形式を切り替えられる URL エンコード・デコードのツール。Shift_JIS にも対応。ブラウザの中だけで動きます。">
+<meta property="og:url" content="https://friegen.github.io/dev-tools/url-encode/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://friegen.github.io/assets/og/dev-tools-url-encode.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="URL エンコード・デコード — friegen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8DF5'/%3E%3Cstop offset='.5' stop-color='%23C86FD0'/%3E%3Cstop offset='1' stop-color='%23F39A6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='700' text-anchor='middle' fill='white'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dev-tools/assets/style.css">
+<link rel="stylesheet" href="/dev-tools/assets/encode-decode.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "URL エンコード・デコードツール",
+      "url": "https://friegen.github.io/dev-tools/url-encode/",
+      "description": "URL エンコード（パーセントエンコーディング）・デコードを行う無料のオンラインツール。encodeURIComponent・encodeURI・フォーム形式・RFC 3986 を切り替え、UTF-8・Shift_JIS・EUC-JP に対応。入力はブラウザの中だけで処理します。",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "image": "https://friegen.github.io/assets/og/dev-tools-url-encode.jpg",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "friegen",
+        "url": "https://friegen.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://friegen.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Web ツール",
+          "item": "https://friegen.github.io/dev-tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "URL エンコード・デコード"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "入力した URL や文字はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。エンコードもデコードも、すべてお使いのブラウザの中で行います。入力した内容をサーバーに送ったり、保存したりすることはありません。トークンや個人情報の入った URL も安心して確かめられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "encodeURIComponent と encodeURI のどちらを使えばいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "クエリの値やパスの一部など、URL の「部品」を作るときは encodeURIComponent を使います。encodeURI は / ? & = などを残すので、すでにできあがった URL 全体に日本語が混ざっているときだけに使います。迷ったら encodeURIComponent が安全です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Shift_JIS でエンコードされた URL をデコードできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。「文字コード」で Shift_JIS を選んでください。UTF-8 のまま読めないバイトがあったときは、Shift_JIS・EUC-JP で読めるかを調べて「Shift_JIS で読む」ボタンを出します。エンコードも Shift_JIS・EUC-JP で行えます（ブラウザがフォームを送るときと同じ表を使うので、①・髙 などの Windows の機種依存文字も変換できます。Mac で入力した 〜（波ダッシュ）は、Windows の ～ と同じ位置 %81%60 にします。絵文字など Shift_JIS にない文字は変換できません）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "デコードしても % が残ります。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "二重にエンコードされている（% が %25 になっている）かもしれません。結果に %XX が残っているときは「もう一度デコードする」ボタンが出ます。% のあとが 16 進数 2 けたになっていない「%」は、そのまま残します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "+ が空白にならない・空白が + になる理由は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "+ を空白とみなすのはフォーム形式（application/x-www-form-urlencoded）の決まりで、ふつうのパーセントエンコーディングでは + は + のままです。デコードでは「+ を空白にする」、エンコードでは「方式」で、どちらに合わせるかを選べます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どのくらい長い文字列まで使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "数 MB の文字列でも変換できます。結果が 100 万文字を超えるときは欄には先頭だけを表示し、全体は「コピー」か「テキストファイルとして保存」で取り出せます。クエリの一覧は最初の 300 個まで表示します。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">ツールへ移動</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">f</span>friegen</a>
+    <a class="header-link" href="/dev-tools/">Web ツール一覧</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">トップ</a></li>
+      <li><a href="/dev-tools/">Web ツール</a></li>
+      <li aria-current="page">URL エンコード・デコード</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <p class="kicker">Web ツール</p>
+    <h1>URL エンコード・デコード</h1>
+    <p class="lead">日本語や記号の入った文字を URL で使える形（%E3%81%82 のようなパーセントエンコーディング）に変えたり、元に戻したりできる無料のツールです。encodeURIComponent と encodeURI、+ と %20 の違いや、Shift_JIS の URL にも対応しています。</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/></svg>入力した URL や文字はブラウザの中だけで処理し、どこにも送りません</p>
+  </section>
+
+  <nav class="ed-switch" aria-label="エンコード・デコードのツール">
+    <a href="/dev-tools/base64/">Base64</a>
+    <a href="/dev-tools/url-encode/" aria-current="page">URL エンコード</a>
+    <a href="/dev-tools/jwt-decode/">JWT デコード</a>
+    <a href="/dev-tools/unix-time/">Unix 時間</a>
+  </nav>
+
+  <section class="dt" id="tool" aria-label="URL エンコード・デコードツール">
+    <noscript><p class="dt-noscript">このツールは JavaScript を使います。ブラウザの設定で JavaScript をオンにしてください。</p></noscript>
+    <div id="ed-root" class="ed-root" data-tool="url">
+      <div class="dt-toolbar">
+        <div class="ed-mode" role="radiogroup" aria-label="変換の向き">
+          <label><input type="radio" name="ed-mode" value="encode" checked><span>エンコード</span></label>
+          <label><input type="radio" name="ed-mode" value="decode"><span>デコード</span></label>
+        </div>
+        <label data-show="encode">方式
+          <select data-role="method">
+            <option value="component" selected>encodeURIComponent（値・部品）</option>
+            <option value="uri">encodeURI（URL 全体）</option>
+            <option value="form">フォーム形式（空白を +）</option>
+            <option value="rfc3986">RFC 3986（!'()* も変換）</option>
+          </select>
+        </label>
+        <label data-show="decode"><input type="checkbox" data-role="plus">+ を空白にする</label>
+        <label>文字コード
+          <select data-role="charset">
+            <option value="utf-8" selected>UTF-8</option>
+            <option value="shift_jis">Shift_JIS</option>
+            <option value="euc-jp">EUC-JP</option>
+          </select>
+        </label>
+        <span class="dt-spacer"></span>
+        <div class="dt-buttons">
+          <button type="button" class="primary" data-action="sample">サンプルを入れる</button>
+          <button type="button" data-action="swap">⇅ 結果を入力へ</button>
+          <button type="button" data-action="clear">クリア</button>
+        </div>
+      </div>
+      <div class="dt-grid ed-grid-io">
+        <div class="dt-panel">
+          <div class="dt-panel-head"><label for="ed-input" data-role="input-label">元の文字列</label><span class="ed-stat" data-role="input-stat"></span></div>
+          <textarea id="ed-input" data-role="input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ここに文字や URL を入力・貼り付け"></textarea>
+        </div>
+        <div class="dt-panel">
+          <div class="dt-panel-head"><span id="ed-out-label" data-role="output-label">エンコードした結果</span><span class="ed-head-right"><span class="ed-stat" data-role="output-stat"></span><button type="button" data-action="copy">コピー</button></span></div>
+          <textarea data-role="output" readonly spellcheck="false" aria-labelledby="ed-out-label"></textarea>
+        </div>
+      </div>
+      <div class="ed-notes" data-role="notes" aria-live="polite"></div>
+      <div class="dt-panel ed-table-wrap" data-role="query" hidden>
+        <div class="dt-panel-head"><span id="ed-query-label">クエリパラメーター（デコードした値。+ は空白として読みます）</span><span class="ed-stat" data-role="query-count"></span></div>
+        <table class="ed-table ed-kv" aria-labelledby="ed-query-label">
+          <thead><tr><th scope="col">キー</th><th scope="col">値</th></tr></thead>
+          <tbody data-role="query-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="content narrow">
+    <h2>使い方</h2>
+    <ol>
+      <li><strong>エンコード</strong>: 左の欄に日本語や記号の入った文字を入れると、右に <code>%E3%81%82</code> のような形（パーセントエンコーディング）で出ます。上の「方式」で、変える記号の範囲を選べます。</li>
+      <li><strong>デコード</strong>: 上の「デコード」を選び、<code>%XX</code> の入った URL や文字列を貼り付けます。URL を丸ごと貼り付けると、下にクエリパラメーター（<code>?</code> のあとの <code>キー=値</code>）の一覧も出ます（一覧では、サーバーが読むときと同じく + を空白にします）。</li>
+      <li>文字化けするときは「文字コード」を Shift_JIS や EUC-JP に変えます。UTF-8 で読めないときは、ほかの文字コードで読めるかを調べてお知らせします。</li>
+      <li>「⇅ 結果を入力へ」で、結果を入力の欄に移して逆向きに変換できます。</li>
+    </ol>
+
+    <h2>できること</h2>
+    <ul class="features">
+      <li><strong>4 つの方式</strong><span>encodeURIComponent・encodeURI・フォーム形式（+）・RFC 3986 を切り替え</span></li>
+      <li><strong>Shift_JIS・EUC-JP</strong><span>古いサイトの日本語の URL もエンコード・デコードできます</span></li>
+      <li><strong>+ と %20</strong><span>デコードで + を空白として読むかを選べます</span></li>
+      <li><strong>クエリの一覧</strong><span>長い URL のパラメーターを、キーと値の表にして見せます</span></li>
+      <li><strong>二重エンコードに気づける</strong><span><code>%2520</code> のように二重になっているときはお知らせします</span></li>
+      <li><strong>ブラウザの中だけで処理</strong><span>トークンや個人情報の入った URL も、外に送らずに確かめられます</span></li>
+    </ul>
+
+    <h2>URL エンコード（パーセントエンコーディング）とは</h2>
+    <p>URL に使える文字は英数字といくつかの記号だけなので、日本語や空白、URL の中で特別な意味を持つ記号（<code>&amp;</code> <code>=</code> <code>?</code> <code>#</code> など）は、文字をバイトにして <code>%</code> と 16 進数 2 けたで表します。たとえば「あ」は UTF-8 で 3 バイト（E3 81 82）なので <code>%E3%81%82</code>、空白は <code>%20</code> になります。</p>
+
+    <h3>encodeURIComponent と encodeURI の違い</h3>
+    <table>
+      <thead><tr><th scope="col">方式</th><th scope="col">そのまま残す記号</th><th scope="col">使うところ</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">encodeURIComponent</th><td><code>- _ . ! ~ * ' ( )</code></td><td>クエリの値、パスの 1 区切りなど URL の部品</td></tr>
+        <tr><th scope="row">encodeURI</th><td>上に加えて <code>; , / ? : @ &amp; = + $ #</code></td><td>すでに組み立てた URL 全体</td></tr>
+        <tr><th scope="row">フォーム形式</th><td><code>* - . _</code>（空白は <code>+</code>）</td><td>フォームの送信、<code>URLSearchParams</code></td></tr>
+        <tr><th scope="row">RFC 3986</th><td><code>- . _ ~</code></td><td>OAuth 1.0 の署名など、厳密さが要るところ</td></tr>
+      </tbody>
+    </table>
+    <p>クエリの値に <code>&amp;</code> や <code>=</code> が入るときに encodeURI を使うと、値の途中で区切られてしまいます。値を 1 つずつ encodeURIComponent でエンコードしてからつなげるのが安全です。英数字はどの方式でも変わりません。</p>
+
+    <h3>+ と %20 の違い</h3>
+    <p>空白は、URL のパスでは <code>%20</code>、フォームの送信（<code>application/x-www-form-urlencoded</code>）では <code>+</code> で表します。Google の検索の URL などでクエリの空白が <code>+</code> になっているのはこのためです。JavaScript の <code>decodeURIComponent</code> は <code>+</code> を空白に戻さないので、フォーム形式の文字列を読むときは「+ を空白にする」をオンにします（<code>URLSearchParams</code> は空白に戻します）。本当の <code>+</code> は <code>%2B</code> とエンコードされます。</p>
+
+    <h3>プログラムでの書き方</h3>
+<pre><code>// JavaScript
+encodeURIComponent("東京 &amp; 大阪")     // "%E6%9D%B1%E4%BA%AC%20%26%20%E5%A4%A7%E9%98%AA"
+new URLSearchParams({ q: "東京 大阪" }).toString()  // "q=%E6%9D%B1%E4%BA%AC+%E5%A4%A7%E9%98%AA"
+
+// Kotlin（Android）
+Uri.encode("東京 &amp; 大阪")                          // android.net.Uri（空白は %20）
+java.net.URLEncoder.encode("東京 大阪", "UTF-8")   // フォーム形式（空白は +）
+
+// Swift（iOS）
+"東京 &amp; 大阪".addingPercentEncoding(withAllowedCharacters: .alphanumerics)
+URLComponents(string: url)?.queryItems            // デコードしたクエリの一覧</code></pre>
+
+    <h2>よくある質問</h2>
+    <details>
+      <summary>入力した URL や文字はどこかに送られますか？</summary>
+      <p>いいえ。エンコードもデコードも、すべてお使いのブラウザの中で行います。入力した内容をサーバーに送ったり、保存したりすることはありません。トークンや個人情報の入った URL も安心して確かめられます。</p>
+    </details>
+    <details>
+      <summary>encodeURIComponent と encodeURI のどちらを使えばいいですか？</summary>
+      <p>クエリの値やパスの一部など、URL の「部品」を作るときは encodeURIComponent を使います。encodeURI は <code>/</code> <code>?</code> <code>&amp;</code> <code>=</code> などを残すので、すでにできあがった URL 全体に日本語が混ざっているときだけに使います。迷ったら encodeURIComponent が安全です。</p>
+    </details>
+    <details>
+      <summary>Shift_JIS でエンコードされた URL をデコードできますか？</summary>
+      <p>できます。「文字コード」で Shift_JIS を選んでください。UTF-8 のまま読めないバイトがあったときは、Shift_JIS・EUC-JP で読めるかを調べて「Shift_JIS で読む」ボタンを出します。エンコードも Shift_JIS・EUC-JP で行えます（ブラウザがフォームを送るときと同じ表を使うので、①・髙 などの Windows の機種依存文字も変換できます。Mac で入力した 〜（波ダッシュ）は、Windows の ～ と同じ位置 %81%60 にします。絵文字など Shift_JIS にない文字は変換できません）。</p>
+    </details>
+    <details>
+      <summary>デコードしても <code>%</code> が残ります。</summary>
+      <p>二重にエンコードされている（<code>%</code> が <code>%25</code> になっている）かもしれません。結果に <code>%XX</code> が残っているときは「もう一度デコードする」ボタンが出ます。<code>%</code> のあとが 16 進数 2 けたになっていない「%」は、そのまま残します。</p>
+    </details>
+    <details>
+      <summary><code>+</code> が空白にならない・空白が <code>+</code> になる理由は？</summary>
+      <p>+ を空白とみなすのはフォーム形式（<code>application/x-www-form-urlencoded</code>）の決まりで、ふつうのパーセントエンコーディングでは + は + のままです。デコードでは「+ を空白にする」、エンコードでは「方式」で、どちらに合わせるかを選べます。</p>
+    </details>
+    <details>
+      <summary>どのくらい長い文字列まで使えますか？</summary>
+      <p>数 MB の文字列でも変換できます。結果が 100 万文字を超えるときは欄には先頭だけを表示し、全体は「コピー」か「テキストファイルとして保存」で取り出せます。クエリの一覧は最初の 300 個まで表示します。</p>
+    </details>
+
+    <h2>ほかのツール</h2>
+    <div class="related">
+      <h3 class="related-cat">整形・比較</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-diff/">
+          <span class="card-icon ti-json" aria-hidden="true">{ }</span>
+          <div><strong class="card-title">JSON フォーマッター・差分比較</strong><p>JSON の整形・圧縮と、2つの JSON の違いを色分け。キーの順番を無視した比較にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/xml-diff/">
+          <span class="card-icon ti-xml" aria-hidden="true">&lt;/&gt;</span>
+          <div><strong class="card-title">XML フォーマッター・差分比較</strong><p>XML の整形・圧縮と、違いの色分け。書き間違いの場所を示し、コメントや CDATA も残します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/text-diff/">
+          <span class="card-icon ti-diff" aria-hidden="true">±</span>
+          <div><strong class="card-title">テキスト比較・差分チェック</strong><p>2つの文章やコードの違いを、行ごと・文字ごとに色分け。全角・半角や空白の違いを無視しても比べられます。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">変換</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-yaml-csv/">
+          <span class="card-icon ti-yaml" aria-hidden="true">YML</span>
+          <div><strong class="card-title">JSON ⇄ YAML 変換・YAML 整形</strong><p>JSON と YAML の相互変換と、YAML の整形・圧縮。書き間違いの行や YAML の落とし穴も教えます。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/csv-json/">
+          <span class="card-icon ti-csv" aria-hidden="true">CSV</span>
+          <div><strong class="card-title">CSV ⇄ JSON 変換</strong><p>CSV と JSON の相互変換。入れ子の列、Excel 向けの BOM、Shift_JIS の CSV にも対応。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">エンコード・デコード</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/base64/">
+          <span class="card-icon ti-b64" aria-hidden="true">64</span>
+          <div><strong class="card-title">Base64 エンコード・デコード</strong><p>文字列・画像を Base64 に変換し、元に戻します。日本語（UTF-8・Shift_JIS）や Base64URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/jwt-decode/">
+          <span class="card-icon ti-jwt" aria-hidden="true">JWT</span>
+          <div><strong class="card-title">JWT デコード</strong><p>JWT のヘッダー・ペイロードを読みやすく表示。exp・iat を日本時間にし、期限切れかどうかも示します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/unix-time/">
+          <span class="card-icon ti-time" aria-hidden="true">時</span>
+          <div><strong class="card-title">Unix 時間 変換</strong><p>Unix 時間（タイムスタンプ）と日本時間・UTC・ISO 8601 を相互に変換。秒・ミリ秒は桁数で自動で判定。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">スマホアプリ開発</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/strings-xcstrings/">
+          <span class="card-icon ti-strings" aria-hidden="true">文</span>
+          <div><strong class="card-title">strings.xml ⇄ xcstrings 変換</strong><p>Android の strings.xml と iOS の Localizable.xcstrings を相互に変換。複数の言語・plurals に対応。</p></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><a href="/">トップページ</a> · <a href="/dev-tools/">Web ツール一覧</a> · © 2026 friegen</div>
+</footer>
+
+<script src="/dev-tools/assets/encode-decode.js" defer></script>
+</body>
+</html>

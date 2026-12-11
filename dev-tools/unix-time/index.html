@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!--
+  Unix 時間（タイムスタンプ）変換（https://friegen.github.io/dev-tools/unix-time/）。手書き。
+  見た目は ../assets/style.css（共通）と ../assets/encode-decode.css、動きは ../assets/encode-decode.js（Base64・URL・JWT・Unix 時間の4ページで共通）。
+  入力はブラウザの中だけで処理し、どこにも送らない。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unix 時間 変換（タイムスタンプ ⇄ 日本時間）| friegen</title>
+<meta name="description" content="Unix 時間（UNIX タイムスタンプ・エポック秒）と日時を相互に変換する無料ツール。秒・ミリ秒を桁数で自動判定し、日本時間・UTC・ISO 8601 で表示。今の Unix 時間もワンクリックでコピーできます。">
+<meta name="theme-color" content="#0A6CD6">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://friegen.github.io/dev-tools/unix-time/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="friegen">
+<meta property="og:title" content="Unix 時間（タイムスタンプ）変換">
+<meta property="og:description" content="Unix 時間と日本時間・UTC・ISO 8601 を相互に変換。秒・ミリ秒は桁数で自動判定。ブラウザの中だけで動く無料ツールです。">
+<meta property="og:url" content="https://friegen.github.io/dev-tools/unix-time/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://friegen.github.io/assets/og/dev-tools-unix-time.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unix 時間（タイムスタンプ）変換 — friegen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8DF5'/%3E%3Cstop offset='.5' stop-color='%23C86FD0'/%3E%3Cstop offset='1' stop-color='%23F39A6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='32' font-weight='700' text-anchor='middle' fill='white'%3E%E6%99%82%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dev-tools/assets/style.css">
+<link rel="stylesheet" href="/dev-tools/assets/encode-decode.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Unix 時間（タイムスタンプ）変換ツール",
+      "url": "https://friegen.github.io/dev-tools/unix-time/",
+      "description": "Unix 時間（UNIX タイムスタンプ・エポック秒）と日時を相互に変換する無料のオンラインツール。秒・ミリ秒・マイクロ秒・ナノ秒を桁数で自動判定し、日本時間・UTC・ISO 8601 で表示。入力はブラウザの中だけで処理します。",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "image": "https://friegen.github.io/assets/og/dev-tools-unix-time.jpg",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "friegen",
+        "url": "https://friegen.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://friegen.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Web ツール",
+          "item": "https://friegen.github.io/dev-tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Unix 時間変換"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "入力した値はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。変換はすべてお使いのブラウザの中で行い、入力した値をサーバーに送ったり、保存したりすることはありません。今の時刻もお使いの端末の時計から表示しています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "変換した日時が 1970 年や 5 万年後になります。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "秒とミリ秒の取り違えです。ミリ秒（13 けた）を秒として読むと遠い未来に、秒（10 けた）をミリ秒として読むと 1970 年 1 月になります。このツールはけたの数で自動で判定しますが、違うときは「単位」で選んでください。JavaScript の new Date() にはミリ秒を渡すので、秒は 1000 倍します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "日本時間と UTC はどちらで入力すればいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "「日時 → Unix 時間」では、時差が書いていない日時を「時間帯」で選んだ時刻として読みます（はじめは日本時間）。2026-12-11T04:00:00Z の Z（UTC）や +09:00 のように時差が書いてあれば、そちらを優先します。同じ「13:00」でも、日本時間と UTC では Unix 時間が 32,400 秒（9 時間）違います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2038 年問題とは何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unix 時間を符号付き 32 ビットの整数で持っているシステムでは、2038 年 1 月 19 日 12 時 14 分 7 秒（日本時間）の 2147483647 を超えると数があふれ、1901 年に戻ってしまう問題です。今の 64 ビットの環境やミリ秒で持つ JavaScript・Java では起きませんが、古い組み込み機器やデータベースの列の型では今も気をつける必要があります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "小数や負の数も使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使えます。1700000000.5 のような小数はミリ秒まで、-86400 のような負の数は 1970 年より前の日時として表示します。表せるのは JavaScript の日時と同じく、1970 年の前後約 27 万年までです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どんな日時の書き方を読めますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026-12-11 13:00:00、2026/12/11 13:00、2026年12月11日 13時5分、2026年12月11日 午後3時、2026-12-11T13:00:00.123+09:00、2026-12-11（0 時として）、Fri, 11 Dec 2026 04:00:00 GMT などを読めます。全角の数字や「（金）」のような曜日が入っていても大丈夫です。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">ツールへ移動</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">f</span>friegen</a>
+    <a class="header-link" href="/dev-tools/">Web ツール一覧</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">トップ</a></li>
+      <li><a href="/dev-tools/">Web ツール</a></li>
+      <li aria-current="page">Unix 時間変換</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <p class="kicker">Web ツール</p>
+    <h1>Unix 時間（タイムスタンプ）変換</h1>
+    <p class="lead">Unix 時間（UNIX タイムスタンプ・エポック秒）を日本時間・UTC・ISO 8601 の日時に、日時を Unix 時間に変換できる無料のツールです。秒（10 けた）とミリ秒（13 けた）はけたの数で自動で見分けます。</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/></svg>入力した値はブラウザの中だけで処理し、どこにも送りません</p>
+  </section>
+
+  <nav class="ed-switch" aria-label="エンコード・デコードのツール">
+    <a href="/dev-tools/base64/">Base64</a>
+    <a href="/dev-tools/url-encode/">URL エンコード</a>
+    <a href="/dev-tools/jwt-decode/">JWT デコード</a>
+    <a href="/dev-tools/unix-time/" aria-current="page">Unix 時間</a>
+  </nav>
+
+  <section class="dt" id="tool" aria-label="Unix 時間（タイムスタンプ）変換ツール">
+    <noscript><p class="dt-noscript">このツールは JavaScript を使います。ブラウザの設定で JavaScript をオンにしてください。</p></noscript>
+    <div id="ed-root" class="ed-root" data-tool="unix">
+      <div class="ed-now">
+        <div class="ed-now-main">
+          <span class="ed-now-label" id="ed-now-label">今の Unix 時間（秒）</span>
+          <span class="ed-now-sec" data-role="now-sec" aria-labelledby="ed-now-label">—</span>
+          <span class="ed-now-sub">ミリ秒 <span data-role="now-ms">—</span>・日本時間 <span data-role="now-jst">—</span></span>
+        </div>
+        <span class="dt-spacer"></span>
+        <div class="dt-buttons">
+          <button type="button" data-action="copy-now-sec">秒をコピー</button>
+          <button type="button" data-action="copy-now-ms">ミリ秒をコピー</button>
+        </div>
+      </div>
+      <div class="dt-grid">
+        <div class="dt-panel">
+          <div class="dt-panel-head"><label for="ed-unix">Unix 時間 → 日時</label></div>
+          <div class="ed-panel-body">
+            <div class="ed-field">
+              <input type="text" id="ed-unix" data-role="unix-input" inputmode="decimal" spellcheck="false" autocomplete="off" placeholder="例: 1700000000">
+              <label>単位
+                <select data-role="unit" aria-label="単位">
+                  <option value="auto" selected>自動（桁数）</option>
+                  <option value="s">秒</option>
+                  <option value="ms">ミリ秒</option>
+                  <option value="us">マイクロ秒</option>
+                  <option value="ns">ナノ秒</option>
+                </select>
+              </label>
+              <button type="button" data-action="unix-now">今</button>
+            </div>
+            <div data-role="unix-out" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="dt-panel">
+          <div class="dt-panel-head"><label for="ed-date">日時 → Unix 時間</label></div>
+          <div class="ed-panel-body">
+            <div class="ed-field">
+              <input type="text" id="ed-date" data-role="date-input" spellcheck="false" autocomplete="off" placeholder="例: 2026-12-11 13:00:00">
+              <label>時間帯
+                <select data-role="zone" aria-label="時間帯（入力に時差がないとき）">
+                  <option value="jst" selected>日本時間（JST）</option>
+                  <option value="utc">UTC</option>
+                  <option value="local">ブラウザの時間帯</option>
+                </select>
+              </label>
+              <button type="button" data-action="date-now">今</button>
+            </div>
+            <div data-role="date-out" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="content narrow">
+    <h2>使い方</h2>
+    <ol>
+      <li><strong>Unix 時間 → 日時</strong>: 左（スマホでは上）の欄に <code>1700000000</code> のような数字を入れると、日本時間・UTC・ISO 8601 で表示します。秒（10 けた）かミリ秒（13 けた）かは、けたの数で自動で判定します。</li>
+      <li><strong>日時 → Unix 時間</strong>: 右（スマホでは下）の欄に <code>2026-12-11 13:00:00</code> や <code>2026年12月11日 13時5分</code> のように入れると、Unix 時間（秒・ミリ秒）にします。時差の書いていない日時は「時間帯」で選んだ時刻として読みます。</li>
+      <li>いちばん上に、今の Unix 時間を 1 秒ごとに表示します。「今」ボタンで今の時刻を入れられます。</li>
+      <li>結果の右の「コピー」で、その値だけを写せます。</li>
+    </ol>
+
+    <h2>できること</h2>
+    <ul class="features">
+      <li><strong>秒・ミリ秒を自動で判定</strong><span>11 けたまでは秒、12〜14 けたはミリ秒、さらに長いとマイクロ秒・ナノ秒</span></li>
+      <li><strong>日本時間と UTC を並べて</strong><span>曜日つきで表示。ブラウザの時間帯が日本以外ならそれも出します</span></li>
+      <li><strong>ISO 8601</strong><span><code>2026-12-11T04:00:00Z</code> や <code>+09:00</code> 付きの形でも表示・入力できます</span></li>
+      <li><strong>日時から逆変換</strong><span>「2026/12/11 13:00」「2026年12月11日」など、よく使う書き方を読めます</span></li>
+      <li><strong>今の Unix 時間</strong><span>秒・ミリ秒をワンクリックでコピー</span></li>
+      <li><strong>今からどのくらい</strong><span>「3 日前」「あと 2 時間」のように、今との差も表示します</span></li>
+    </ul>
+
+    <h2>Unix 時間（UNIX タイムスタンプ）とは</h2>
+    <p>Unix 時間は、<strong>1970 年 1 月 1 日 0 時 0 分 0 秒（UTC）からの経過秒数</strong>で時刻を表す方法です。エポック秒、UNIX タイムスタンプ、POSIX 時間とも呼ばれます。時間帯に左右されない 1 つの数字なので、データベースや API、ログ、JWT の有効期限（<code>exp</code>）などで広く使われています。日本時間（JST）は UTC より 9 時間進んでいるので、Unix 時間 <code>0</code> は日本時間では 1970 年 1 月 1 日 9 時です。</p>
+    <p>Unix 時間はうるう秒を数えないので、1 日はいつも 86,400 秒です。1970 年より前は負の数で表します。</p>
+
+    <h3>秒・ミリ秒・マイクロ秒の見分け方</h3>
+    <table>
+      <thead><tr><th scope="col">単位</th><th scope="col">今のけた数</th><th scope="col">よく使うところ</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">秒</th><td>10 けた（例: 1796961600）</td><td>Unix・PHP・Python の <code>int(time.time())</code>、JWT、多くの API</td></tr>
+        <tr><th scope="row">ミリ秒</th><td>13 けた（例: 1796961600000）</td><td>JavaScript の <code>Date.now()</code>、Java・Kotlin の <code>System.currentTimeMillis()</code></td></tr>
+        <tr><th scope="row">マイクロ秒</th><td>16 けた</td><td>PostgreSQL の内部、一部のログ</td></tr>
+        <tr><th scope="row">ナノ秒</th><td>19 けた</td><td>Go の <code>UnixNano()</code>、Kotlin の <code>System.nanoTime()</code>（これは時刻ではない）</td></tr>
+      </tbody>
+    </table>
+
+    <h3>プログラムでの書き方</h3>
+<pre><code>// JavaScript
+Math.floor(Date.now() / 1000)            // 今の Unix 時間（秒）
+new Date(1796961600 * 1000).toISOString() // "2026-12-11T04:00:00.000Z"（秒は 1000 倍してから）
+
+// Kotlin（Android）
+System.currentTimeMillis() / 1000                          // 秒
+Instant.ofEpochSecond(1796961600).atZone(ZoneId.of("Asia/Tokyo"))
+
+// Swift（iOS）
+Int(Date().timeIntervalSince1970)                           // 秒
+Date(timeIntervalSince1970: 1796961600)
+
+# コマンド
+date +%s                       # 今の Unix 時間
+date -r 1796961600             # macOS
+date -d @1796961600            # Linux</code></pre>
+
+    <h2>よくある質問</h2>
+    <details>
+      <summary>入力した値はどこかに送られますか？</summary>
+      <p>いいえ。変換はすべてお使いのブラウザの中で行い、入力した値をサーバーに送ったり、保存したりすることはありません。今の時刻もお使いの端末の時計から表示しています。</p>
+    </details>
+    <details>
+      <summary>変換した日時が 1970 年や 5 万年後になります。</summary>
+      <p>秒とミリ秒の取り違えです。ミリ秒（13 けた）を秒として読むと遠い未来に、秒（10 けた）をミリ秒として読むと 1970 年 1 月になります。このツールはけたの数で自動で判定しますが、違うときは「単位」で選んでください。JavaScript の <code>new Date()</code> にはミリ秒を渡すので、秒は 1000 倍します。</p>
+    </details>
+    <details>
+      <summary>日本時間と UTC はどちらで入力すればいいですか？</summary>
+      <p>「日時 → Unix 時間」では、時差が書いていない日時を「時間帯」で選んだ時刻として読みます（はじめは日本時間）。<code>2026-12-11T04:00:00Z</code> の Z（UTC）や <code>+09:00</code> のように時差が書いてあれば、そちらを優先します。同じ「13:00」でも、日本時間と UTC では Unix 時間が 32,400 秒（9 時間）違います。</p>
+    </details>
+    <details>
+      <summary>2038 年問題とは何ですか？</summary>
+      <p>Unix 時間を符号付き 32 ビットの整数で持っているシステムでは、2038 年 1 月 19 日 12 時 14 分 7 秒（日本時間）の <code>2147483647</code> を超えると数があふれ、1901 年に戻ってしまう問題です。今の 64 ビットの環境やミリ秒で持つ JavaScript・Java では起きませんが、古い組み込み機器やデータベースの列の型では今も気をつける必要があります。</p>
+    </details>
+    <details>
+      <summary>小数や負の数も使えますか？</summary>
+      <p>使えます。<code>1700000000.5</code> のような小数はミリ秒まで、<code>-86400</code> のような負の数は 1970 年より前の日時として表示します。表せるのは JavaScript の日時と同じく、1970 年の前後約 27 万年までです。</p>
+    </details>
+    <details>
+      <summary>どんな日時の書き方を読めますか？</summary>
+      <p><code>2026-12-11 13:00:00</code>、<code>2026/12/11 13:00</code>、<code>2026年12月11日 13時5分</code>、<code>2026年12月11日 午後3時</code>、<code>2026-12-11T13:00:00.123+09:00</code>、<code>2026-12-11</code>（0 時として）、<code>Fri, 11 Dec 2026 04:00:00 GMT</code> などを読めます。全角の数字や「（金）」のような曜日が入っていても大丈夫です。</p>
+    </details>
+
+    <h2>ほかのツール</h2>
+    <div class="related">
+      <h3 class="related-cat">整形・比較</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-diff/">
+          <span class="card-icon ti-json" aria-hidden="true">{ }</span>
+          <div><strong class="card-title">JSON フォーマッター・差分比較</strong><p>JSON の整形・圧縮と、2つの JSON の違いを色分け。キーの順番を無視した比較にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/xml-diff/">
+          <span class="card-icon ti-xml" aria-hidden="true">&lt;/&gt;</span>
+          <div><strong class="card-title">XML フォーマッター・差分比較</strong><p>XML の整形・圧縮と、違いの色分け。書き間違いの場所を示し、コメントや CDATA も残します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/text-diff/">
+          <span class="card-icon ti-diff" aria-hidden="true">±</span>
+          <div><strong class="card-title">テキスト比較・差分チェック</strong><p>2つの文章やコードの違いを、行ごと・文字ごとに色分け。全角・半角や空白の違いを無視しても比べられます。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">変換</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-yaml-csv/">
+          <span class="card-icon ti-yaml" aria-hidden="true">YML</span>
+          <div><strong class="card-title">JSON ⇄ YAML 変換・YAML 整形</strong><p>JSON と YAML の相互変換と、YAML の整形・圧縮。書き間違いの行や YAML の落とし穴も教えます。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/csv-json/">
+          <span class="card-icon ti-csv" aria-hidden="true">CSV</span>
+          <div><strong class="card-title">CSV ⇄ JSON 変換</strong><p>CSV と JSON の相互変換。入れ子の列、Excel 向けの BOM、Shift_JIS の CSV にも対応。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">エンコード・デコード</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/base64/">
+          <span class="card-icon ti-b64" aria-hidden="true">64</span>
+          <div><strong class="card-title">Base64 エンコード・デコード</strong><p>文字列・画像を Base64 に変換し、元に戻します。日本語（UTF-8・Shift_JIS）や Base64URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/url-encode/">
+          <span class="card-icon ti-url" aria-hidden="true">%</span>
+          <div><strong class="card-title">URL エンコード・デコード</strong><p>日本語を含む URL のエンコード・デコード。フォーム形式（+）や Shift_JIS の URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/jwt-decode/">
+          <span class="card-icon ti-jwt" aria-hidden="true">JWT</span>
+          <div><strong class="card-title">JWT デコード</strong><p>JWT のヘッダー・ペイロードを読みやすく表示。exp・iat を日本時間にし、期限切れかどうかも示します。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">スマホアプリ開発</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/strings-xcstrings/">
+          <span class="card-icon ti-strings" aria-hidden="true">文</span>
+          <div><strong class="card-title">strings.xml ⇄ xcstrings 変換</strong><p>Android の strings.xml と iOS の Localizable.xcstrings を相互に変換。複数の言語・plurals に対応。</p></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><a href="/">トップページ</a> · <a href="/dev-tools/">Web ツール一覧</a> · © 2026 friegen</div>
+</footer>
+
+<script src="/dev-tools/assets/encode-decode.js" defer></script>
+</body>
+</html>

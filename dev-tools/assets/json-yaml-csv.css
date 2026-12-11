@@ -1,0 +1,69 @@
+/*
+  JSON・YAML・CSV 変換（/dev-tools/json-yaml-csv/・/dev-tools/csv-json/）だけの見た目。
+  共通の部品（.dt・.dt-panel・.dt-output など）は style.css。色の変数も style.css のものを使う。
+*/
+/* よく使う変換 */
+.jyc-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 14px; }
+.jyc-presets-label { color: var(--muted); font-weight: 700; font-size: 13px; margin-right: 4px; }
+.dt .jyc-presets button { border-radius: 999px; padding: 4px 14px; }
+.dt .jyc-presets button[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); background: var(--surface); font-weight: 700; box-shadow: inset 0 0 0 1px var(--brand); }
+
+.jyc-inline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.dt .jyc-swap { font-weight: 700; }
+
+/* CSV の読み込み・書き出しの設定 */
+.jyc-opts { margin: -4px 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.jyc-opts fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 14px; }
+.jyc-opts legend { float: left; margin-right: 4px; padding: 0; font-size: 13px; font-weight: 700; color: var(--text); }
+.jyc-opts label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; }
+.jyc-opts input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--brand); cursor: pointer; }
+.jyc-opts + .jyc-opts { margin-top: -8px; }
+.dt .jyc-opts select { background: var(--surface); }
+
+/* 入力・出力 */
+.jyc-grid .dt-panel { min-height: 0; }
+.dt .jyc-grid textarea, .dt .jyc-output { height: 380px; min-height: 120px; }
+.dt .jyc-grid textarea.jyc-drop { outline: 3px dashed var(--brand); outline-offset: -6px; }
+.jyc-grid .dt-panel-head { flex-wrap: wrap; }
+.jyc-head-right { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin-left: auto; }
+.jyc-stat { font-weight: 400; font-size: 12px; color: var(--muted); }
+.jyc-badge { font-size: 12px; font-weight: 700; color: var(--brand); }
+.dt .jyc-output.dt-error-state { white-space: pre-wrap; }
+
+/* 注意・お知らせ */
+.jyc-notes { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; line-height: 1.6; }
+.jyc-note { padding: 8px 12px 8px 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); position: relative; }
+.jyc-note::before { position: absolute; left: 12px; top: 8px; font-weight: 800; }
+.jyc-note-info::before { content: "i"; color: var(--brand); font-family: Georgia, serif; font-style: italic; }
+.jyc-note-warn { background: color-mix(in srgb, #f6d365 16%, var(--surface)); border-color: color-mix(in srgb, #d4a514 40%, transparent); }
+.jyc-note-warn::before { content: "!"; color: #a16207; }
+.jyc-note-error { background: var(--err-bg); color: var(--err-fg); border-color: color-mix(in srgb, var(--err-fg) 35%, transparent); font-weight: 700; }
+.jyc-note-error::before { content: "×"; }
+@media (prefers-color-scheme: dark) { .jyc-note-warn::before { color: #f6d365; } }
+.dt .jyc-jump { margin-left: 8px; padding: 0 8px; font-size: 12px; border-radius: 8px; background: var(--surface); vertical-align: 1px; }
+
+/* 表のプレビュー */
+.jyc-preview { margin-top: 12px; }
+.jyc-preview .dt-panel-head { flex-wrap: wrap; }
+.jyc-preview .dt-panel-head span:last-child { font-weight: 400; font-size: 12px; }
+.jyc-table-wrap { max-height: 320px; overflow: auto; }
+.jyc-table-wrap table { border-collapse: separate; border-spacing: 0; font-family: var(--mono); font-size: 12px; line-height: 1.5; min-width: 100%; }
+.jyc-table-wrap th, .jyc-table-wrap td { padding: 4px 10px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left; vertical-align: top; white-space: pre; max-width: 22em; overflow: hidden; text-overflow: ellipsis; }
+.jyc-table-wrap th { position: sticky; top: 0; background: var(--surface-2); color: var(--text); font-weight: 700; }
+.jyc-table-wrap tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+
+/* 本文の表・コード */
+.content .jyc-table { width: 100%; overflow-x: auto; margin: 0 0 16px; }
+.content .jyc-table table { min-width: 600px; overflow-wrap: normal; }
+.content td code, .content th code { white-space: nowrap; }
+.content tbody th { font-weight: 400; white-space: nowrap; }
+.content pre { margin-bottom: 16px; }
+.content .jyc-arrow { margin: -6px 0 10px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 760px) {
+  .dt .jyc-grid textarea, .dt .jyc-output { height: 240px; }
+  .jyc-opts legend { float: none; width: 100%; }
+}
+
+.hero .lead code { font-family: var(--mono); font-size: 0.9em; }
+.content .jyc-license { margin-top: 20px; font-size: 13px; color: var(--muted); }

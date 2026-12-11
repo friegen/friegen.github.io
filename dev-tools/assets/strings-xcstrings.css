@@ -1,0 +1,81 @@
+/*
+  strings.xml ⇄ xcstrings 変換（/dev-tools/strings-xcstrings/）だけの見た目。共通の部品は style.css。
+*/
+.sx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.sx-options { padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.sx-options label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; flex-wrap: wrap; }
+.sx-options input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--brand); cursor: pointer; }
+.dt input[type="text"] {
+  font: inherit; font-size: 14px; color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 10px; padding: 5px 10px; line-height: 1.4; min-width: 0;
+}
+.dt input[type="text"]:disabled { opacity: 0.7; cursor: not-allowed; }
+.dt input[type="text"][aria-invalid="true"] { border-color: var(--err-fg); background: var(--err-bg); }
+.sx-src { width: 7em; }
+.dt select { max-width: 100%; min-width: 0; }
+.sx-options label { max-width: 100%; }
+.sx-options label select { flex: 1 1 auto; }
+.sx-load-msg { margin: -6px 0 12px; font-size: 13px; color: var(--muted); }
+.sx-load-msg:empty { display: none; }
+
+/* 入力の言語のタブ */
+.sx-tabs { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface); scrollbar-width: thin; }
+.dt .sx-tab { flex: none; display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: var(--surface-2); }
+.dt .sx-tab[aria-selected="true"] { border-color: var(--brand); color: var(--brand); font-weight: 700; box-shadow: inset 0 0 0 1px var(--brand); }
+.sx-tab-type { font-size: 11px; color: var(--muted); font-weight: 400; }
+.dt .sx-tab.sx-tab-error { border-color: var(--err-fg); }
+.sx-tab-error .sx-tab-lang::before { content: "!"; display: inline-grid; place-items: center; width: 14px; height: 14px; margin-right: 4px; border-radius: 50%; background: var(--err-fg); color: var(--surface); font-size: 10px; font-weight: 800; }
+.sx-head-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.sx-entry-bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.sx-entry-bar label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.sx-entry-bar input[type="text"] { width: 11em; font-family: var(--mono); font-size: 13px; }
+.sx-map { font-family: var(--mono); font-size: 12px; }
+.sx-entry-msg { margin: 0; padding: 8px 12px; font-size: 13px; color: var(--err-fg); background: var(--err-bg); border-top: 1px solid var(--line); }
+
+.dt .sx-input textarea { height: 340px; }
+#sx-editor { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.sx-entry-msg { flex: none; }
+.dt .sx-output { height: 420px; }
+.sx-out-head select { font-size: 12px; padding: 2px 6px; min-width: 0; flex: 1 1 auto; font-family: var(--mono); }
+.sx-out-head > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); }
+
+/* ドラッグ中 */
+.sx-dragging { outline: 3px dashed var(--brand); outline-offset: -8px; }
+.sx-drop-hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+
+/* 変換の結果 */
+.sx-report-panel { margin-top: 14px; }
+.sx-summary { font-weight: 400; font-size: 12px; }
+.sx-report { padding: 10px 12px; font-size: 13px; max-height: 360px; overflow: auto; }
+.sx-report details { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; }
+.sx-report details > p { margin: 0; }
+.sx-report ul { margin: 6px 0 0; padding-left: 1.2em; }
+.sx-report li { margin: 2px 0; }
+.sx-report code { font-family: var(--mono); font-size: 12px; padding: 0 5px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line); }
+.sx-where { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.sx-error > summary { color: var(--err-fg); }
+.sx-warn > summary { color: var(--text); }
+.sx-info > summary { color: var(--muted); }
+.sx-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
+.sx-langs-title { font-weight: 700; color: var(--muted); margin-right: 4px; }
+.sx-chip { font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); }
+.sx-none { margin: 4px 0; color: var(--muted); }
+.sx-ok { color: var(--ok-fg); font-weight: 700; }
+
+/* 本文の表 */
+.sx-table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.sx-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.sx-table th, .sx-table td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.sx-table tr:last-child td { border-bottom: 0; }
+.sx-table th { background: var(--surface-2); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.sx-table td code { overflow-wrap: anywhere; }
+.sx-table td:first-child { min-width: 9em; }
+
+@media (max-width: 760px) {
+  .dt .sx-input textarea { height: 220px; }
+  .dt .sx-output { height: 280px; }
+  .sx-entry-bar input[type="text"] { width: 9em; }
+}
+.lead code { font-family: var(--mono); font-size: 0.88em; padding: 1px 5px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
+.sx-report-panel .dt-panel-head > span:first-child { flex: none; }

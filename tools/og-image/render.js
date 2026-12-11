@@ -15,6 +15,14 @@ const JOBS = [
   { name: "dev-tools", page: "devtool.html?tool=index", out: "assets/og/dev-tools.jpg" },
   { name: "dev-tools-json", page: "devtool.html?tool=json", out: "assets/og/dev-tools-json.jpg" },
   { name: "dev-tools-xml", page: "devtool.html?tool=xml", out: "assets/og/dev-tools-xml.jpg" },
+  { name: "dev-tools-text-diff", page: "devtool.html?tool=text-diff", out: "assets/og/dev-tools-text-diff.jpg" },
+  { name: "dev-tools-json-yaml-csv", page: "devtool.html?tool=json-yaml", out: "assets/og/dev-tools-json-yaml-csv.jpg" },
+  { name: "dev-tools-csv-json", page: "devtool.html?tool=csv-json", out: "assets/og/dev-tools-csv-json.jpg" },
+  { name: "dev-tools-base64", page: "devtool.html?tool=base64", out: "assets/og/dev-tools-base64.jpg" },
+  { name: "dev-tools-url-encode", page: "devtool.html?tool=url-encode", out: "assets/og/dev-tools-url-encode.jpg" },
+  { name: "dev-tools-jwt-decode", page: "devtool.html?tool=jwt-decode", out: "assets/og/dev-tools-jwt-decode.jpg" },
+  { name: "dev-tools-unix-time", page: "devtool.html?tool=unix-time", out: "assets/og/dev-tools-unix-time.jpg" },
+  { name: "dev-tools-strings-xcstrings", page: "devtool.html?tool=strings-xcstrings", out: "assets/og/dev-tools-strings-xcstrings.jpg" },
 ];
 
 (async () => {

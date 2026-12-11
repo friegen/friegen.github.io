@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<!--
+  テキスト比較・差分チェックツール（https://friegen.github.io/dev-tools/text-diff/）。手書き。
+  見た目は ../assets/style.css（共通）と ../assets/text-diff.css、動きは ../assets/text-diff.js（Web Worker としても読み込む）。
+  入力はブラウザの中だけで処理し、どこにも送らない。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テキスト比較・差分チェックツール（文章の diff）| friegen</title>
+<meta name="description" content="2つのテキストや文章の違いを、行ごと・文字ごとに色分けして比較できる無料の差分チェックツール（diff）。横並び表示、全角・半角や空白・改行コードの違いを無視する比較、数万行の大きなファイルにも対応。入力はブラウザの中だけで処理し、送信しません。">
+<meta name="theme-color" content="#0A6CD6">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://friegen.github.io/dev-tools/text-diff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="friegen">
+<meta property="og:title" content="テキスト比較・差分チェックツール">
+<meta property="og:description" content="2つの文章の違いを行ごと・文字ごとに色分けして比較。横並び表示、全角・半角や空白・改行コードを無視する比較、数万行のテキストにも対応。ブラウザの中だけで動く無料ツールです。">
+<meta property="og:url" content="https://friegen.github.io/dev-tools/text-diff/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://friegen.github.io/assets/og/dev-tools-text-diff.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="テキスト比較・差分チェックツール — friegen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8DF5'/%3E%3Cstop offset='.5' stop-color='%23C86FD0'/%3E%3Cstop offset='1' stop-color='%23F39A6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='34' font-weight='700' text-anchor='middle' fill='white'%3E%C2%B1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dev-tools/assets/style.css">
+<link rel="stylesheet" href="/dev-tools/assets/text-diff.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "テキスト比較・差分チェックツール",
+      "url": "https://friegen.github.io/dev-tools/text-diff/",
+      "description": "2つのテキストや文章の違いを、行ごと・文字ごとに色分けして比較できる無料のオンライン diff ツール。横並び・まとめての表示、全角・半角や空白・改行コードの違いを無視する比較、数万行のテキストに対応。入力はブラウザの中だけで処理します。",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "image": "https://friegen.github.io/assets/og/dev-tools-text-diff.jpg",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "author": { "@type": "Person", "name": "friegen", "url": "https://friegen.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "トップ", "item": "https://friegen.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Web ツール", "item": "https://friegen.github.io/dev-tools/" },
+        { "@type": "ListItem", "position": 3, "name": "テキスト比較・差分チェック" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "入力した文章はどこかに送られますか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。差分の計算も表示も、すべてお使いのブラウザの中で行います。入力した文章や読み込んだファイルをサーバーに送ったり、保存したりすることはありません。" } },
+        { "@type": "Question", "name": "どのくらい大きいテキストまで比べられますか？", "acceptedAnswer": { "@type": "Answer", "text": "数万行・数 MB のテキストでも比べられます。大きいときは計算を裏（Web Worker）で行い、表示も見えているところから順に作るので、画面が固まりにくくなっています。ただし、違いがとても入り組んでいる部分は計算を軽くするため、まとめて「変わった」として出すことがあり、そのときは「一部は簡略化」と表示します。" } },
+        { "@type": "Question", "name": "「全角・半角を無視」では、何が同じとみなされますか？", "acceptedAnswer": { "@type": "Answer", "text": "Unicode の NFKC 正規化をしてから比べます。全角の英数字・記号（ＡＢＣ・１２３・！）と半角、半角カタカナ（ｶﾀｶﾅ）と全角カタカナ、全角スペースと半角スペースが同じとみなされます。①と1、㈱と(株) のような文字も同じになります。ひらがなとカタカナは区別します。" } },
+        { "@type": "Question", "name": "改行コード（CRLF・LF）の違いとは何ですか？", "acceptedAnswer": { "@type": "Answer", "text": "行の終わりを表す見えない文字の違いです。Windows のアプリでは CRLF、Mac や Linux では LF がよく使われ、見た目が同じでも中身は違うファイルになります。標準では無視して比べ、A と B で違うときは差分の上にお知らせを出します。「改行コードを無視」を外すと、改行コードだけが違う行も差分に出し、行の末尾に CRLF・LF の印を付けます。なお、入力欄に貼り付けた文章はブラウザが改行を LF にそろえるので、改行コードを確かめたいときは「ファイルを開く」で読み込んでください。" } },
+        { "@type": "Question", "name": "「文字ごと」「単語ごと」は何が違いますか？", "acceptedAnswer": { "@type": "Answer", "text": "変わった行の中で、どの単位で違いを色付けするかの違いです。日本語の文章は「文字ごと」が向いています。英語やプログラムのコードは「単語ごと」にすると、英数字のまとまりを1つとして扱うので、細切れにならず読みやすくなります。日本語の部分は単語ごとでも1文字ずつ比べます。" } },
+        { "@type": "Question", "name": "Word や PDF の文章を比べられますか？", "acceptedAnswer": { "@type": "Answer", "text": "ファイルのまま読み込めるのはテキストのファイル（UTF-8・UTF-16・Shift_JIS）だけです。Word や PDF は、本文をコピーして貼り付けてください。PDF からコピーした文章は行の途中で改行が入ることが多く、改行の位置が違うと行ごとに大きくずれて見えます。段落ごとに1行にそろえてから比べると、違いが分かりやすくなります。" } },
+        { "@type": "Question", "name": "差分を git diff と同じ形でコピーできますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。「差分をコピー」で、git diff や diff -u と同じ unified 形式（--- と +++ の見出し、@@ の行番号、前後3行）のテキストをコピーします。チャットやレビューのコメントに貼れるほか、A のファイルに patch コマンドや git apply で当てると B になります（最後の行の改行の有無や CRLF もそのまま入れます）。ただし、「比べるときに無視する違い」で選んだ違いは差分に入らないので、当てたあとも残ります。" } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">ツールへ移動</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">f</span>friegen</a>
+    <a class="header-link" href="/dev-tools/">Web ツール一覧</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">トップ</a></li>
+      <li><a href="/dev-tools/">Web ツール</a></li>
+      <li aria-current="page">テキスト比較・差分チェック</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <p class="kicker">Web ツール</p>
+    <h1>テキスト比較・差分チェック</h1>
+    <p class="lead">2つのテキスト（文章・原稿・プログラムのコード・設定ファイルなど）を貼り付けるだけで、違うところを行ごと・文字ごとに色分けして表示する無料の diff ツールです。横並び・まとめての表示の切り替え、違いへの移動、全角・半角や空白・改行コードの違いを無視した比較に対応し、数万行のテキストも比べられます。</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/></svg>入力した文章はブラウザの中だけで処理し、どこにも送りません</p>
+  </section>
+
+  <section class="dt" id="tool" aria-label="テキスト比較・差分チェックツール">
+    <noscript><p class="dt-noscript">このツールは JavaScript を使います。ブラウザの設定で JavaScript をオンにしてください。</p></noscript>
+    <div id="td-root">
+      <div class="dt-toolbar">
+        <div class="td-opts" role="group" aria-labelledby="td-opts-title">
+          <span class="td-opts-title" id="td-opts-title">比べるときに無視する違い</span>
+          <label>空白
+            <select data-role="ws">
+              <option value="none" selected>区別する</option>
+              <option value="trim">行頭・行末は無視</option>
+              <option value="all">すべて無視</option>
+            </select>
+          </label>
+          <label><input type="checkbox" data-role="width">全角・半角</label>
+          <label><input type="checkbox" data-role="case">大文字・小文字</label>
+          <label><input type="checkbox" data-role="blank">空行</label>
+          <label><input type="checkbox" data-role="eol" checked>改行コード（CRLF・LF）</label>
+        </div>
+        <span class="dt-spacer"></span>
+        <div class="dt-buttons">
+          <button type="button" class="primary" data-action="sample">サンプルを入れる</button>
+          <button type="button" data-action="swap">A ⇄ B</button>
+          <button type="button" data-action="clear">クリア</button>
+        </div>
+      </div>
+
+      <div class="dt-grid td-inputs">
+        <div class="dt-panel">
+          <div class="dt-panel-head"><label for="td-input-a">テキスト A（元の文章）</label><span class="td-meta" data-role="meta-a"></span><button type="button" data-action="open" data-target="a">ファイルを開く</button></div>
+          <textarea id="td-input-a" data-role="input-a" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="比べる元の文章を貼り付け（テキストファイルをここにドロップしても読み込めます）"></textarea>
+        </div>
+        <div class="dt-panel">
+          <div class="dt-panel-head"><label for="td-input-b">テキスト B（新しい文章）</label><span class="td-meta" data-role="meta-b"></span><button type="button" data-action="open" data-target="b">ファイルを開く</button></div>
+          <textarea id="td-input-b" data-role="input-b" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="比べる相手の文章を貼り付け"></textarea>
+        </div>
+      </div>
+      <input type="file" data-role="file" hidden>
+      <p class="td-note" data-role="note" role="status" hidden></p>
+
+      <div class="dt-panel">
+        <div class="dt-panel-head"><span id="td-diff-label">差分（A → B）</span><span data-role="stat" aria-live="polite"></span></div>
+        <div class="td-result-bar">
+          <span class="td-nav">
+            <button type="button" data-action="prev" aria-keyshortcuts="P" title="前の違い（P キー）">↑ 前の違い</button>
+            <span class="td-pos" data-role="pos" aria-live="polite">0 / 0</span>
+            <button type="button" data-action="next" aria-keyshortcuts="N" title="次の違い（N キー）">↓ 次の違い</button>
+          </span>
+          <label>表示
+            <select data-role="view">
+              <option value="side" selected>横並び</option>
+              <option value="unified">まとめて</option>
+            </select>
+          </label>
+          <label>行の中の違い
+            <select data-role="intra">
+              <option value="char" selected>文字ごと</option>
+              <option value="word">単語ごと</option>
+              <option value="none">色付けしない</option>
+            </select>
+          </label>
+          <label><input type="checkbox" data-role="fold">同じ行を畳む</label>
+          <label data-role="wrap-label"><input type="checkbox" data-role="wrap" checked>折り返す</label>
+          <button type="button" class="td-copy" data-action="copy">差分をコピー</button>
+        </div>
+        <div class="dt-diff td-view" data-role="diff" tabindex="0" role="region" aria-labelledby="td-diff-label"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="content narrow">
+    <h2>使い方</h2>
+    <ol>
+      <li>「テキスト A」に元の文章、「テキスト B」に新しい文章を貼り付けます。「ファイルを開く」を押すか、入力欄にファイルをドロップすると、テキストファイル（UTF-8・UTF-16・Shift_JIS）も読み込めます。</li>
+      <li>下の「差分」の欄に、違うところが自動で出ます。試しに使うときは「サンプルを入れる」を押してください。</li>
+      <li>「↓ 次の違い」「↑ 前の違い」で、違うところへ順に移動します。入力欄の外にいるときは、キーボードの <kbd>N</kbd>・<kbd>P</kbd> でも移動できます。</li>
+      <li>表記の揺れなど、気にしなくてよい違いがあるときは、上の「比べるときに無視する違い」で選びます。</li>
+      <li>「差分をコピー」で、違いを unified 形式（git diff と同じ形）のテキストとしてコピーできます。</li>
+    </ol>
+
+    <h2>差分の見方</h2>
+    <ul>
+      <li><strong>横並び</strong>は左が A、右が B です。消えた行は左に赤、増えた行は右に緑で出ます。片方にしかない行の向かいは、斜線の空いた欄になります。</li>
+      <li><strong>まとめて</strong>は1列に並べ、消えた行に「−」、増えた行に「+」を付けます。スマホの幅ではこちらが見やすく、最初からこの表示になります。</li>
+      <li>書き換えた行は、行全体が薄く、<strong>変わった文字だけが濃く</strong>色付きます。句読点1つ・数字1文字の違いも見つけられます。</li>
+      <li>左の数字は、A と B それぞれの行番号です。</li>
+      <li>空白だけが違うところは、見える記号で示します（<code>·</code> 半角スペース、<code>□</code> 全角スペース、<code>→</code> タブ、<code>¤</code> ゼロ幅スペースや BOM などの見えない文字）。</li>
+      <li>長いテキストで変わったところが少ないときは「同じ行を畳む」をオンにすると、違いの前後3行だけが残ります。畳んだところを押すと開きます。</li>
+    </ul>
+
+    <h2>できること</h2>
+    <ul class="features">
+      <li><strong>行ごと・文字ごとの差分</strong><span>どの行の、どの文字が変わったかを色で示します</span></li>
+      <li><strong>横並び・まとめての表示</strong><span>左右に並べる表示と、1列の表示を切り替えられます</span></li>
+      <li><strong>違いへの移動</strong><span>「次の違い」「前の違い」で、変わったところを順に見ていけます</span></li>
+      <li><strong>全角・半角、大文字・小文字を無視</strong><span>ＡＢＣ と ABC、ｶﾅ と カナ を同じとみなして比べます</span></li>
+      <li><strong>空白・空行・改行コードを無視</strong><span>字下げや行末の空白、Windows と Mac の改行の違いを気にせず比べられます</span></li>
+      <li><strong>数万行のテキストも</strong><span>計算を裏で行い、表示も少しずつ作るので固まりにくくなっています</span></li>
+      <li><strong>ファイルの読み込み</strong><span>UTF-8・UTF-16・Shift_JIS のテキストファイルを、文字コードを見分けて読み込みます</span></li>
+      <li><strong>unified 形式でコピー</strong><span>git diff と同じ形の差分を、チャットやレビューに貼れます</span></li>
+      <li><strong>ブラウザの中だけで処理</strong><span>社外秘の文書や契約書も、外に送らずに比べられます</span></li>
+      <li><strong>登録・インストール不要</strong><span>パソコンでもスマホでも、ページを開くだけで使えます</span></li>
+    </ul>
+
+    <h2>よくある質問</h2>
+    <details>
+      <summary>入力した文章はどこかに送られますか？</summary>
+      <p>いいえ。差分の計算も表示も、すべてお使いのブラウザの中で行います。入力した文章や読み込んだファイルをサーバーに送ったり、保存したりすることはありません。</p>
+    </details>
+    <details>
+      <summary>どのくらい大きいテキストまで比べられますか？</summary>
+      <p>数万行・数 MB のテキストでも比べられます。大きいときは計算を裏（Web Worker）で行い、表示も見えているところから順に作るので、画面が固まりにくくなっています。ただし、違いがとても入り組んでいる部分は計算を軽くするため、まとめて「変わった」として出すことがあり、そのときは「一部は簡略化」と表示します。</p>
+    </details>
+    <details>
+      <summary>「全角・半角を無視」では、何が同じとみなされますか？</summary>
+      <p>Unicode の NFKC 正規化をしてから比べます。全角の英数字・記号（ＡＢＣ・１２３・！）と半角、半角カタカナ（ｶﾀｶﾅ）と全角カタカナ、全角スペースと半角スペースが同じとみなされます。①と1、㈱と(株) のような文字も同じになります。ひらがなとカタカナは区別します。</p>
+    </details>
+    <details>
+      <summary>改行コード（CRLF・LF）の違いとは何ですか？</summary>
+      <p>行の終わりを表す見えない文字の違いです。Windows のアプリでは CRLF、Mac や Linux では LF がよく使われ、見た目が同じでも中身は違うファイルになります。標準では無視して比べ、A と B で違うときは差分の上にお知らせを出します。「改行コードを無視」を外すと、改行コードだけが違う行も差分に出し、行の末尾に CRLF・LF の印を付けます。なお、入力欄に貼り付けた文章はブラウザが改行を LF にそろえるので、改行コードを確かめたいときは「ファイルを開く」で読み込んでください。</p>
+    </details>
+    <details>
+      <summary>「文字ごと」「単語ごと」は何が違いますか？</summary>
+      <p>変わった行の中で、どの単位で違いを色付けするかの違いです。日本語の文章は「文字ごと」が向いています。英語やプログラムのコードは「単語ごと」にすると、英数字のまとまりを1つとして扱うので、細切れにならず読みやすくなります。日本語の部分は単語ごとでも1文字ずつ比べます。</p>
+    </details>
+    <details>
+      <summary>Word や PDF の文章を比べられますか？</summary>
+      <p>ファイルのまま読み込めるのはテキストのファイル（UTF-8・UTF-16・Shift_JIS）だけです。Word や PDF は、本文をコピーして貼り付けてください。PDF からコピーした文章は行の途中で改行が入ることが多く、改行の位置が違うと行ごとに大きくずれて見えます。段落ごとに1行にそろえてから比べると、違いが分かりやすくなります。</p>
+    </details>
+    <details>
+      <summary>差分を git diff と同じ形でコピーできますか？</summary>
+      <p>はい。「差分をコピー」で、git diff や <code>diff -u</code> と同じ unified 形式（<code>---</code> と <code>+++</code> の見出し、<code>@@</code> の行番号、前後3行）のテキストをコピーします。チャットやレビューのコメントに貼れるほか、A のファイルに <code>patch</code> コマンドや <code>git apply</code> で当てると B になります（最後の行の改行の有無や CRLF もそのまま入れます）。ただし、「比べるときに無視する違い」で選んだ違いは差分に入らないので、当てたあとも残ります。</p>
+    </details>
+
+    <h2>ほかのツール</h2>
+    <div class="related">
+      <h3 class="related-cat">整形・比較</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-diff/">
+          <span class="card-icon ti-json" aria-hidden="true">{ }</span>
+          <div><strong class="card-title">JSON フォーマッター・差分比較</strong><p>JSON の整形・圧縮と、2つの JSON の違いを色分け。キーの順番を無視した比較にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/xml-diff/">
+          <span class="card-icon ti-xml" aria-hidden="true">&lt;/&gt;</span>
+          <div><strong class="card-title">XML フォーマッター・差分比較</strong><p>XML の整形・圧縮と、違いの色分け。書き間違いの場所を示し、コメントや CDATA も残します。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">変換</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-yaml-csv/">
+          <span class="card-icon ti-yaml" aria-hidden="true">YML</span>
+          <div><strong class="card-title">JSON ⇄ YAML 変換・YAML 整形</strong><p>JSON と YAML の相互変換と、YAML の整形・圧縮。書き間違いの行や YAML の落とし穴も教えます。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/csv-json/">
+          <span class="card-icon ti-csv" aria-hidden="true">CSV</span>
+          <div><strong class="card-title">CSV ⇄ JSON 変換</strong><p>CSV と JSON の相互変換。入れ子の列、Excel 向けの BOM、Shift_JIS の CSV にも対応。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">エンコード・デコード</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/base64/">
+          <span class="card-icon ti-b64" aria-hidden="true">64</span>
+          <div><strong class="card-title">Base64 エンコード・デコード</strong><p>文字列・画像を Base64 に変換し、元に戻します。日本語（UTF-8・Shift_JIS）や Base64URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/url-encode/">
+          <span class="card-icon ti-url" aria-hidden="true">%</span>
+          <div><strong class="card-title">URL エンコード・デコード</strong><p>日本語を含む URL のエンコード・デコード。フォーム形式（+）や Shift_JIS の URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/jwt-decode/">
+          <span class="card-icon ti-jwt" aria-hidden="true">JWT</span>
+          <div><strong class="card-title">JWT デコード</strong><p>JWT のヘッダー・ペイロードを読みやすく表示。exp・iat を日本時間にし、期限切れかどうかも示します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/unix-time/">
+          <span class="card-icon ti-time" aria-hidden="true">時</span>
+          <div><strong class="card-title">Unix 時間 変換</strong><p>Unix 時間（タイムスタンプ）と日本時間・UTC・ISO 8601 を相互に変換。秒・ミリ秒は桁数で自動で判定。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">スマホアプリ開発</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/strings-xcstrings/">
+          <span class="card-icon ti-strings" aria-hidden="true">文</span>
+          <div><strong class="card-title">strings.xml ⇄ xcstrings 変換</strong><p>Android の strings.xml と iOS の Localizable.xcstrings を相互に変換。複数の言語・plurals に対応。</p></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><a href="/">トップページ</a> · <a href="/dev-tools/">Web ツール一覧</a> · © 2026 friegen</div>
+</footer>
+
+<script src="/dev-tools/assets/text-diff.js" defer></script>
+</body>
+</html>

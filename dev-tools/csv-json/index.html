@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<!--
+  CSV・JSON 変換ツール（https://friegen.github.io/dev-tools/csv-json/）。手書き。
+  JSON・YAML を中心にした同じツールのページが ../json-yaml-csv/（中身の動きは同じ。最初の向き・サンプル・説明が違う）。
+  見た目は ../assets/style.css と ../assets/json-yaml-csv.css、動きは ../assets/json-yaml-csv.js。
+  YAML の読み書きは ../assets/vendor/js-yaml-4.3.3.min.js（MIT。ライセンスは同じ場所の .LICENSE.txt）。
+  入力はブラウザの中だけで処理し、どこにも送らない。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV JSON 変換ツール（相互変換・Excel・入れ子対応）| friegen</title>
+<meta name="description" content="CSV と JSON を相互に変換できる無料のオンラインツール。入れ子の JSON は「address.city」の列に展開し、元にも戻せます。TSV、Excel 向けの BOM 付き保存、Shift_JIS の読み込みに対応。入力はブラウザの中だけで処理します。">
+<meta name="theme-color" content="#0A6CD6">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://friegen.github.io/dev-tools/csv-json/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="friegen">
+<meta property="og:title" content="CSV ⇄ JSON 変換ツール">
+<meta property="og:description" content="CSV と JSON の相互変換。入れ子の JSON は「address.city」「tags[0]」の列に展開し、元にも戻せます。TSV・Excel・Shift_JIS にも対応。ブラウザの中だけで動く無料ツールです。">
+<meta property="og:url" content="https://friegen.github.io/dev-tools/csv-json/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://friegen.github.io/assets/og/dev-tools-csv-json.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CSV ⇄ JSON 変換ツール — friegen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8DF5'/%3E%3Cstop offset='.5' stop-color='%23C86FD0'/%3E%3Cstop offset='1' stop-color='%23F39A6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='white'%3ECSV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dev-tools/assets/style.css">
+<link rel="stylesheet" href="/dev-tools/assets/json-yaml-csv.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "CSV ⇄ JSON 変換ツール",
+      "url": "https://friegen.github.io/dev-tools/csv-json/",
+      "description": "CSV と JSON を相互に変換できる無料のオンラインツール。入れ子の JSON は列に展開し、CSV から元の形に戻せます。引用符・改行を含む値、TSV、Excel 向けの BOM 付き保存、Shift_JIS の CSV にも対応。入力はブラウザの中だけで処理します。",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "image": "https://friegen.github.io/assets/og/dev-tools-csv-json.jpg",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "author": { "@type": "Person", "name": "friegen", "url": "https://friegen.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "トップ", "item": "https://friegen.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Web ツール", "item": "https://friegen.github.io/dev-tools/" },
+        { "@type": "ListItem", "position": 3, "name": "CSV ⇄ JSON 変換" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "入力した CSV・JSON はどこかに送られますか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。読み取りも変換も、すべてお使いのブラウザの中で行います。入力した内容やファイルをサーバーに送ったり、保存したりすることはありません。" } },
+        { "@type": "Question", "name": "保存した CSV を Excel で開くと文字化けします。", "acceptedAnswer": { "@type": "Answer", "text": "「保存するとき BOM を付ける」をオンにして保存し直してください（はじめからオンです）。Excel は BOM の付いていない UTF-8 の CSV を Shift_JIS と思って読むため、日本語が化けます。コピーして貼り付けるときは BOM は関係ありません。" } },
+        { "@type": "Question", "name": "Excel で保存した CSV（Shift_JIS）を読めますか？", "acceptedAnswer": { "@type": "Answer", "text": "読めます。「ファイルを開く」かドロップで読み込むと、UTF-8 として読めないファイルは Shift_JIS として読みます。どの文字コードで読んだかは、下の欄に出します。" } },
+        { "@type": "Question", "name": "数値や true・false は、JSON でも数値・真偽値になりますか？", "acceptedAnswer": { "@type": "Answer", "text": "「数値・true/false・null に変換」がオンのときはなります。ただし、数値にすると書き方が変わる値は、値が変わらないよう文字列のままにします。0 で始まる値（郵便番号・電話番号など）、1.50・1e5 のような書き方、9007199254740991 を超える桁の多い整数（ID など）です。すべて文字列にしたいときはオフにします。" } },
+        { "@type": "Question", "name": "カンマや改行を含む値はどうなりますか？", "acceptedAnswer": { "@type": "Answer", "text": "CSV の決まり（RFC 4180）どおりに扱います。カンマ・改行・ダブルクォートを含む値は \" で囲み、値の中の \" は \"\" と2つ重ねて書き出します。読み込むときも、\" で囲まれた値の中の改行やカンマは、値の一部として読みます。" } },
+        { "@type": "Question", "name": "見出し（列名）のない CSV は変換できますか？", "acceptedAnswer": { "@type": "Answer", "text": "できます。「1行目は見出し」をオフにすると、1行ずつの配列を並べた JSON（[[\"a\", \"b\"], [1, 2]]）にします。反対に、配列の配列の JSON は、見出しを付けずにそのまま CSV の行にします。" } },
+        { "@type": "Question", "name": "API の応答のように、配列がオブジェクトの中にある JSON は？", "acceptedAnswer": { "@type": "Answer", "text": "{\"total\": 3, \"items\": [{…}, {…}]} のように、オブジェクトの配列を1つだけ含む JSON は、その配列を表にします。配列が2つ以上あるときは、表にしたい配列の部分だけを貼り付けてください。" } },
+        { "@type": "Question", "name": "タブ区切り（TSV）やセミコロン区切りは使えますか？", "acceptedAnswer": { "@type": "Answer", "text": "使えます。読み込むときは、カンマ・タブ・セミコロン・縦棒（|）のどれで区切られているかを自動で見分けます。書き出すときは、カンマ・タブ・セミコロンから選べます。「CSV ⇄ TSV」を押すと、区切り文字だけを変えて書き直せます。" } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">ツールへ移動</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">f</span>friegen</a>
+    <a class="header-link" href="/dev-tools/">Web ツール一覧</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">トップ</a></li>
+      <li><a href="/dev-tools/">Web ツール</a></li>
+      <li aria-current="page">CSV ⇄ JSON 変換</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <p class="kicker">Web ツール</p>
+    <h1>CSV ⇄ JSON 変換</h1>
+    <p class="lead">CSV を JSON に、JSON を CSV に変換できる無料のツールです。入れ子の JSON は <code>address.city</code>・<code>tags[0]</code> の列に展開し、CSV から元の形に戻すこともできます。引用符や改行を含む値、タブ区切り（TSV）、Excel 向けの BOM 付き保存、Excel で保存した Shift_JIS の CSV の読み込みに対応しています。</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/></svg>入力した内容・ファイルはブラウザの中だけで処理し、どこにも送りません</p>
+  </section>
+
+  <section class="dt" id="tool" aria-label="CSV・JSON 変換ツール">
+    <noscript><p class="dt-noscript">このツールは JavaScript を使います。ブラウザの設定で JavaScript をオンにしてください。</p></noscript>
+    <div id="jyc-root" data-page="csv">
+      <div class="jyc-presets" role="group" aria-label="よく使う変換">
+        <span class="jyc-presets-label" aria-hidden="true">よく使う変換</span>
+        <button type="button" data-preset="csv>json" aria-pressed="false">CSV → JSON</button>
+        <button type="button" data-preset="json>csv" aria-pressed="false">JSON → CSV</button>
+        <button type="button" data-preset="csv>yaml" aria-pressed="false">CSV → YAML</button>
+        <button type="button" data-preset="yaml>csv" aria-pressed="false">YAML → CSV</button>
+        <button type="button" data-preset="csv>csv" aria-pressed="false">CSV ⇄ TSV</button>
+      </div>
+      <div class="dt-toolbar">
+        <label>入力
+          <select data-role="in-format">
+            <option value="auto" selected>自動判定</option>
+            <option value="json">JSON</option>
+            <option value="yaml">YAML</option>
+            <option value="csv">CSV・TSV</option>
+          </select>
+        </label>
+        <button type="button" class="jyc-swap" data-action="swap" title="出力を入力に移して、変換の向きを逆にします">⇄ 逆向きに</button>
+        <label>出力
+          <select data-role="out-format">
+            <option value="json">JSON</option>
+            <option value="yaml">YAML</option>
+            <option value="csv" selected>CSV</option>
+          </select>
+        </label>
+        <span class="jyc-inline" data-role="shape">
+          <label>字下げ
+            <select data-role="indent">
+              <option value="2" selected>2 文字</option>
+              <option value="4">4 文字</option>
+              <option value="tab">タブ（JSON）</option>
+              <option value="min">圧縮（1行）</option>
+            </select>
+          </label>
+          <label><input type="checkbox" data-role="sort">キーをソート</label>
+        </span>
+        <span class="dt-spacer"></span>
+        <div class="dt-buttons">
+          <button type="button" class="primary" data-action="sample">サンプルを入れる</button>
+          <button type="button" data-action="open">ファイルを開く</button>
+          <button type="button" data-action="clear">クリア</button>
+          <input type="file" data-role="file" hidden accept=".json,.jsonl,.ndjson,.yaml,.yml,.csv,.tsv,.txt,application/json,text/csv,text/plain">
+        </div>
+      </div>
+      <div class="jyc-opts" data-role="csv-in" hidden>
+        <fieldset>
+          <legend>CSV の読み込み</legend>
+          <label>区切り
+            <select data-role="in-delim">
+              <option value="auto" selected>自動判定</option>
+              <option value=",">カンマ（,）</option>
+              <option value="tab">タブ（TSV）</option>
+              <option value=";">セミコロン（;）</option>
+              <option value="|">縦棒（|）</option>
+            </select>
+          </label>
+          <label><input type="checkbox" data-role="in-header" checked>1行目は見出し</label>
+          <label><input type="checkbox" data-role="in-infer" checked>数値・true/false・null に変換</label>
+          <label><input type="checkbox" data-role="in-unflatten" checked>「a.b」「tags[0]」の列を入れ子に戻す</label>
+          <label>空のセル
+            <select data-role="in-empty">
+              <option value="" selected>空の文字列（""）</option>
+              <option value="null">null</option>
+              <option value="omit">項目を省く</option>
+            </select>
+          </label>
+        </fieldset>
+      </div>
+      <div class="jyc-opts" data-role="csv-out" hidden>
+        <fieldset>
+          <legend>CSV の書き出し</legend>
+          <label>区切り
+            <select data-role="out-delim">
+              <option value="," selected>カンマ（,）</option>
+              <option value="tab">タブ（TSV）</option>
+              <option value=";">セミコロン（;）</option>
+            </select>
+          </label>
+          <label>入れ子の配列
+            <select data-role="out-arrays">
+              <option value="split" selected>列に分ける（tags[0]）</option>
+              <option value="json">JSON の文字列で1列に</option>
+            </select>
+          </label>
+          <label>改行
+            <select data-role="out-eol">
+              <option value="crlf" selected>CRLF（Windows・Excel）</option>
+              <option value="lf">LF</option>
+            </select>
+          </label>
+          <label><input type="checkbox" data-role="out-quote">すべての値を " で囲む</label>
+          <label><input type="checkbox" data-role="out-bom" checked>保存するとき BOM を付ける（Excel で文字化けしない）</label>
+        </fieldset>
+      </div>
+      <div class="dt-grid jyc-grid">
+        <div class="dt-panel">
+          <div class="dt-panel-head"><label for="jyc-input">入力</label><span class="jyc-badge" data-role="detected"></span></div>
+          <textarea id="jyc-input" data-role="input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ここに CSV か JSON を貼り付け（ファイルをドロップしても読めます）&#10;例: id,name,city&#10;1,Alice,Tokyo"></textarea>
+        </div>
+        <div class="dt-panel">
+          <div class="dt-panel-head"><span id="jyc-out-label" data-role="out-label">出力</span><span class="jyc-head-right"><span class="jyc-stat" data-role="stat" aria-live="polite"></span><button type="button" data-action="copy">コピー</button><button type="button" data-action="download">保存</button></span></div>
+          <div class="dt-output jyc-output" data-role="output" tabindex="0" role="region" aria-labelledby="jyc-out-label"></div>
+        </div>
+      </div>
+      <ul class="jyc-notes" data-role="notes" hidden></ul>
+      <div class="dt-panel jyc-preview" data-role="preview-wrap" hidden>
+        <div class="dt-panel-head"><span id="jyc-prev-label">表で見る</span><span data-role="preview-note"></span></div>
+        <div class="jyc-table-wrap" tabindex="0" role="region" aria-labelledby="jyc-prev-label"><table data-role="preview"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="content narrow">
+    <h2>使い方</h2>
+    <ol>
+      <li>左の「入力」に CSV か JSON を貼り付けます。CSV・Excel のファイルは「ファイルを開く」か、入力欄へのドロップで読み込めます。形式は自動で見分け、CSV なら JSON に、JSON なら CSV に変換して右に出します。</li>
+      <li>CSV を読むときは「CSV の読み込み」で、区切り文字・見出しの有無・数値への変換・空のセルの扱いを選べます。CSV に書き出すときは「CSV の書き出し」で、区切り文字・配列の扱い・改行を選べます。</li>
+      <li>下の「表で見る」で、列が意図どおりに分かれているかを確かめます。</li>
+      <li>結果は「コピー」で写すか、「保存」でファイル（.csv・.tsv・.json）にします。CSV の保存には、はじめから Excel 向けの BOM が付きます。</li>
+      <li>YAML に変換したいときは、「出力」で YAML を選ぶか「CSV → YAML」を押します。</li>
+    </ol>
+
+    <h2>できること</h2>
+    <ul class="features">
+      <li><strong>CSV → JSON 変換</strong><span>1行目を見出しにしたオブジェクトの配列にします。数値・true/false・null の型も付けられます</span></li>
+      <li><strong>JSON → CSV 変換</strong><span>キーをすべて集めて列にします。ない項目は空のセルになります</span></li>
+      <li><strong>入れ子の JSON に対応</strong><span><code>address.city</code>・<code>tags[0]</code> の列に展開し、CSV から元の入れ子に戻せます</span></li>
+      <li><strong>RFC 4180 どおりの CSV</strong><span>カンマ・改行・<code>"</code> を含む値を正しく囲み、正しく読みます</span></li>
+      <li><strong>TSV・セミコロン区切り</strong><span>区切り文字を自動で見分けます。CSV と TSV の書き換えもできます</span></li>
+      <li><strong>Excel 向け</strong><span>BOM 付き UTF-8・CRLF で保存し、Shift_JIS の CSV も読み込めます</span></li>
+      <li><strong>書き間違いの場所を表示</strong><span>閉じていない <code>"</code> や列の数のずれを、行の番号で示します</span></li>
+      <li><strong>ブラウザの中だけで処理</strong><span>顧客リストなどの個人情報も、外に送らずに変換できます</span></li>
+    </ul>
+
+    <h2>入れ子の JSON と CSV の列の対応</h2>
+    <p>CSV は平らな表なので、入れ子の JSON は、キーを <code>.</code> でつないだ列名（オブジェクト）と、<code>[番号]</code> を付けた列名（配列）に展開します。たとえば次の JSON は、</p>
+<pre><code>[
+  { "id": 1, "name": "田中",
+    "address": { "pref": "東京都", "city": "千代田区" },
+    "tags": ["新規", "メルマガ"] },
+  { "id": 2, "name": "鈴木",
+    "address": { "pref": "大阪府", "city": "大阪市" },
+    "tags": ["既存"] }
+]</code></pre>
+    <p class="jyc-arrow">↓ 次の CSV になります。</p>
+<pre><code>id,name,address.pref,address.city,tags[0],tags[1]
+1,田中,東京都,千代田区,新規,メルマガ
+2,鈴木,大阪府,大阪市,既存,</code></pre>
+    <ul>
+      <li>行ごとにキーが違っても、すべてのキーを集めて列にします。ない項目は空のセルです。</li>
+      <li>配列を1つの列にまとめたいときは、「入れ子の配列」で「JSON の文字列で1列に」を選びます（<code>["新規","メルマガ"]</code> が1つのセルに入ります）。</li>
+      <li>CSV から JSON に戻すときは、「a.b」「tags[0]」の列名を入れ子に戻します。配列の列（<code>tags[1]</code> など）の空のセルは、配列の要素にしません。</li>
+      <li>列名の中に <code>.</code> があっても入れ子にしたくないときは、「入れ子に戻す」をオフにします。<code>a</code> と <code>a.b</code> のように列名がぶつかるときも、入れ子にせず列名のままにします。</li>
+    </ul>
+
+    <h2>Excel で開く・Excel から読むときの注意</h2>
+    <ul>
+      <li><strong>文字化け</strong>: Excel は、BOM の付いていない UTF-8 の CSV を Shift_JIS と思って読みます。このツールで保存する CSV には、はじめから BOM が付きます。</li>
+      <li><strong>Shift_JIS の CSV</strong>: Excel で「CSV（コンマ区切り）」で保存したファイルは Shift_JIS です。「ファイルを開く」で読めば、自動で見分けて読みます（貼り付けたときは、文字はもう正しく読めています）。</li>
+      <li><strong>先頭の 0・長い数字</strong>: Excel で CSV を開くと、<code>0012345</code> は <code>12345</code> に、15 桁を超える数字は丸められて表示されます。CSV の中身は正しいままなので、Excel の「データ」→「テキストまたは CSV から」で列の型を「文字列」にして読み込みます。</li>
+      <li><strong>数式に見える値</strong>: <code>=</code>・<code>+</code>・<code>-</code>・<code>@</code> で始まる値は、Excel が数式として扱うことがあります。外から受け取ったデータの CSV を開くときは気を付けてください。</li>
+    </ul>
+
+    <h2>よくある質問</h2>
+    <details>
+      <summary>入力した CSV・JSON はどこかに送られますか？</summary>
+      <p>いいえ。読み取りも変換も、すべてお使いのブラウザの中で行います。入力した内容やファイルをサーバーに送ったり、保存したりすることはありません。</p>
+    </details>
+    <details>
+      <summary>保存した CSV を Excel で開くと文字化けします。</summary>
+      <p>「保存するとき BOM を付ける」をオンにして保存し直してください（はじめからオンです）。Excel は BOM の付いていない UTF-8 の CSV を Shift_JIS と思って読むため、日本語が化けます。コピーして貼り付けるときは BOM は関係ありません。</p>
+    </details>
+    <details>
+      <summary>Excel で保存した CSV（Shift_JIS）を読めますか？</summary>
+      <p>読めます。「ファイルを開く」かドロップで読み込むと、UTF-8 として読めないファイルは Shift_JIS として読みます。どの文字コードで読んだかは、下の欄に出します。</p>
+    </details>
+    <details>
+      <summary>数値や true・false は、JSON でも数値・真偽値になりますか？</summary>
+      <p>「数値・true/false・null に変換」がオンのときはなります。ただし、数値にすると書き方が変わる値は、値が変わらないよう文字列のままにします。<code>0012345</code> のような 0 で始まる値（郵便番号・電話番号など）、<code>1.50</code>・<code>1e5</code> のような書き方、<code>9007199254740991</code> を超える桁の多い整数（ID など）です。すべて文字列にしたいときはオフにします。</p>
+    </details>
+    <details>
+      <summary>カンマや改行を含む値はどうなりますか？</summary>
+      <p>CSV の決まり（RFC 4180）どおりに扱います。カンマ・改行・ダブルクォートを含む値は <code>"</code> で囲み、値の中の <code>"</code> は <code>""</code> と2つ重ねて書き出します。読み込むときも、<code>"</code> で囲まれた値の中の改行やカンマは、値の一部として読みます。</p>
+    </details>
+    <details>
+      <summary>見出し（列名）のない CSV は変換できますか？</summary>
+      <p>できます。「1行目は見出し」をオフにすると、1行ずつの配列を並べた JSON（<code>[["a", "b"], [1, 2]]</code>）にします。反対に、配列の配列の JSON は、見出しを付けずにそのまま CSV の行にします。</p>
+    </details>
+    <details>
+      <summary>API の応答のように、配列がオブジェクトの中にある JSON は？</summary>
+      <p><code>{"total": 3, "items": [{…}, {…}]}</code> のように、オブジェクトの配列を1つだけ含む JSON は、その配列を表にします。配列が2つ以上あるときは、表にしたい配列の部分だけを貼り付けてください。</p>
+    </details>
+    <details>
+      <summary>タブ区切り（TSV）やセミコロン区切りは使えますか？</summary>
+      <p>使えます。読み込むときは、カンマ・タブ・セミコロン・縦棒（<code>|</code>）のどれで区切られているかを自動で見分けます。書き出すときは、カンマ・タブ・セミコロンから選べます。「CSV ⇄ TSV」を押すと、区切り文字だけを変えて書き直せます。</p>
+    </details>
+
+    <h2>ほかのツール</h2>
+    <div class="related">
+      <h3 class="related-cat">整形・比較</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-diff/">
+          <span class="card-icon ti-json" aria-hidden="true">{ }</span>
+          <div><strong class="card-title">JSON フォーマッター・差分比較</strong><p>JSON の整形・圧縮と、2つの JSON の違いを色分け。キーの順番を無視した比較にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/xml-diff/">
+          <span class="card-icon ti-xml" aria-hidden="true">&lt;/&gt;</span>
+          <div><strong class="card-title">XML フォーマッター・差分比較</strong><p>XML の整形・圧縮と、違いの色分け。書き間違いの場所を示し、コメントや CDATA も残します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/text-diff/">
+          <span class="card-icon ti-diff" aria-hidden="true">±</span>
+          <div><strong class="card-title">テキスト比較・差分チェック</strong><p>2つの文章やコードの違いを、行ごと・文字ごとに色分け。全角・半角や空白の違いを無視しても比べられます。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">変換</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-yaml-csv/">
+          <span class="card-icon ti-yaml" aria-hidden="true">YML</span>
+          <div><strong class="card-title">JSON ⇄ YAML 変換・YAML 整形</strong><p>JSON と YAML の相互変換と、YAML の整形・圧縮。書き間違いの行や YAML の落とし穴も教えます。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">エンコード・デコード</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/base64/">
+          <span class="card-icon ti-b64" aria-hidden="true">64</span>
+          <div><strong class="card-title">Base64 エンコード・デコード</strong><p>文字列・画像を Base64 に変換し、元に戻します。日本語（UTF-8・Shift_JIS）や Base64URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/url-encode/">
+          <span class="card-icon ti-url" aria-hidden="true">%</span>
+          <div><strong class="card-title">URL エンコード・デコード</strong><p>日本語を含む URL のエンコード・デコード。フォーム形式（+）や Shift_JIS の URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/jwt-decode/">
+          <span class="card-icon ti-jwt" aria-hidden="true">JWT</span>
+          <div><strong class="card-title">JWT デコード</strong><p>JWT のヘッダー・ペイロードを読みやすく表示。exp・iat を日本時間にし、期限切れかどうかも示します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/unix-time/">
+          <span class="card-icon ti-time" aria-hidden="true">時</span>
+          <div><strong class="card-title">Unix 時間 変換</strong><p>Unix 時間（タイムスタンプ）と日本時間・UTC・ISO 8601 を相互に変換。秒・ミリ秒は桁数で自動で判定。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">スマホアプリ開発</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/strings-xcstrings/">
+          <span class="card-icon ti-strings" aria-hidden="true">文</span>
+          <div><strong class="card-title">strings.xml ⇄ xcstrings 変換</strong><p>Android の strings.xml と iOS の Localizable.xcstrings を相互に変換。複数の言語・plurals に対応。</p></div>
+        </a>
+      </div>
+    </div>
+    <p class="jyc-license">YAML の読み書きには <a href="/dev-tools/assets/vendor/js-yaml-4.3.3.LICENSE.txt">js-yaml 4.3.3（MIT ライセンス）</a>を使っています。</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><a href="/">トップページ</a> · <a href="/dev-tools/">Web ツール一覧</a> · © 2026 friegen</div>
+</footer>
+
+<script src="/dev-tools/assets/vendor/js-yaml-4.3.3.min.js" defer></script>
+<script src="/dev-tools/assets/json-yaml-csv.js" defer></script>
+</body>
+</html>

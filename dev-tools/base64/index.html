@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<!--
+  Base64 エンコード・デコード（https://friegen.github.io/dev-tools/base64/）。手書き。
+  見た目は ../assets/style.css（共通）と ../assets/encode-decode.css、動きは ../assets/encode-decode.js（Base64・URL・JWT・Unix 時間の4ページで共通）。
+  入力はブラウザの中だけで処理し、どこにも送らない。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 エンコード・デコード（日本語・画像対応）| friegen</title>
+<meta name="description" content="Base64 のエンコード・デコードを入力するそばから行う無料ツール。日本語（UTF-8・Shift_JIS）、URL セーフ（Base64URL）、改行入り、画像と data URL の変換に対応。入力はブラウザの外に送りません。">
+<meta name="theme-color" content="#0A6CD6">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://friegen.github.io/dev-tools/base64/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="friegen">
+<meta property="og:title" content="Base64 エンコード・デコード">
+<meta property="og:description" content="日本語・URL セーフ（Base64URL）・改行入り・画像の data URL に対応した Base64 の変換ツール。ブラウザの中だけで動く無料ツールです。">
+<meta property="og:url" content="https://friegen.github.io/dev-tools/base64/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://friegen.github.io/assets/og/dev-tools-base64.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Base64 エンコード・デコード — friegen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8DF5'/%3E%3Cstop offset='.5' stop-color='%23C86FD0'/%3E%3Cstop offset='1' stop-color='%23F39A6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='white'%3E64%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dev-tools/assets/style.css">
+<link rel="stylesheet" href="/dev-tools/assets/encode-decode.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Base64 エンコード・デコードツール",
+      "url": "https://friegen.github.io/dev-tools/base64/",
+      "description": "Base64 のエンコード・デコードを行う無料のオンラインツール。日本語（UTF-8・Shift_JIS・EUC-JP）、URL セーフ（Base64URL）、改行入りの Base64、画像・ファイルと data URL の変換に対応。入力はブラウザの中だけで処理します。",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "image": "https://friegen.github.io/assets/og/dev-tools-base64.jpg",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "friegen",
+        "url": "https://friegen.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://friegen.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Web ツール",
+          "item": "https://friegen.github.io/dev-tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Base64 エンコード・デコード"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "入力した文字やファイルはどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。エンコードもデコードも、すべてお使いのブラウザの中で行います。入力した内容やファイルをサーバーに送ったり、保存したりすることはありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "コマンドの base64 の結果と少し違います。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "echo 'abc' | base64 のように echo を使うと、最後に改行が付いたままエンコードされます（結果の最後が K や Cg== などになります）。echo -n か printf を使うと、このツールと同じ結果になります。また、Windows で作ったテキストは改行が CRLF なので、結果が変わることがあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "日本語をデコードすると文字化けします。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "元の文字列が UTF-8 ではなく Shift_JIS や EUC-JP で作られた Base64 かもしれません。上の「文字コード」を変えてみてください。UTF-8 で読めず Shift_JIS・EUC-JP で読めるときは、ツールの下にお知らせが出ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "「Base64 で使わない文字があります」と出ます。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Base64 で使う文字は英数字と + /（URL セーフでは - _）、最後の = だけです。URL から写した Base64 は %2B（+）や %3D（=）のように URL エンコードされていることがあるので、先に URL デコードしてください。改行・空白は無視するので、そのままで大丈夫です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "画像を Base64（data URL）にするには？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "エンコードのまま「ファイルを選ぶ」で画像を選ぶか、左の欄にドロップします。画像のときは形式が自動で「data URL」になり、data:image/png;base64,… の形で出ます。そのまま HTML の <img src=\"…\"> や CSS の url(…) に使えます。Base64 にすると約 1.33 倍の大きさになるので、小さなアイコンなどに向いています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どのくらい大きなデータまで使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ファイルは 20 MB まで選べます。変換そのものは数 MB でも一瞬ですが、結果の欄に数 MB の文字を入れるとブラウザが固まりやすいので、100 万文字を超えるときは先頭だけを表示します（「コピー」と「テキストファイルとして保存」では全体を取り出せます）。デコードした結果がテキストではないときは、先頭の 4,096 バイトだけを 16 進数で表示し、全体は「ファイルとして保存」で取り出せます。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">ツールへ移動</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">f</span>friegen</a>
+    <a class="header-link" href="/dev-tools/">Web ツール一覧</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">トップ</a></li>
+      <li><a href="/dev-tools/">Web ツール</a></li>
+      <li aria-current="page">Base64 エンコード・デコード</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <p class="kicker">Web ツール</p>
+    <h1>Base64 エンコード・デコード</h1>
+    <p class="lead">文字やファイルを Base64 に変換（エンコード）したり、Base64 を元に戻したり（デコード）できる無料のツールです。日本語、URL セーフ（Base64URL）、改行入りの Base64、画像の data URL にも対応しています。</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/></svg>入力した文字やファイルはブラウザの中だけで処理し、どこにも送りません</p>
+  </section>
+
+  <nav class="ed-switch" aria-label="エンコード・デコードのツール">
+    <a href="/dev-tools/base64/" aria-current="page">Base64</a>
+    <a href="/dev-tools/url-encode/">URL エンコード</a>
+    <a href="/dev-tools/jwt-decode/">JWT デコード</a>
+    <a href="/dev-tools/unix-time/">Unix 時間</a>
+  </nav>
+
+  <section class="dt" id="tool" aria-label="Base64 エンコード・デコードツール">
+    <noscript><p class="dt-noscript">このツールは JavaScript を使います。ブラウザの設定で JavaScript をオンにしてください。</p></noscript>
+    <div id="ed-root" class="ed-root" data-tool="base64">
+      <div class="dt-toolbar">
+        <div class="ed-mode" role="radiogroup" aria-label="変換の向き">
+          <label><input type="radio" name="ed-mode" value="encode" checked><span>エンコード</span></label>
+          <label><input type="radio" name="ed-mode" value="decode"><span>デコード</span></label>
+        </div>
+        <label data-show="encode">形式
+          <select data-role="format">
+            <option value="std" selected>Base64</option>
+            <option value="url">Base64URL（URL セーフ）</option>
+            <option value="data">data URL</option>
+          </select>
+        </label>
+        <label data-show="encode">改行
+          <select data-role="wrap">
+            <option value="0" selected>なし</option>
+            <option value="76">76 文字ごと（MIME）</option>
+            <option value="64">64 文字ごと（PEM）</option>
+          </select>
+        </label>
+        <label>文字コード
+          <select data-role="charset">
+            <option value="utf-8" selected>UTF-8</option>
+            <option value="shift_jis">Shift_JIS</option>
+            <option value="euc-jp">EUC-JP</option>
+          </select>
+        </label>
+        <span class="dt-spacer"></span>
+        <div class="dt-buttons">
+          <button type="button" class="primary" data-action="sample">サンプルを入れる</button>
+          <button type="button" data-action="file">ファイルを選ぶ</button>
+          <button type="button" data-action="swap">⇅ 結果を入力へ</button>
+          <button type="button" data-action="clear">クリア</button>
+        </div>
+        <input type="file" data-role="file" hidden>
+      </div>
+      <div class="dt-grid ed-grid-io">
+        <div class="dt-panel">
+          <div class="dt-panel-head"><label for="ed-input" data-role="input-label">テキスト（エンコードする文字列）</label><span class="ed-stat" data-role="input-stat"></span></div>
+          <div class="ed-drop-zone" data-role="drop">
+            <div class="ed-file" data-role="file-chip" hidden>
+              <span class="ed-file-name" data-role="file-name"></span>
+              <button type="button" data-action="file-clear">ファイルを外す</button>
+            </div>
+            <textarea id="ed-input" data-role="input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ここに文字を入力・貼り付け（ファイルはこの欄にドロップ）"></textarea>
+          </div>
+        </div>
+        <div class="dt-panel">
+          <div class="dt-panel-head"><span id="ed-out-label" data-role="output-label">Base64</span><span class="ed-head-right"><span class="ed-stat" data-role="output-stat"></span><button type="button" data-action="copy">コピー</button></span></div>
+          <textarea data-role="output" readonly spellcheck="false" aria-labelledby="ed-out-label"></textarea>
+        </div>
+      </div>
+      <div class="ed-notes" data-role="notes" aria-live="polite"></div>
+      <div class="ed-preview" data-role="preview" hidden></div>
+    </div>
+  </section>
+
+  <div class="content narrow">
+    <h2>使い方</h2>
+    <ol>
+      <li><strong>エンコード</strong>: 左の欄に文字を入れると、右に Base64 が出ます。画像などのファイルは「ファイルを選ぶ」か、左の欄にドロップします。</li>
+      <li><strong>デコード</strong>: 上の「デコード」を選び、左の欄に Base64 を貼り付けます。改行や空白が入っていても、URL セーフ（<code>-</code> <code>_</code>）でも、最後の <code>=</code> がなくても、そのまま読みます。</li>
+      <li>デコードした結果が画像や PDF などのファイルなら、種類を見分けて画像を表示し、「ファイルとして保存」で取り出せます。<code>data:image/png;base64,…</code> の形もそのまま貼り付けられます。</li>
+      <li>「⇅ 結果を入力へ」で、結果を入力の欄に移して逆向きに変換できます（エンコードした結果が元に戻るかの確かめに）。</li>
+    </ol>
+
+    <h2>できること</h2>
+    <ul class="features">
+      <li><strong>日本語をそのまま</strong><span>UTF-8 で変換します。古いシステム向けに Shift_JIS・EUC-JP も選べます</span></li>
+      <li><strong>URL セーフ（Base64URL）</strong><span><code>+</code> <code>/</code> を <code>-</code> <code>_</code> にし、<code>=</code> を省いた形。JWT などで使います</span></li>
+      <li><strong>改行入りの Base64</strong><span>76 文字（MIME・メール）や 64 文字（PEM・証明書）ごとに改行できます。デコードは改行を無視します</span></li>
+      <li><strong>画像・ファイル ⇄ Base64</strong><span>ファイルを data URL にしたり、Base64 から画像を表示・保存したりできます（20 MB まで）</span></li>
+      <li><strong>間違いの場所を表示</strong><span>使えない文字が何行目の何文字目にあるか、長さが合わないかを教えます</span></li>
+      <li><strong>ブラウザの中だけで処理</strong><span>パスワードや鍵が入った Base64 も、外に送らずに確かめられます</span></li>
+    </ul>
+
+    <h2>Base64 とは</h2>
+    <p>Base64 は、画像などのバイナリーや日本語の文字を、<code>A〜Z</code> <code>a〜z</code> <code>0〜9</code> <code>+</code> <code>/</code> の 64 種類の英数字と記号だけで表す方法です。元のデータを 3 バイトずつ区切り、6 ビットずつ 4 文字に置き換えるので、長さは元の約 4/3 倍（33% 増し）になります。最後が 3 バイトに足りないときは、<code>=</code> を付けて 4 文字にそろえます。</p>
+    <p>メールの添付ファイル、HTML や CSS に画像を埋め込む data URL、HTTP の Basic 認証、JSON で画像を送るときなど、「文字しか通らないところにバイナリーを通す」ために使います。<strong>暗号ではない</strong>ので、だれでも元に戻せます。隠したい情報を Base64 にしても守れません。</p>
+
+    <h3>ふつうの Base64 と URL セーフ（Base64URL）の違い</h3>
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Base64</th><th scope="col">Base64URL（URL セーフ）</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">62・63 番目の文字</th><td><code>+</code> <code>/</code></td><td><code>-</code> <code>_</code></td></tr>
+        <tr><th scope="row">最後の <code>=</code></th><td>付ける</td><td>ふつうは省く</td></tr>
+        <tr><th scope="row">使うところ</th><td>メール（MIME）、data URL、Basic 認証</td><td>JWT、URL のパラメーター、ファイル名</td></tr>
+      </tbody>
+    </table>
+    <p><code>+</code> と <code>/</code> は URL の中で別の意味（空白・区切り）になるため、URL に入れるときは Base64URL を使います。</p>
+
+    <h3>プログラムでの書き方（UTF-8 の文字列）</h3>
+<pre><code>// JavaScript（ブラウザ）: btoa は日本語をそのまま渡すとエラーになるので、UTF-8 のバイトにしてから
+const b64 = btoa(String.fromCharCode(...new TextEncoder().encode("こんにちは")));
+const text = new TextDecoder().decode(Uint8Array.from(atob(b64), c =&gt; c.charCodeAt(0)));
+
+// Kotlin（Android）
+val b64 = Base64.encodeToString("こんにちは".toByteArray(), Base64.NO_WRAP)  // android.util.Base64
+val url = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
+
+// Swift（iOS）
+let b64 = "こんにちは".data(using: .utf8)!.base64EncodedString()
+let text = String(data: Data(base64Encoded: b64)!, encoding: .utf8)
+
+# コマンド（macOS・Linux）
+echo -n 'こんにちは' | base64
+echo '44GT44KT44Gr44Gh44Gv' | base64 --decode   # macOS の古い版は -D</code></pre>
+
+    <h2>よくある質問</h2>
+    <details>
+      <summary>入力した文字やファイルはどこかに送られますか？</summary>
+      <p>いいえ。エンコードもデコードも、すべてお使いのブラウザの中で行います。入力した内容やファイルをサーバーに送ったり、保存したりすることはありません。</p>
+    </details>
+    <details>
+      <summary>コマンドの <code>base64</code> の結果と少し違います。</summary>
+      <p><code>echo 'abc' | base64</code> のように <code>echo</code> を使うと、最後に改行が付いたままエンコードされます（結果の最後が <code>K</code> や <code>Cg==</code> などになります）。<code>echo -n</code> か <code>printf</code> を使うと、このツールと同じ結果になります。また、Windows で作ったテキストは改行が CRLF なので、結果が変わることがあります。</p>
+    </details>
+    <details>
+      <summary>日本語をデコードすると文字化けします。</summary>
+      <p>元の文字列が UTF-8 ではなく Shift_JIS や EUC-JP で作られた Base64 かもしれません。上の「文字コード」を変えてみてください。UTF-8 で読めず Shift_JIS・EUC-JP で読めるときは、ツールの下にお知らせが出ます。</p>
+    </details>
+    <details>
+      <summary>「Base64 で使わない文字があります」と出ます。</summary>
+      <p>Base64 で使う文字は英数字と <code>+</code> <code>/</code>（URL セーフでは <code>-</code> <code>_</code>）、最後の <code>=</code> だけです。URL から写した Base64 は <code>%2B</code>（+）や <code>%3D</code>（=）のように URL エンコードされていることがあるので、先に URL デコードしてください。改行・空白は無視するので、そのままで大丈夫です。</p>
+    </details>
+    <details>
+      <summary>画像を Base64（data URL）にするには？</summary>
+      <p>エンコードのまま「ファイルを選ぶ」で画像を選ぶか、左の欄にドロップします。画像のときは形式が自動で「data URL」になり、<code>data:image/png;base64,…</code> の形で出ます。そのまま HTML の <code>&lt;img src="…"&gt;</code> や CSS の <code>url(…)</code> に使えます。Base64 にすると約 1.33 倍の大きさになるので、小さなアイコンなどに向いています。</p>
+    </details>
+    <details>
+      <summary>どのくらい大きなデータまで使えますか？</summary>
+      <p>ファイルは 20 MB まで選べます。変換そのものは数 MB でも一瞬ですが、結果の欄に数 MB の文字を入れるとブラウザが固まりやすいので、100 万文字を超えるときは先頭だけを表示します（「コピー」と「テキストファイルとして保存」では全体を取り出せます）。デコードした結果がテキストではないときは、先頭の 4,096 バイトだけを 16 進数で表示し、全体は「ファイルとして保存」で取り出せます。</p>
+    </details>
+
+    <h2>ほかのツール</h2>
+    <div class="related">
+      <h3 class="related-cat">整形・比較</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-diff/">
+          <span class="card-icon ti-json" aria-hidden="true">{ }</span>
+          <div><strong class="card-title">JSON フォーマッター・差分比較</strong><p>JSON の整形・圧縮と、2つの JSON の違いを色分け。キーの順番を無視した比較にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/xml-diff/">
+          <span class="card-icon ti-xml" aria-hidden="true">&lt;/&gt;</span>
+          <div><strong class="card-title">XML フォーマッター・差分比較</strong><p>XML の整形・圧縮と、違いの色分け。書き間違いの場所を示し、コメントや CDATA も残します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/text-diff/">
+          <span class="card-icon ti-diff" aria-hidden="true">±</span>
+          <div><strong class="card-title">テキスト比較・差分チェック</strong><p>2つの文章やコードの違いを、行ごと・文字ごとに色分け。全角・半角や空白の違いを無視しても比べられます。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">変換</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-yaml-csv/">
+          <span class="card-icon ti-yaml" aria-hidden="true">YML</span>
+          <div><strong class="card-title">JSON ⇄ YAML 変換・YAML 整形</strong><p>JSON と YAML の相互変換と、YAML の整形・圧縮。書き間違いの行や YAML の落とし穴も教えます。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/csv-json/">
+          <span class="card-icon ti-csv" aria-hidden="true">CSV</span>
+          <div><strong class="card-title">CSV ⇄ JSON 変換</strong><p>CSV と JSON の相互変換。入れ子の列、Excel 向けの BOM、Shift_JIS の CSV にも対応。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">エンコード・デコード</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/url-encode/">
+          <span class="card-icon ti-url" aria-hidden="true">%</span>
+          <div><strong class="card-title">URL エンコード・デコード</strong><p>日本語を含む URL のエンコード・デコード。フォーム形式（+）や Shift_JIS の URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/jwt-decode/">
+          <span class="card-icon ti-jwt" aria-hidden="true">JWT</span>
+          <div><strong class="card-title">JWT デコード</strong><p>JWT のヘッダー・ペイロードを読みやすく表示。exp・iat を日本時間にし、期限切れかどうかも示します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/unix-time/">
+          <span class="card-icon ti-time" aria-hidden="true">時</span>
+          <div><strong class="card-title">Unix 時間 変換</strong><p>Unix 時間（タイムスタンプ）と日本時間・UTC・ISO 8601 を相互に変換。秒・ミリ秒は桁数で自動で判定。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">スマホアプリ開発</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/strings-xcstrings/">
+          <span class="card-icon ti-strings" aria-hidden="true">文</span>
+          <div><strong class="card-title">strings.xml ⇄ xcstrings 変換</strong><p>Android の strings.xml と iOS の Localizable.xcstrings を相互に変換。複数の言語・plurals に対応。</p></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><a href="/">トップページ</a> · <a href="/dev-tools/">Web ツール一覧</a> · © 2026 friegen</div>
+</footer>
+
+<script src="/dev-tools/assets/encode-decode.js" defer></script>
+</body>
+</html>

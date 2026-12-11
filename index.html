@@ -11,7 +11,7 @@
 <!-- Google Search Console の所有権の確認（消すと確認が外れる） -->
 <meta name="google-site-verification" content="a8SLpt_z_TZEy713gi_N8C0ski4Bc2rlwTU8j1c1zg8" />
 <title>friegen — 毎日をちょっと便利にするアプリ / Apps by friegen</title>
-<meta name="description" content="個人でスマホアプリを作っています。いろどりメモ、片思いチェッカー for Bluesky、ごはん屋さんで何食べよう？ など。JSON・XML の整形・差分比較の Web ツールもあります。Indie apps by friegen: Irodori Notes, Follower Checker for Bluesky, and more. Also free JSON / XML formatter &amp; diff tools.">
+<meta name="description" content="個人でスマホアプリを作っています。いろどりメモ、片思いチェッカー for Bluesky、ごはん屋さんで何食べよう？ など。JSON・XML の整形と差分比較、JSON ⇄ YAML 変換、Base64・JWT のデコードなど、開発で使える Web ツールもあります。Indie apps by friegen: Irodori Notes, Follower Checker for Bluesky, and more. Also free developer tools: JSON / XML formatter &amp; diff, JSON ⇄ YAML, Base64, JWT and more.">
 <meta name="theme-color" content="#0A6CD6">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://friegen.github.io/">
@@ -159,19 +159,28 @@
   .links a { color: var(--muted); }
   .links a:hover { color: var(--brand); }
 
-  /* Web ツール（/dev-tools/）へのカード */
+  /* Web ツール（/dev-tools/）: 種類ごとの小さなリンクの一覧。アイコンの色は dev-tools/assets/style.css の .ti-* と同じ */
   .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding-bottom: 72px; }
-  .tool {
-    display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 20px; text-decoration: none; color: var(--text);
+  .tool-group {
+    padding: 18px 20px 14px; border-radius: 22px;
     background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: transform 0.25s ease;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   }
-  .tool:hover { transform: translateY(-3px); }
-  .tool-icon { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: #fff; font: 800 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: linear-gradient(135deg, #4f8df5, #c86fd0 60%, #f39a6b); }
-  .tool-icon.xml { background: linear-gradient(135deg, #f39a6b, #c86fd0 55%, #4f8df5); }
-  .tool strong { display: block; font-size: 16px; line-height: 1.45; }
-  .tool .tool-desc { display: block; font-size: 13px; color: var(--muted); line-height: 1.6; }
-  .tools-more { grid-column: 1 / -1; text-align: center; margin: 0; font-size: 14px; }
+  .tool-group h3 { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+  .tool-group ul { margin: 0; padding: 0; list-style: none; }
+  .tool-group li + li { border-top: 1px dashed var(--line); }
+  .tool-group a { display: flex; align-items: center; gap: 12px; padding: 8px 0; color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1.45; }
+  .tool-group a:hover { color: var(--brand); }
+  .tool-icon { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: #fff; font: 800 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: -0.02em; background: linear-gradient(135deg, #4f8df5, #c86fd0 60%, #f39a6b); }
+  .tool-icon.ti-xml { background: linear-gradient(135deg, #f39a6b, #c86fd0 55%, #4f8df5); }
+  .tool-icon.ti-diff { background: linear-gradient(135deg, #7bd88f, #4f8df5 60%, #c86fd0); }
+  .tool-icon.ti-yaml, .tool-icon.ti-csv { background: linear-gradient(135deg, #f6d365, #f39a6b 55%, #c86fd0); }
+  .tool-icon.ti-b64, .tool-icon.ti-url, .tool-icon.ti-jwt { background: linear-gradient(135deg, #c86fd0, #4f8df5 60%, #7bd88f); }
+  .tool-icon.ti-time { background: linear-gradient(135deg, #4f8df5, #7bd88f 60%, #f6d365); }
+  .tool-icon.ti-strings { background: linear-gradient(135deg, #4f8df5, #0a6cd6); }
+  .tool-icon.ti-yaml, .tool-icon.ti-csv, .tool-icon.ti-jwt { font-size: 10.5px; }
+  .tools-more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 16px; margin: 6px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
+  .tools-more .btn { --accent: #0a6cd6; }
   footer { padding: 28px 0 44px; text-align: center; color: var(--muted); font-size: 13px; }
 
   /* 表示のアニメーション（JavaScript が動くときだけ） */
@@ -180,7 +189,7 @@
   @media (prefers-reduced-motion: reduce) {
     .aurora i, .hero h1 .grad, .scroll-hint svg { animation: none; }
     .js .reveal { opacity: 1; transform: none; transition: none; }
-    .app, .btn, .tool { transition: none; }
+    .app, .btn { transition: none; }
   }
   @media (max-width: 760px) {
     .hero { padding: 40px 0 40px; }
@@ -310,21 +319,37 @@
   <section id="tools" class="wrap" aria-labelledby="tools-title">
     <h2 id="tools-title" class="section-title reveal"><span lang="ja">Web ツール</span><span lang="en">Web tools</span></h2>
     <div class="tools">
-      <a class="tool reveal" href="/dev-tools/json-diff/">
-        <span class="tool-icon" aria-hidden="true">{ }</span>
-        <span>
-          <strong><span lang="ja">JSON フォーマッター・差分比較</span><span lang="en">JSON Formatter &amp; Diff</span></strong>
-          <span class="tool-desc"><span lang="ja">JSON の整形・圧縮と、2つの JSON の違いを色分け</span><span lang="en">Format, minify and compare two JSON documents (Japanese UI)</span></span>
-        </span>
-      </a>
-      <a class="tool reveal" href="/dev-tools/xml-diff/">
-        <span class="tool-icon xml" aria-hidden="true">&lt;/&gt;</span>
-        <span>
-          <strong><span lang="ja">XML フォーマッター・差分比較</span><span lang="en">XML Formatter &amp; Diff</span></strong>
-          <span class="tool-desc"><span lang="ja">XML の整形・圧縮と、違いの色分け。書き間違いも見つけます</span><span lang="en">Format, validate and compare two XML documents (Japanese UI)</span></span>
-        </span>
-      </a>
-      <p class="tools-more reveal"><a href="/dev-tools/"><span lang="ja">Web ツールの一覧</span><span lang="en">All web tools</span></a> · <span lang="ja">入力はブラウザの中だけで処理します</span><span lang="en">Everything runs in your browser</span></p>
+      <div class="tool-group reveal">
+        <h3><span lang="ja">整形・比較</span><span lang="en">Format &amp; compare</span></h3>
+        <ul>
+          <li><a href="/dev-tools/json-diff/"><span class="tool-icon ti-json" aria-hidden="true">{ }</span><span lang="ja">JSON フォーマッター・差分比較</span><span lang="en">JSON Formatter &amp; Diff</span></a></li>
+          <li><a href="/dev-tools/xml-diff/"><span class="tool-icon ti-xml" aria-hidden="true">&lt;/&gt;</span><span lang="ja">XML フォーマッター・差分比較</span><span lang="en">XML Formatter &amp; Diff</span></a></li>
+          <li><a href="/dev-tools/text-diff/"><span class="tool-icon ti-diff" aria-hidden="true">±</span><span lang="ja">テキスト比較・差分チェック</span><span lang="en">Text Diff Checker</span></a></li>
+        </ul>
+      </div>
+      <div class="tool-group reveal">
+        <h3><span lang="ja">変換</span><span lang="en">Convert</span></h3>
+        <ul>
+          <li><a href="/dev-tools/json-yaml-csv/"><span class="tool-icon ti-yaml" aria-hidden="true">YML</span><span lang="ja">JSON ⇄ YAML 変換・YAML 整形</span><span lang="en">JSON ⇄ YAML Converter</span></a></li>
+          <li><a href="/dev-tools/csv-json/"><span class="tool-icon ti-csv" aria-hidden="true">CSV</span><span lang="ja">CSV ⇄ JSON 変換</span><span lang="en">CSV ⇄ JSON Converter</span></a></li>
+        </ul>
+      </div>
+      <div class="tool-group reveal">
+        <h3><span lang="ja">エンコード・デコード</span><span lang="en">Encode &amp; decode</span></h3>
+        <ul>
+          <li><a href="/dev-tools/base64/"><span class="tool-icon ti-b64" aria-hidden="true">64</span><span lang="ja">Base64 エンコード・デコード</span><span lang="en">Base64 Encoder / Decoder</span></a></li>
+          <li><a href="/dev-tools/url-encode/"><span class="tool-icon ti-url" aria-hidden="true">%</span><span lang="ja">URL エンコード・デコード</span><span lang="en">URL Encoder / Decoder</span></a></li>
+          <li><a href="/dev-tools/jwt-decode/"><span class="tool-icon ti-jwt" aria-hidden="true">JWT</span><span lang="ja">JWT デコード</span><span lang="en">JWT Decoder</span></a></li>
+          <li><a href="/dev-tools/unix-time/"><span class="tool-icon ti-time" aria-hidden="true">時</span><span lang="ja">Unix 時間 変換</span><span lang="en">Unix Timestamp Converter</span></a></li>
+        </ul>
+      </div>
+      <div class="tool-group reveal">
+        <h3><span lang="ja">スマホアプリ開発</span><span lang="en">Mobile app development</span></h3>
+        <ul>
+          <li><a href="/dev-tools/strings-xcstrings/"><span class="tool-icon ti-strings" aria-hidden="true">文</span><span lang="ja">strings.xml ⇄ xcstrings 変換</span><span lang="en">strings.xml ⇄ xcstrings Converter</span></a></li>
+        </ul>
+      </div>
+      <p class="tools-more reveal"><a class="btn ghost" href="/dev-tools/"><span lang="ja">すべての Web ツール（10個）</span><span lang="en">All web tools (10)</span></a><span class="tools-note"><span lang="ja">無料・登録なし。入力はブラウザの中だけで処理します</span><span lang="en">Free, no sign-up. Everything runs in your browser (Japanese UI)</span></span></p>
     </div>
   </section>
 </main>

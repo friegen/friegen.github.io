@@ -33,7 +33,7 @@
 | `gohan/` | ごはん屋さんで何食べよう？ | `.claude/rules/gohan.md` |
 | `irodori-notes/` | いろどりメモ | `.claude/rules/irodori-notes.md` |
 | `kataomoi-bluesky/` | 片思いチェッカー for Bluesky | `.claude/rules/kataomoi-bluesky.md` |
-| `dev-tools/` | Web ツール（JSON・XML の整形・差分） | `.claude/rules/dev-tools.md` |
+| `dev-tools/` | Web ツール10個（整形・差分比較、JSON・YAML・CSV の変換、Base64・URL・JWT・Unix 時間、strings.xml ⇄ xcstrings） | `.claude/rules/dev-tools.md` |
 | `assets/og.jpg`・`assets/og/`・`tools/` | og:image とその元（`tools/` は公開しない） | `.claude/rules/og-image.md` |
 | `assets/apps/` | トップページのアプリのアイコン（192×192） | skill `publish-app` |
 

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!--
+  strings.xml ⇄ Localizable.xcstrings 変換ツール（https://friegen.github.io/dev-tools/strings-xcstrings/）。手書き。
+  見た目は ../assets/style.css（共通）と ../assets/strings-xcstrings.css、動きは ../assets/strings-xcstrings.js。
+  入力（ファイルも）はブラウザの中だけで処理し、どこにも送らない。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>strings.xml ⇄ xcstrings 変換ツール（Android・iOS）| friegen</title>
+<meta name="description" content="Android の strings.xml と iOS の xcstrings（String Catalog）・.strings を相互変換する無料ツール。多言語をまとめて、plurals・%s⇄%@・エスケープも変換。ブラウザの中だけで処理します。">
+<meta name="theme-color" content="#0A6CD6">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://friegen.github.io/dev-tools/strings-xcstrings/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="friegen">
+<meta property="og:title" content="strings.xml ⇄ xcstrings 変換ツール">
+<meta property="og:description" content="Android の strings.xml と iOS の Localizable.xcstrings・Localizable.strings を相互に変換。複数の言語をまとめて、plurals・書式・エスケープも。ブラウザの中だけで動く無料ツールです。">
+<meta property="og:url" content="https://friegen.github.io/dev-tools/strings-xcstrings/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://friegen.github.io/assets/og/dev-tools-strings-xcstrings.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="strings.xml ⇄ xcstrings 変換ツール — friegen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8DF5'/%3E%3Cstop offset='.5' stop-color='%23C86FD0'/%3E%3Cstop offset='1' stop-color='%23F39A6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='24' font-weight='700' text-anchor='middle' fill='white'%3EA%E2%87%84%E3%81%82%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dev-tools/assets/style.css">
+<link rel="stylesheet" href="/dev-tools/assets/strings-xcstrings.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "strings.xml ⇄ xcstrings 変換ツール",
+      "url": "https://friegen.github.io/dev-tools/strings-xcstrings/",
+      "description": "Android の strings.xml と iOS の Localizable.xcstrings（String Catalog）・Localizable.strings を相互に変換する無料のオンラインツール。複数の言語をまとめて読み込み、plurals・書式（%s ⇄ %@）・エスケープも変換します。入力はブラウザの中だけで処理します。",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "image": "https://friegen.github.io/assets/og/dev-tools-strings-xcstrings.jpg",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "author": { "@type": "Person", "name": "friegen", "url": "https://friegen.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "トップ", "item": "https://friegen.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Web ツール", "item": "https://friegen.github.io/dev-tools/" },
+        { "@type": "ListItem", "position": 3, "name": "strings.xml ⇄ xcstrings 変換" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "読み込んだファイルはどこかに送られますか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。ファイルの読み込みも変換も、すべてお使いのブラウザの中で行います。内容をサーバーに送ったり、保存したりすることはありません。" } },
+        { "@type": "Question", "name": "values-ja などの複数の言語をまとめて変換するには？", "acceptedAnswer": { "@type": "Answer", "text": "「フォルダを選ぶ」で app/src/main/res フォルダを選ぶか、res フォルダをツールにドラッグ＆ドロップすると、values・values-ja などのフォルダの strings.xml をまとめて読み込みます（build フォルダの中は読みません）。貼り付けるときは「＋ 言語を足す」で欄を足し、言語の欄に values-ja や ja と入れてください。" } },
+        { "@type": "Question", "name": "string-array は変換できますか？", "acceptedAnswer": { "@type": "Answer", "text": "できません。String Catalog と .strings には文字列の配列の仕組みがないためです。読み飛ばしたものは「変換できなかったもの」に名前を出すので、1つずつの <string> に分けてから変換してください。" } },
+        { "@type": "Question", "name": "translatable=\"false\" の文字列はどうなりますか？", "acceptedAnswer": { "@type": "Answer", "text": "xcstrings では \"shouldTranslate\" : false にし、元の言語の値だけを入れます（ほかの言語では元の言語の値が出ます）。逆に xcstrings から strings.xml にするときは、values/ にだけ translatable=\"false\" を付けて書き出します。" } },
+        { "@type": "Question", "name": "Localizable.strings（古い形式）にも対応していますか？", "acceptedAnswer": { "@type": "Answer", "text": "はい。Localizable.strings と Localizable.stringsdict を読み込んで strings.xml にでき、strings.xml から言語ごとの Localizable.strings（複数形は .stringsdict）も作れます。フォルダを選ぶときは ja.lproj などのフォルダ名から言語を決めます。UTF-16 で保存された .strings も読めます。" } },
+        { "@type": "Question", "name": "今ある Localizable.xcstrings に、Android の訳を足せますか？", "acceptedAnswer": { "@type": "Answer", "text": "できます。xcstrings と strings.xml を一緒に読み込むと、xcstrings を土台にして、同じキー・同じ言語の値だけを strings.xml のもので上書きし、ないキーは足します。ほかのキー・言語・コメント・状態（state）はそのまま残します。" } },
+        { "@type": "Question", "name": "xcstrings のキーが Android の name に使えない文字のときは？", "acceptedAnswer": { "@type": "Answer", "text": "「Hello, %@!」のように文をそのままキーにしたもの（Xcode がコードから拾ったキー）は、hello のように英数字と _ だけの名前に直して書き出し、直した名前を「書き換えたもの」に一覧で出します。このときの英語の値はキーそのものです。" } },
+        { "@type": "Question", "name": "<b> などの HTML のタグはどうなりますか？", "acceptedAnswer": { "@type": "Answer", "text": "文字としてそのまま残します。iOS の文字列は HTML のタグを解釈しないので、太字などにするなら Swift 側で AttributedString や Markdown（SwiftUI の Text）を使ってください。タグのある文字列は「確かめてほしいもの」に出します。" } },
+        { "@type": "Question", "name": "zh-Hant は Android のどのフォルダになりますか？", "acceptedAnswer": { "@type": "Answer", "text": "iOS から変換すると values-b+zh+Hant にします（Android 7.0 以降で使えます）。古い Android にも対応するなら、フォルダの名前を values-zh-rTW に変えてください。Android から読み込んだときは、読み込んだときのフォルダの名前のまま書き出します。" } },
+        { "@type": "Question", "name": "xcstrings の端末ごとの値（device）や substitutions は？", "acceptedAnswer": { "@type": "Answer", "text": "strings.xml には同じ仕組みがないので、端末ごとの値は「other」（なければ iPhone）の値だけを使い、置き換え（substitutions）は1つだけなら複数形にまとめます。2つ以上の置き換えがあるものは変換できないので、一覧に出します。" } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">ツールへ移動</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">f</span>friegen</a>
+    <a class="header-link" href="/dev-tools/">Web ツール一覧</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">トップ</a></li>
+      <li><a href="/dev-tools/">Web ツール</a></li>
+      <li aria-current="page">strings.xml ⇄ xcstrings 変換</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <p class="kicker">Web ツール</p>
+    <h1>strings.xml ⇄ xcstrings 変換</h1>
+    <p class="lead">Android の <code>strings.xml</code> と、iOS の <code>Localizable.xcstrings</code>（String Catalog）・<code>Localizable.strings</code> を相互に変換する無料のツールです。values-ja・values-b+zh+Hant など複数の言語をまとめて読み込み、複数形（plurals）、<code>%1$s</code> ⇄ <code>%1$@</code> の書式、<code>\'</code> や <code>&amp;amp;</code> のエスケープも変換します。</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/></svg>読み込んだファイルはブラウザの中だけで処理し、どこにも送りません</p>
+  </section>
+
+  <section class="dt" id="tool" aria-label="strings.xml ⇄ xcstrings 変換ツール">
+    <noscript><p class="dt-noscript">このツールは JavaScript を使います。ブラウザの設定で JavaScript をオンにしてください。</p></noscript>
+    <div id="sx-root">
+      <div class="dt-toolbar">
+        <div class="dt-buttons">
+          <button type="button" class="primary" data-action="pick-files">ファイルを選ぶ</button>
+          <button type="button" data-action="pick-folder">フォルダを選ぶ</button>
+          <button type="button" data-action="add">＋ 言語を足す</button>
+        </div>
+        <span class="dt-spacer"></span>
+        <div class="dt-buttons">
+          <button type="button" data-action="sample-android">サンプル（Android）</button>
+          <button type="button" data-action="sample-ios">サンプル（iOS）</button>
+          <button type="button" data-action="clear">クリア</button>
+        </div>
+        <input type="file" data-role="file-input" multiple accept=".xml,.xcstrings,.strings,.stringsdict" hidden>
+        <input type="file" data-role="folder-input" webkitdirectory multiple hidden>
+      </div>
+      <div class="sx-row sx-options">
+        <label>出力
+          <select data-role="output-format">
+            <option value="auto" selected>自動（Android → xcstrings／iOS → strings.xml）</option>
+            <option value="xcstrings">Localizable.xcstrings（String Catalog）</option>
+            <option value="strings">Localizable.strings ＋ .stringsdict</option>
+            <option value="android">Android の strings.xml</option>
+          </select>
+        </label>
+        <label>元の言語（values/ の言語）<input type="text" class="sx-src" data-role="source-lang" value="en" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+        <label><input type="checkbox" data-role="convert-format" checked>書式を変換（%s ⇄ %@・%d ⇄ %lld）</label>
+      </div>
+      <p class="sx-load-msg" data-role="load-msg" aria-live="polite"></p>
+      <div class="dt-grid">
+        <div class="dt-col dt-col-inputs">
+          <div class="dt-panel sx-input">
+            <div class="dt-panel-head"><span id="sx-in-label">入力（言語ごと）</span><span data-role="entry-count"></span></div>
+            <div class="sx-tabs" role="tablist" aria-labelledby="sx-in-label" data-role="tabs"></div>
+            <div id="sx-editor" role="tabpanel" data-role="editor">
+              <div class="sx-entry-bar" data-role="entry-lang-row">
+                <label for="sx-lang">言語</label>
+                <input type="text" id="sx-lang" data-role="entry-lang" placeholder="values（既定）" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="sx-map">
+                <span class="sx-map" id="sx-map" data-role="entry-map"></span>
+                <span class="dt-spacer"></span>
+                <button type="button" data-action="remove">この言語を外す</button>
+              </div>
+              <textarea data-role="entry-text" aria-label="入力する strings.xml・xcstrings・.strings" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder='ここに strings.xml・Localizable.xcstrings・Localizable.strings を貼り付け　例: &lt;resources&gt;&lt;string name="hello"&gt;Hello, %1$s!&lt;/string&gt;&lt;/resources&gt;'></textarea>
+              <p class="sx-entry-msg" data-role="entry-msg" role="alert" hidden></p>
+            </div>
+          </div>
+          <p class="sx-drop-hint">ファイルや res・〜.lproj のフォルダを、ここにドラッグ＆ドロップしても読み込めます</p>
+        </div>
+        <div class="dt-col">
+          <div class="dt-panel">
+            <div class="dt-panel-head sx-out-head">
+              <span data-role="out-name" id="sx-out-label">出力</span>
+              <select data-role="out-file" aria-label="表示するファイル" hidden></select>
+              <span class="sx-head-buttons">
+                <button type="button" data-action="copy">コピー</button>
+                <button type="button" data-action="download">保存</button>
+                <button type="button" data-action="zip" hidden>まとめて保存（ZIP）</button>
+              </span>
+            </div>
+            <div class="dt-output sx-output" data-role="output" tabindex="0" role="region" aria-label="変換した結果"></div>
+          </div>
+        </div>
+      </div>
+      <div class="dt-panel sx-report-panel">
+        <div class="dt-panel-head"><span id="sx-report-label">変換の結果</span><span class="sx-summary" data-role="summary" aria-live="polite"></span></div>
+        <div class="sx-report" data-role="report" tabindex="0" role="region" aria-labelledby="sx-report-label"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="content narrow">
+    <h2>使い方</h2>
+    <ol>
+      <li><strong>Android → iOS</strong>: 「フォルダを選ぶ」で Android の <code>app/src/main/res</code> フォルダを選びます（ドラッグ＆ドロップでも）。<code>values</code>・<code>values-ja</code> などの <code>strings.xml</code> がまとめて読み込まれ、右に <code>Localizable.xcstrings</code> が出ます。「保存」で、そのまま Xcode のプロジェクトに入れられるファイルになります。</li>
+      <li><strong>iOS → Android</strong>: <code>Localizable.xcstrings</code>（または言語ごとの <code>Localizable.strings</code>）を選びます。右に言語ごとの <code>strings.xml</code> が出るので、上のファイル名で切り替えて確かめ、「まとめて保存（ZIP）」で <code>res/values-ja/strings.xml</code> などのフォルダの形でダウンロードします。</li>
+      <li><strong>貼り付けて使う</strong>: 左の欄に1つめの言語を貼り付け、「＋ 言語を足す」で欄を足して、言語の欄に <code>values-ja</code>（または <code>ja</code>・<code>ja.lproj</code>）と入れてから次の言語を貼り付けます。言語の欄が空の欄は、元の言語（<code>values/</code>）として扱います。</li>
+      <li>下の「変換の結果」に、変換できなかったもの（<code>string-array</code> など）、確かめてほしいもの（訳のないキー、HTML のタグなど）、書き換えたもの（書式・名前）が一覧で出ます。</li>
+    </ol>
+
+    <h2>できること</h2>
+    <ul class="features">
+      <li><strong>strings.xml → Localizable.xcstrings</strong><span>全部の言語を1つの String Catalog にまとめます</span></li>
+      <li><strong>xcstrings → 言語ごとの strings.xml</strong><span>values-ja/strings.xml などを ZIP でまとめて保存</span></li>
+      <li><strong>Localizable.strings にも対応</strong><span>古い形式の .strings・.stringsdict の読み書き</span></li>
+      <li><strong>複数の言語をまとめて読み込む</strong><span>res フォルダを選ぶだけ。言語のコードも自動で対応</span></li>
+      <li><strong>複数形（plurals）</strong><span>zero・one・two・few・many・other を、xcstrings の plural にそのまま移します</span></li>
+      <li><strong>書式とエスケープ</strong><span>%1$s ⇄ %1$@、%d ⇄ %lld、\' \" \n &amp;amp; を正しく直します</span></li>
+      <li><strong>今ある xcstrings に足す</strong><span>xcstrings を土台に、Android の訳で上書き・追加</span></li>
+      <li><strong>変換できなかったものを一覧に</strong><span>string-array・訳のないキー・HTML のタグを見落としません</span></li>
+    </ul>
+
+    <h2>xcstrings（String Catalog）とは</h2>
+    <p><code>.xcstrings</code> は、Xcode 15 から使えるようになった iOS・macOS の多言語の文字列のファイル（String Catalog）です。中身は JSON で、すべての言語の訳・複数形・端末ごとの違いを1つのファイルにまとめて持ちます。それまでの <code>Localizable.strings</code> は言語ごとのフォルダ（<code>ja.lproj</code> など）に分かれ、複数形は別の <code>.stringsdict</code> に書く必要がありました。</p>
+    <p>Android の <code>strings.xml</code> は、言語ごとに <code>values-ja</code> などのフォルダに分ける形です。このツールは、言語ごとの <code>strings.xml</code> を集めて1つの xcstrings にしたり、その逆に分けたりします。Xcode で <code>.strings</code> を xcstrings に移すときは、Xcode の「Migrate to String Catalog」も使えます。</p>
+
+    <h2>変換のしかた</h2>
+    <h3>書式（プレースホルダー）</h3>
+    <div class="sx-table-wrap">
+      <table class="sx-table">
+        <thead><tr><th>Android</th><th>iOS</th><th>メモ</th></tr></thead>
+        <tbody>
+          <tr><td><code>%s</code>・<code>%1$s</code></td><td><code>%@</code>・<code>%1$@</code></td><td>文字列</td></tr>
+          <tr><td><code>%d</code>・<code>%1$d</code></td><td><code>%lld</code>・<code>%1$lld</code></td><td>整数。iOS の Int は 64 ビットなので <code>%lld</code>。<code>%ld</code>・<code>%u</code> なども <code>%d</code> に戻します</td></tr>
+          <tr><td><code>%.2f</code></td><td><code>%.2f</code></td><td>小数はそのまま</td></tr>
+          <tr><td><code>%s %s</code></td><td><code>%@ %@</code></td><td>iOS → Android で値が2つ以上なら <code>%1$s %2$s</code> にします（位置がないと Android のビルドでエラーになるため）</td></tr>
+          <tr><td>plurals の <code>%s</code></td><td><code>%lld</code></td><td>iOS は渡した数で one・other を選ぶため、値が1つの複数形は数値にします（Swift 側では Int を渡します）</td></tr>
+          <tr><td><code>%x</code></td><td><code>%llx</code></td><td>16進数・8進数も 64 ビットの書き方にします</td></tr>
+          <tr><td><code>%b</code>・<code>%tY</code></td><td>（なし）</td><td>Java だけの書式はそのまま残し、「確かめてほしいもの」に出します</td></tr>
+          <tr><td><code>formatted=</code><br><code>"false"</code></td><td><code>100%</code></td><td>書式ではない % が2つ以上あると Android のビルド（aapt2）でエラーになるので、iOS → Android で付けます</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>エスケープ・特別な書き方</h3>
+    <div class="sx-table-wrap">
+      <table class="sx-table">
+        <thead><tr><th>strings.xml</th><th>xcstrings の値</th><th>メモ</th></tr></thead>
+        <tbody>
+          <tr><td><code>Don\'t</code></td><td><code>Don't</code></td><td><code>\'</code> <code>\"</code> <code>\@</code> <code>\?</code> <code>\\</code> を外します</td></tr>
+          <tr><td><code>\n</code>・<code>\t</code>・<code>\u2026</code></td><td>改行・タブ・…</td><td>文字そのものにします</td></tr>
+          <tr><td><code>&amp;amp;</code>・<code>&amp;lt;</code></td><td><code>&amp;</code>・<code>&lt;</code></td><td>XML の文字参照を戻します</td></tr>
+          <tr><td><code>"&nbsp;&nbsp;前後の空白&nbsp;&nbsp;"</code></td><td><code>&nbsp;&nbsp;前後の空白&nbsp;&nbsp;</code></td><td>"…" の外の空白と改行は、Android と同じく1つの空白にまとめます</td></tr>
+          <tr><td><code>&lt;![CDATA[&lt;b&gt;…&lt;/b&gt;]]&gt;</code></td><td><code>&lt;b&gt;…&lt;/b&gt;</code></td><td>タグは文字として残し、「確かめてほしいもの」に出します</td></tr>
+          <tr><td><code>&lt;xliff:g&gt;%1$s&lt;/xliff:g&gt;</code></td><td><code>%1$@</code></td><td>タグを外して中身だけにします</td></tr>
+          <tr><td><code>@string/app_name</code></td><td>参照先の文字列</td><td>同じ言語（なければ元の言語）の値にします</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>言語のフォルダとコード</h3>
+    <div class="sx-table-wrap">
+      <table class="sx-table">
+        <thead><tr><th>Android</th><th>iOS</th></tr></thead>
+        <tbody>
+          <tr><td><code>values</code>（既定）</td><td>元の言語（<code>sourceLanguage</code>。初めは <code>en</code>）</td></tr>
+          <tr><td><code>values-ja</code></td><td><code>ja</code></td></tr>
+          <tr><td><code>values-pt-rBR</code></td><td><code>pt-BR</code></td></tr>
+          <tr><td><code>values-b+zh+Hant</code>・<code>values-zh-rTW</code></td><td><code>zh-Hant</code></td></tr>
+          <tr><td><code>values-zh-rCN</code></td><td><code>zh-Hans</code></td></tr>
+          <tr><td><code>values-in</code>・<code>values-iw</code></td><td><code>id</code>・<code>he</code></td></tr>
+          <tr><td><code>values-b+es+419</code></td><td><code>es-419</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>values-night</code>・<code>values-v21</code> のように言語ではない修飾子の付いたフォルダは読み飛ばします。</p>
+
+    <h2>よくある質問</h2>
+    <details>
+      <summary>読み込んだファイルはどこかに送られますか？</summary>
+      <p>いいえ。ファイルの読み込みも変換も、すべてお使いのブラウザの中で行います。内容をサーバーに送ったり、保存したりすることはありません。</p>
+    </details>
+    <details>
+      <summary>values-ja などの複数の言語をまとめて変換するには？</summary>
+      <p>「フォルダを選ぶ」で <code>app/src/main/res</code> フォルダを選ぶか、res フォルダをツールにドラッグ＆ドロップすると、<code>values</code>・<code>values-ja</code> などのフォルダの <code>strings.xml</code> をまとめて読み込みます（<code>build</code> フォルダの中は読みません）。貼り付けるときは「＋ 言語を足す」で欄を足し、言語の欄に <code>values-ja</code> や <code>ja</code> と入れてください。</p>
+    </details>
+    <details>
+      <summary>string-array は変換できますか？</summary>
+      <p>できません。String Catalog と .strings には文字列の配列の仕組みがないためです。読み飛ばしたものは「変換できなかったもの」に名前を出すので、1つずつの <code>&lt;string&gt;</code> に分けてから変換してください。</p>
+    </details>
+    <details>
+      <summary>translatable="false" の文字列はどうなりますか？</summary>
+      <p>xcstrings では <code>"shouldTranslate" : false</code> にし、元の言語の値だけを入れます（ほかの言語では元の言語の値が出ます）。逆に xcstrings から strings.xml にするときは、<code>values/</code> にだけ <code>translatable="false"</code> を付けて書き出します。</p>
+    </details>
+    <details>
+      <summary>Localizable.strings（古い形式）にも対応していますか？</summary>
+      <p>はい。<code>Localizable.strings</code> と <code>Localizable.stringsdict</code> を読み込んで strings.xml にでき、strings.xml から言語ごとの <code>Localizable.strings</code>（複数形は <code>.stringsdict</code>）も作れます。フォルダを選ぶときは <code>ja.lproj</code> などのフォルダ名から言語を決めます。UTF-16 で保存された .strings も読めます。</p>
+    </details>
+    <details>
+      <summary>今ある Localizable.xcstrings に、Android の訳を足せますか？</summary>
+      <p>できます。xcstrings と strings.xml を一緒に読み込むと、xcstrings を土台にして、同じキー・同じ言語の値だけを strings.xml のもので上書きし、ないキーは足します。ほかのキー・言語・コメント・状態（state）はそのまま残します。</p>
+    </details>
+    <details>
+      <summary>xcstrings のキーが Android の name に使えない文字のときは？</summary>
+      <p>「<code>Hello, %@!</code>」のように文をそのままキーにしたもの（Xcode がコードから拾ったキー）は、<code>hello</code> のように英数字と <code>_</code> だけの名前に直して書き出し、直した名前を「書き換えたもの」に一覧で出します。このときの英語の値はキーそのものです。</p>
+    </details>
+    <details>
+      <summary>&lt;b&gt; などの HTML のタグはどうなりますか？</summary>
+      <p>文字としてそのまま残します。iOS の文字列は HTML のタグを解釈しないので、太字などにするなら Swift 側で <code>AttributedString</code> や Markdown（SwiftUI の <code>Text</code>）を使ってください。タグのある文字列は「確かめてほしいもの」に出します。</p>
+    </details>
+    <details>
+      <summary>zh-Hant は Android のどのフォルダになりますか？</summary>
+      <p>iOS から変換すると <code>values-b+zh+Hant</code> にします（Android 7.0 以降で使えます）。古い Android にも対応するなら、フォルダの名前を <code>values-zh-rTW</code> に変えてください。Android から読み込んだときは、読み込んだときのフォルダの名前のまま書き出します。</p>
+    </details>
+    <details>
+      <summary>xcstrings の端末ごとの値（device）や substitutions は？</summary>
+      <p>strings.xml には同じ仕組みがないので、端末ごとの値は「other」（なければ iPhone）の値だけを使い、置き換え（substitutions）は1つだけなら複数形にまとめます。2つ以上の置き換えがあるものは変換できないので、一覧に出します。</p>
+    </details>
+
+    <h2>ほかのツール</h2>
+    <div class="related">
+      <h3 class="related-cat">整形・比較</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-diff/">
+          <span class="card-icon ti-json" aria-hidden="true">{ }</span>
+          <div><strong class="card-title">JSON フォーマッター・差分比較</strong><p>JSON の整形・圧縮と、2つの JSON の違いを色分け。キーの順番を無視した比較にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/xml-diff/">
+          <span class="card-icon ti-xml" aria-hidden="true">&lt;/&gt;</span>
+          <div><strong class="card-title">XML フォーマッター・差分比較</strong><p>XML の整形・圧縮と、違いの色分け。書き間違いの場所を示し、コメントや CDATA も残します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/text-diff/">
+          <span class="card-icon ti-diff" aria-hidden="true">±</span>
+          <div><strong class="card-title">テキスト比較・差分チェック</strong><p>2つの文章やコードの違いを、行ごと・文字ごとに色分け。全角・半角や空白の違いを無視しても比べられます。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">変換</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-yaml-csv/">
+          <span class="card-icon ti-yaml" aria-hidden="true">YML</span>
+          <div><strong class="card-title">JSON ⇄ YAML 変換・YAML 整形</strong><p>JSON と YAML の相互変換と、YAML の整形・圧縮。書き間違いの行や YAML の落とし穴も教えます。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/csv-json/">
+          <span class="card-icon ti-csv" aria-hidden="true">CSV</span>
+          <div><strong class="card-title">CSV ⇄ JSON 変換</strong><p>CSV と JSON の相互変換。入れ子の列、Excel 向けの BOM、Shift_JIS の CSV にも対応。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">エンコード・デコード</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/base64/">
+          <span class="card-icon ti-b64" aria-hidden="true">64</span>
+          <div><strong class="card-title">Base64 エンコード・デコード</strong><p>文字列・画像を Base64 に変換し、元に戻します。日本語（UTF-8・Shift_JIS）や Base64URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/url-encode/">
+          <span class="card-icon ti-url" aria-hidden="true">%</span>
+          <div><strong class="card-title">URL エンコード・デコード</strong><p>日本語を含む URL のエンコード・デコード。フォーム形式（+）や Shift_JIS の URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/jwt-decode/">
+          <span class="card-icon ti-jwt" aria-hidden="true">JWT</span>
+          <div><strong class="card-title">JWT デコード</strong><p>JWT のヘッダー・ペイロードを読みやすく表示。exp・iat を日本時間にし、期限切れかどうかも示します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/unix-time/">
+          <span class="card-icon ti-time" aria-hidden="true">時</span>
+          <div><strong class="card-title">Unix 時間 変換</strong><p>Unix 時間（タイムスタンプ）と日本時間・UTC・ISO 8601 を相互に変換。秒・ミリ秒は桁数で自動で判定。</p></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><a href="/">トップページ</a> · <a href="/dev-tools/">Web ツール一覧</a> · © 2026 friegen</div>
+</footer>
+
+<script src="/dev-tools/assets/strings-xcstrings.js" defer></script>
+</body>
+</html>

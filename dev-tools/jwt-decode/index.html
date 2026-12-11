@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!--
+  JWT デコード（https://friegen.github.io/dev-tools/jwt-decode/）。手書き。
+  見た目は ../assets/style.css（共通）と ../assets/encode-decode.css、動きは ../assets/encode-decode.js（Base64・URL・JWT・Unix 時間の4ページで共通）。
+  入力はブラウザの中だけで処理し、どこにも送らない。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWT デコード（中身の確認・exp を日本時間で表示）| friegen</title>
+<meta name="description" content="JWT のヘッダーとペイロードをデコードして読みやすい JSON で表示する無料ツール。exp・iat・nbf を日本時間に直し、期限切れかどうかもひと目で分かります。署名は検証しません。トークンはブラウザの外に送らず、保存もしません。">
+<meta name="theme-color" content="#0A6CD6">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://friegen.github.io/dev-tools/jwt-decode/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="friegen">
+<meta property="og:title" content="JWT デコード（中身の確認）">
+<meta property="og:description" content="JWT のヘッダー・ペイロードを読みやすく表示し、exp・iat を日本時間にして期限切れかどうかを示すツール。トークンはブラウザの外に送りません。">
+<meta property="og:url" content="https://friegen.github.io/dev-tools/jwt-decode/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://friegen.github.io/assets/og/dev-tools-jwt-decode.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JWT デコード（中身の確認） — friegen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F8DF5'/%3E%3Cstop offset='.5' stop-color='%23C86FD0'/%3E%3Cstop offset='1' stop-color='%23F39A6B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='40' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EJWT%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/dev-tools/assets/style.css">
+<link rel="stylesheet" href="/dev-tools/assets/encode-decode.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "JWT デコードツール",
+      "url": "https://friegen.github.io/dev-tools/jwt-decode/",
+      "description": "JWT（JSON Web Token）のヘッダーとペイロードをデコードして表示する無料のオンラインツール。exp・iat・nbf を日本時間に直し、期限切れかどうかを表示。署名は検証しません。入力はブラウザの中だけで処理します。",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "image": "https://friegen.github.io/assets/og/dev-tools-jwt-decode.jpg",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "friegen",
+        "url": "https://friegen.github.io/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://friegen.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Web ツール",
+          "item": "https://friegen.github.io/dev-tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JWT デコード"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "貼り付けた JWT はどこかに送られますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。デコードはお使いのブラウザの中だけで行い、トークンをサーバーに送ったり、ブラウザに保存したりすることはありません。それでも、本番のトークンは期限が切れるまで、だれかに見られると使われてしまうおそれがあります。画面の共有やスクリーンショットには気をつけてください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "署名の検証はできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できません。このツールはヘッダーとペイロードを読むだけです。署名の検証には発行したサービスの鍵が要るため、アプリやサーバーで、ライブラリー（JavaScript の jose、Java・Kotlin の Nimbus JOSE + JWT や jjwt、Swift の JWTKit など）を使って行ってください。中身が読めることは、本物であることの証明にはなりません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "exp の時刻が 1970 年や遠い未来になります。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JWT の時刻（exp・iat・nbf）は、1970 年 1 月 1 日からの「秒」で書く決まりです。ミリ秒で書かれているとずれるので、このツールでは 12 けたを超える値はミリ秒として読み、お知らせを出します。数字だけを変換したいときは Unix 時間変換 を使ってください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "「期限切れ」の判定は正確ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "お使いの端末の時計と exp を比べています。端末の時計がずれていると、結果もずれます。また、サーバーによっては数十秒〜数分の猶予（clock skew）を認めているので、期限ぎりぎりのときは実際の動きと違うことがあります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5 つに区切られたトークンが読めません。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": ". で 5 つに分かれたものは、中身を暗号化した JWE です。中身を読むには受け取る側の鍵が要るので、このツールではヘッダー（alg・enc など）だけを表示します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "alg: none と出ます。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "署名のないトークンです。だれでも中身を書き換えて作れるので、受け取る側は信用してはいけません。サーバーが none を受け付けてしまうのは、よく知られた脆弱性です。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">ツールへ移動</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">f</span>friegen</a>
+    <a class="header-link" href="/dev-tools/">Web ツール一覧</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">トップ</a></li>
+      <li><a href="/dev-tools/">Web ツール</a></li>
+      <li aria-current="page">JWT デコード</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <p class="kicker">Web ツール</p>
+    <h1>JWT デコード（中身の確認）</h1>
+    <p class="lead">JWT（JSON Web Token）を貼り付けると、ヘッダーとペイロード（中身）を読みやすい JSON にし、有効期限（exp）や発行した時刻（iat）を日本時間で表示する無料のツールです。期限切れかどうかもひと目で分かります。署名の検証はしません。</p>
+    <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2Z"/></svg>入力した JWT はブラウザの中だけで読み、どこにも送らず、保存もしません</p>
+  </section>
+
+  <nav class="ed-switch" aria-label="エンコード・デコードのツール">
+    <a href="/dev-tools/base64/">Base64</a>
+    <a href="/dev-tools/url-encode/">URL エンコード</a>
+    <a href="/dev-tools/jwt-decode/" aria-current="page">JWT デコード</a>
+    <a href="/dev-tools/unix-time/">Unix 時間</a>
+  </nav>
+
+  <section class="dt" id="tool" aria-label="JWT デコードツール">
+    <noscript><p class="dt-noscript">このツールは JavaScript を使います。ブラウザの設定で JavaScript をオンにしてください。</p></noscript>
+    <div id="ed-root" class="ed-root" data-tool="jwt">
+      <div class="dt-toolbar">
+        <span class="ed-muted">署名は検証しません。中身を読むだけのツールです</span>
+        <span class="dt-spacer"></span>
+        <div class="dt-buttons">
+          <button type="button" class="primary" data-action="sample">サンプルを入れる</button>
+          <button type="button" data-action="clear">クリア</button>
+        </div>
+      </div>
+      <div class="dt-grid">
+        <div class="dt-col">
+          <div class="dt-panel">
+            <div class="dt-panel-head"><label for="ed-input">JWT（エンコードされたトークン）</label></div>
+            <textarea id="ed-input" class="ed-jwt-input" data-role="input" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ここに JWT を貼り付け　例: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOi…（先頭の Bearer は付いたままで大丈夫です）"></textarea>
+            <div class="ed-status-wrap"><div class="ed-status" data-role="status" aria-live="polite"></div></div>
+          </div>
+          <div class="ed-notes" data-role="notes" aria-live="polite"></div>
+        </div>
+        <div class="dt-col">
+          <div class="dt-panel">
+            <div class="dt-panel-head"><span id="ed-h-label"><span class="ed-dot ed-dot-h" aria-hidden="true"></span>ヘッダー <span class="ed-alg" data-role="alg"></span></span><button type="button" data-action="copy" data-target="header">コピー</button></div>
+            <pre class="ed-json" data-role="header" tabindex="0" role="region" aria-labelledby="ed-h-label"></pre>
+          </div>
+          <div class="dt-panel">
+            <div class="dt-panel-head"><span id="ed-p-label"><span class="ed-dot ed-dot-p" aria-hidden="true"></span>ペイロード（中身）</span><button type="button" data-action="copy" data-target="payload">コピー</button></div>
+            <pre class="ed-json" data-role="payload" tabindex="0" role="region" aria-labelledby="ed-p-label"></pre>
+          </div>
+          <div class="dt-panel">
+            <div class="dt-panel-head"><span id="ed-s-label"><span class="ed-dot ed-dot-s" aria-hidden="true"></span>署名（検証していません）</span></div>
+            <pre class="ed-json ed-sig" data-role="signature" tabindex="0" role="region" aria-labelledby="ed-s-label"></pre>
+          </div>
+        </div>
+      </div>
+      <div class="dt-panel ed-table-wrap" data-role="claims" hidden>
+        <div class="dt-panel-head"><span id="ed-claims-label">項目の一覧（時刻は日本時間に直して表示）</span></div>
+        <table class="ed-table ed-claims" aria-labelledby="ed-claims-label">
+          <thead><tr><th scope="col">部分</th><th scope="col">項目</th><th scope="col">値</th><th scope="col">意味</th></tr></thead>
+          <tbody data-role="claims-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="content narrow">
+    <h2>使い方</h2>
+    <ol>
+      <li>左の欄に JWT（<code>eyJ</code> で始まることが多い、<code>.</code> で 3 つに区切られた文字列）を貼り付けます。<code>Authorization: Bearer …</code> の形のままでも読めます。</li>
+      <li>右に、ヘッダーとペイロード（中身）を整形した JSON で表示します。「コピー」で JSON を写せます。</li>
+      <li>下の「項目の一覧」に、<code>exp</code>（有効期限）・<code>iat</code>（発行した時刻）・<code>nbf</code> などを日本時間と UTC に直し、「あと 50 分」「3 日前」のように今からの時間も出します。</li>
+      <li>左の欄の下に、期限切れかどうかを「有効期限内」「期限切れ」で表示します（1 秒ごとに更新します）。</li>
+    </ol>
+
+    <h2>できること</h2>
+    <ul class="features">
+      <li><strong>ヘッダー・ペイロードを表示</strong><span>Base64URL をデコードし、色分けした JSON で見せます</span></li>
+      <li><strong>exp・iat を日時で</strong><span>Unix 時間の数字を、日本時間・UTC と「あと何分」で表示します</span></li>
+      <li><strong>期限切れがひと目で</strong><span>exp・nbf と今の時刻を比べて、使えるトークンかを示します</span></li>
+      <li><strong>項目の意味つき</strong><span>iss・sub・aud・scope などの意味を日本語で添えます</span></li>
+      <li><strong>危ないトークンに気づける</strong><span><code>alg: none</code>（署名なし）や、ミリ秒で書かれた exp をお知らせします</span></li>
+      <li><strong>どこにも送らない</strong><span>トークンはブラウザの中だけで読み、保存もしません</span></li>
+    </ul>
+
+    <h2>JWT とは</h2>
+    <p>JWT（JSON Web Token、「ジョット」とも読みます）は、ログインした人の情報や権限を JSON で書き、改ざんされていないことを署名で確かめられるようにしたトークンです（RFC 7519）。OAuth 2.0 のアクセストークンや OpenID Connect の ID トークン、Firebase Authentication の ID トークンなどで使われています。</p>
+    <p>JWT は <code>ヘッダー.ペイロード.署名</code> の 3 つを <code>.</code> でつないだもので、ヘッダーとペイロードは JSON を <strong>Base64URL でエンコードしただけ</strong>です。暗号化されていないので、だれでも中身を読めます。パスワードなど、知られて困る情報をペイロードに入れてはいけません。</p>
+
+    <h3>署名を検証しない理由</h3>
+    <p>このツールは中身を読む（デコードする）だけで、<strong>署名が正しいか（偽物や書き換えられたものでないか）は確かめません</strong>。検証には、発行したサービスの秘密の鍵（HS256 など）や公開鍵（RS256・ES256 など）が要るからです。ここで中身が読めても、そのトークンが本物とは限りません。サーバーやアプリでは、必ずライブラリーで署名・<code>exp</code>・<code>iss</code>・<code>aud</code> を検証してから使ってください。</p>
+
+    <h3>よく使う項目（クレーム）</h3>
+    <table>
+      <thead><tr><th scope="col">項目</th><th scope="col">意味</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>exp</code></th><td>有効期限。Unix 時間（秒）で、この時刻を過ぎたら使えない</td></tr>
+        <tr><th scope="row"><code>iat</code></th><td>発行した時刻（秒）</td></tr>
+        <tr><th scope="row"><code>nbf</code></th><td>この時刻より前は使えない（秒）</td></tr>
+        <tr><th scope="row"><code>iss</code></th><td>発行者。トークンを作ったサービスの URL など</td></tr>
+        <tr><th scope="row"><code>sub</code></th><td>だれのトークンか（ユーザー ID など）</td></tr>
+        <tr><th scope="row"><code>aud</code></th><td>受け手。このトークンを受け取るサービス・アプリ</td></tr>
+        <tr><th scope="row"><code>jti</code></th><td>トークンごとの ID。同じトークンの使い回しを防ぐ</td></tr>
+      </tbody>
+    </table>
+
+    <h2>よくある質問</h2>
+    <details>
+      <summary>貼り付けた JWT はどこかに送られますか？</summary>
+      <p>いいえ。デコードはお使いのブラウザの中だけで行い、トークンをサーバーに送ったり、ブラウザに保存したりすることはありません。それでも、本番のトークンは期限が切れるまで、だれかに見られると使われてしまうおそれがあります。画面の共有やスクリーンショットには気をつけてください。</p>
+    </details>
+    <details>
+      <summary>署名の検証はできますか？</summary>
+      <p>できません。このツールはヘッダーとペイロードを読むだけです。署名の検証には発行したサービスの鍵が要るため、アプリやサーバーで、ライブラリー（JavaScript の jose、Java・Kotlin の Nimbus JOSE + JWT や jjwt、Swift の JWTKit など）を使って行ってください。中身が読めることは、本物であることの証明にはなりません。</p>
+    </details>
+    <details>
+      <summary>exp の時刻が 1970 年や遠い未来になります。</summary>
+      <p>JWT の時刻（<code>exp</code>・<code>iat</code>・<code>nbf</code>）は、1970 年 1 月 1 日からの「秒」で書く決まりです。ミリ秒で書かれているとずれるので、このツールでは 12 けたを超える値はミリ秒として読み、お知らせを出します。数字だけを変換したいときは <a href="/dev-tools/unix-time/">Unix 時間変換</a> を使ってください。</p>
+    </details>
+    <details>
+      <summary>「期限切れ」の判定は正確ですか？</summary>
+      <p>お使いの端末の時計と <code>exp</code> を比べています。端末の時計がずれていると、結果もずれます。また、サーバーによっては数十秒〜数分の猶予（clock skew）を認めているので、期限ぎりぎりのときは実際の動きと違うことがあります。</p>
+    </details>
+    <details>
+      <summary>5 つに区切られたトークンが読めません。</summary>
+      <p><code>.</code> で 5 つに分かれたものは、中身を暗号化した JWE です。中身を読むには受け取る側の鍵が要るので、このツールではヘッダー（<code>alg</code>・<code>enc</code> など）だけを表示します。</p>
+    </details>
+    <details>
+      <summary><code>alg: none</code> と出ます。</summary>
+      <p>署名のないトークンです。だれでも中身を書き換えて作れるので、受け取る側は信用してはいけません。サーバーが <code>none</code> を受け付けてしまうのは、よく知られた脆弱性です。</p>
+    </details>
+
+    <h2>ほかのツール</h2>
+    <div class="related">
+      <h3 class="related-cat">整形・比較</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-diff/">
+          <span class="card-icon ti-json" aria-hidden="true">{ }</span>
+          <div><strong class="card-title">JSON フォーマッター・差分比較</strong><p>JSON の整形・圧縮と、2つの JSON の違いを色分け。キーの順番を無視した比較にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/xml-diff/">
+          <span class="card-icon ti-xml" aria-hidden="true">&lt;/&gt;</span>
+          <div><strong class="card-title">XML フォーマッター・差分比較</strong><p>XML の整形・圧縮と、違いの色分け。書き間違いの場所を示し、コメントや CDATA も残します。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/text-diff/">
+          <span class="card-icon ti-diff" aria-hidden="true">±</span>
+          <div><strong class="card-title">テキスト比較・差分チェック</strong><p>2つの文章やコードの違いを、行ごと・文字ごとに色分け。全角・半角や空白の違いを無視しても比べられます。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">変換</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/json-yaml-csv/">
+          <span class="card-icon ti-yaml" aria-hidden="true">YML</span>
+          <div><strong class="card-title">JSON ⇄ YAML 変換・YAML 整形</strong><p>JSON と YAML の相互変換と、YAML の整形・圧縮。書き間違いの行や YAML の落とし穴も教えます。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/csv-json/">
+          <span class="card-icon ti-csv" aria-hidden="true">CSV</span>
+          <div><strong class="card-title">CSV ⇄ JSON 変換</strong><p>CSV と JSON の相互変換。入れ子の列、Excel 向けの BOM、Shift_JIS の CSV にも対応。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">エンコード・デコード</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/base64/">
+          <span class="card-icon ti-b64" aria-hidden="true">64</span>
+          <div><strong class="card-title">Base64 エンコード・デコード</strong><p>文字列・画像を Base64 に変換し、元に戻します。日本語（UTF-8・Shift_JIS）や Base64URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/url-encode/">
+          <span class="card-icon ti-url" aria-hidden="true">%</span>
+          <div><strong class="card-title">URL エンコード・デコード</strong><p>日本語を含む URL のエンコード・デコード。フォーム形式（+）や Shift_JIS の URL にも対応。</p></div>
+        </a>
+        <a class="card" href="/dev-tools/unix-time/">
+          <span class="card-icon ti-time" aria-hidden="true">時</span>
+          <div><strong class="card-title">Unix 時間 変換</strong><p>Unix 時間（タイムスタンプ）と日本時間・UTC・ISO 8601 を相互に変換。秒・ミリ秒は桁数で自動で判定。</p></div>
+        </a>
+      </div>
+      <h3 class="related-cat">スマホアプリ開発</h3>
+      <div class="cards cards-sm">
+        <a class="card" href="/dev-tools/strings-xcstrings/">
+          <span class="card-icon ti-strings" aria-hidden="true">文</span>
+          <div><strong class="card-title">strings.xml ⇄ xcstrings 変換</strong><p>Android の strings.xml と iOS の Localizable.xcstrings を相互に変換。複数の言語・plurals に対応。</p></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><a href="/">トップページ</a> · <a href="/dev-tools/">Web ツール一覧</a> · © 2026 friegen</div>
+</footer>
+
+<script src="/dev-tools/assets/encode-decode.js" defer></script>
+</body>
+</html>

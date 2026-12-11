@@ -1,0 +1,72 @@
+/*
+  テキスト比較・差分チェック（/dev-tools/text-diff/）だけの見た目。共通の部品は style.css。
+*/
+.td-inputs { margin-bottom: 12px; }
+.td-inputs .dt-panel-head { flex-wrap: wrap; row-gap: 2px; }
+.td-inputs .dt-panel-head label { flex: 1 1 auto; }
+.td-meta { font-weight: 400; font-size: 12px; color: var(--muted); }
+.td-inputs textarea { height: 240px; }
+.dt-panel.td-drop { outline: 2px dashed var(--brand); outline-offset: 2px; }
+
+.td-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.td-opts-title { font-weight: 700; color: var(--text); }
+
+.td-note { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+.td-result-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 10px 8px 12px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.td-result-bar label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.td-result-bar input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--brand); cursor: pointer; }
+.td-result-bar select { font-size: 13px; padding: 4px 8px; }
+.td-result-bar button { font-size: 13px; padding: 4px 10px; }
+.td-nav { display: inline-flex; align-items: center; gap: 6px; }
+.td-pos { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.td-result-bar .td-copy { margin-left: auto; }
+.td-simplified { text-decoration: underline dotted; cursor: help; }
+
+/* 差分の欄 */
+.td-view { height: auto; max-height: min(72vh, 680px); min-height: 160px; padding: 0; position: relative; }
+.td-view.td-stale { opacity: 0.55; }
+.td-chunk.td-filled { content-visibility: auto; }
+
+/* 横並び */
+.td-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); }
+.td-ln {
+  box-sizing: border-box; width: calc(var(--digits, 3) * 1ch + 18px); padding: 0 8px 0 4px; text-align: right;
+  color: var(--muted); font-size: 12px; user-select: none; background: var(--surface-2); opacity: 0.85;
+}
+.td-ln-b { border-left: 1px solid var(--line); }
+.td-tx { min-width: 0; padding: 0 10px 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.td-tx.td-rm { background: var(--rm-bg); }
+.td-tx.td-add { background: var(--add-bg); }
+.td-tx.td-e { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--line) 6px 7px); }
+.td-tx.td-neu { color: var(--muted); }
+
+/* まとめて表示（style.css の .dt-line を使う） */
+.td-unified { padding: 4px 0; }
+.td-unified .dt-ln { width: calc(var(--digits, 3) * 1ch + 14px); }
+.td-unified.td-wrap .dt-line { white-space: pre-wrap; min-width: 0; }
+.td-unified.td-wrap .dt-tx { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.dt-line.td-neu .dt-tx { color: var(--muted); }
+
+/* いま見ている違い */
+.td-row.td-cur, .dt-line.td-cur { box-shadow: inset 3px 0 0 var(--brand); }
+
+/* 畳んだ同じ行 */
+.td-fold-row { padding: 2px 0; }
+.td-view .td-fold {
+  display: block; width: 100%; padding: 3px 12px; border: 0; border-radius: 0; text-align: center;
+  font-size: 12px; color: var(--brand); background: var(--surface-2);
+  border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line);
+}
+.td-view .td-fold:hover { text-decoration: underline; }
+
+.td-ws { opacity: 0.75; }
+.td-eol { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 4px; font-size: 10px; line-height: 1.5; vertical-align: 1px; color: var(--muted); border: 1px solid var(--line); background: var(--surface); }
+.td-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .td-inputs textarea { height: 150px; }
+  .td-view { height: auto; max-height: min(70vh, 560px); }
+  .td-result-bar .td-copy { margin-left: 0; }
+  .td-tx { padding: 0 6px 0 5px; }
+}
