@@ -13,6 +13,7 @@
 
 ## 消さない・変えない
 - `app-ads.txt`・`ads.txt`: AdMob・AdSense の確認用（同じ1行）。消すと確認が外れる
+  - AdSense: 2026-12-10 に審査を出し、「有用性の低いコンテンツ」で不承認（アプリの紹介が中心で文章が少ないため。Web ツールが10個になったのは出した翌日）。再審査するなら、文章中心のページを増やしてから
 - `robots.txt`: ないと AdMob が app-ads.txt を読めなかった。`Disallow: /gohan/menu/`（メニュー JSON を検索に出さない）も消さない
 - `google-site-verification` の行（`index.html`・`_layouts/default.html` の2か所）: Search Console の確認が外れる
 - `kataomoi-bluesky/child-safety.md` の URL: Google Play の子どもの安全基準の申告先。ないと審査で却下される
