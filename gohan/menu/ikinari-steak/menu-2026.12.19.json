@@ -1,28 +1,31 @@
 {
   "schemaVersion": 1,
-  "chain": "zetteria",
-  "version": "2026.11.23",
-  "source": "公式サイトのカテゴリページ（ランチセット・ディナー限定は入れない）。カロリー・塩分は使わない",
-  "updatedAt": "2026-11-23",
+  "chain": "ikinari-steak",
+  "version": "2026.12.19",
+  "source": "公式サイトのメニュー（レストラン）・栄養成分表（2026年10月23日現在）・キャンペーンのお知らせ",
+  "updatedAt": "2026-12-19",
   "items": [
     {
-      "id": "zeppin010002",
+      "id": "lunch-wild-150",
       "code": null,
-      "name": "絶品ビーフバーガー",
+      "name": "ランチ ワイルドステーキ 150g（ライス・サラダ・スープ付）",
       "nameEn": null,
-      "price": 540,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
+      "price": 1950,
+      "calorie": 862,
+      "salt": 2.8,
+      "category": "lunch",
       "covers": [
-        "burger"
+        "main",
+        "rice",
+        "salad",
+        "soup"
       ],
       "requires": null,
       "flags": {
         "alcohol": false,
         "dessert": false,
         "drinkBar": false,
-        "lunch": false,
+        "lunch": true,
         "topping": false,
         "limited": false,
         "takeoutOnly": false
@@ -30,25 +33,808 @@
       "available": true
     },
     {
-      "id": "zeppin010002-set",
+      "id": "lunch-wild-200",
       "code": null,
-      "name": "絶品ビーフバーガー セット（ポテトM＋ドリンクM）",
+      "name": "ランチ ワイルドステーキ 200g（ライス・サラダ・スープ付）",
       "nameEn": null,
-      "price": 890,
-      "calorie": null,
-      "salt": null,
+      "price": 2430,
+      "calorie": 1009,
+      "salt": 3.3,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-wild-300",
+      "code": null,
+      "name": "ランチ ワイルドステーキ 300g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 3160,
+      "calorie": 1275,
+      "salt": 4.2,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-wild-450",
+      "code": null,
+      "name": "ランチ ワイルドステーキ 450g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 4130,
+      "calorie": 1674,
+      "salt": 5.5,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-katarosu-150",
+      "code": null,
+      "name": "ランチ 赤身！肩ロースステーキ 150g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 1690,
+      "calorie": 780,
+      "salt": 2.8,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-katarosu-200",
+      "code": null,
+      "name": "ランチ 赤身！肩ロースステーキ 200g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2100,
+      "calorie": 899,
+      "salt": 3.4,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-katarosu-300",
+      "code": null,
+      "name": "ランチ 赤身！肩ロースステーキ 300g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2710,
+      "calorie": 1110,
+      "salt": 4.3,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-katarosu-450",
+      "code": null,
+      "name": "ランチ 赤身！肩ロースステーキ 450g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 3540,
+      "calorie": 1426,
+      "salt": 5.7,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-blade-150",
+      "code": null,
+      "name": "ランチ ブレードミートステーキ 150g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 1820,
+      "calorie": 790,
+      "salt": 2.8,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-blade-200",
+      "code": null,
+      "name": "ランチ ブレードミートステーキ 200g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2270,
+      "calorie": 913,
+      "salt": 3.3,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-blade-300",
+      "code": null,
+      "name": "ランチ ブレードミートステーキ 300g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2940,
+      "calorie": 1131,
+      "salt": 4.2,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-blade-450",
+      "code": null,
+      "name": "ランチ ブレードミートステーキ 450g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 3840,
+      "calorie": 1458,
+      "salt": 5.5,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-hamburg-150",
+      "code": null,
+      "name": "ランチ ワイルドハンバーグ 150g（オニオンソース付き）（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 1460,
+      "calorie": 918,
+      "salt": 3.1,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-hamburg-200",
+      "code": null,
+      "name": "ランチ ワイルドハンバーグ 200g（オニオンソース付き）（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 1590,
+      "calorie": 1083,
+      "salt": 3.7,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-hamburg-300",
+      "code": null,
+      "name": "ランチ ワイルドハンバーグ 300g（オニオンソース付き）（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 1840,
+      "calorie": 1386,
+      "salt": 4.8,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-combo-80-100",
+      "code": null,
+      "name": "ランチ ワイルドコンボ ステーキ80g＋ハンバーグ100g（オニオンソース付き）（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 1680,
+      "calorie": 993,
+      "salt": 3.3,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-combo-100-150",
+      "code": null,
+      "name": "ランチ ワイルドコンボ ステーキ100g＋ハンバーグ150g（オニオンソース付き）（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2070,
+      "calorie": 1197,
+      "salt": 4.0,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-chicken-220",
+      "code": null,
+      "name": "ランチ グリルチキンステーキ 220g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 1410,
+      "calorie": 811,
+      "salt": 5.2,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-chicken-440",
+      "code": null,
+      "name": "ランチ グリルチキンステーキ 440g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2080,
+      "calorie": 1172,
+      "salt": 9.0,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-ribrosu-150",
+      "code": null,
+      "name": "ランチ リブロースステーキ 150g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2440,
+      "calorie": 807,
+      "salt": 2.8,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-ribrosu-200",
+      "code": null,
+      "name": "ランチ リブロースステーキ 200g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 3180,
+      "calorie": 928,
+      "salt": 3.3,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-ribrosu-300",
+      "code": null,
+      "name": "ランチ リブロースステーキ 300g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 4650,
+      "calorie": 1143,
+      "salt": 4.2,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-hire-150",
+      "code": null,
+      "name": "ランチ 特選ヒレステーキ 150g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 3070,
+      "calorie": 731,
+      "salt": 2.8,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-hire-200",
+      "code": null,
+      "name": "ランチ 特選ヒレステーキ 200g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 4010,
+      "calorie": 826,
+      "salt": 3.3,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-hirecut-100",
+      "code": null,
+      "name": "ランチ ヒレカットステーキ 100g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2010,
+      "calorie": 649,
+      "salt": 2.4,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-hirecut-150",
+      "code": null,
+      "name": "ランチ ヒレカットステーキ 150g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2900,
+      "calorie": 731,
+      "salt": 2.8,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-rangiri-120",
+      "code": null,
+      "name": "ランチ 乱切りカットステーキ 120g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2070,
+      "calorie": 741,
+      "salt": 2.5,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-rangiri-160",
+      "code": null,
+      "name": "ランチ 乱切りカットステーキ 160g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2490,
+      "calorie": 827,
+      "salt": 2.9,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-rangiri-200",
+      "code": null,
+      "name": "ランチ 乱切りカットステーキ 200g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 2920,
+      "calorie": 926,
+      "salt": 3.3,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-rangiri-240",
+      "code": null,
+      "name": "ランチ 乱切りカットステーキ 240g（ライス・サラダ・スープ付）",
+      "nameEn": null,
+      "price": 3350,
+      "calorie": 1012,
+      "salt": 3.7,
+      "category": "lunch",
+      "covers": [
+        "main",
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-set",
+      "code": null,
+      "name": "ランチセット（ライス・サラダ・スープ）",
+      "nameEn": null,
+      "price": 240,
+      "calorie": 414,
+      "salt": 1.2,
       "category": "set",
       "covers": [
-        "burger",
-        "side",
-        "drink"
+        "rice",
+        "salad",
+        "soup"
       ],
-      "requires": null,
+      "requires": "main",
       "flags": {
         "alcohol": false,
         "dessert": false,
         "drinkBar": false,
-        "lunch": false,
+        "lunch": true,
         "topping": false,
         "limited": false,
         "takeoutOnly": false
@@ -56,879 +842,95 @@
       "available": true
     },
     {
-      "id": "zeppin010001",
+      "id": "lunch-curry",
       "code": null,
-      "name": "絶品チーズバーガー",
+      "name": "ランチミニカレーライス",
       "nameEn": null,
-      "price": 590,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "zeppin010001-set",
-      "code": null,
-      "name": "絶品チーズバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 940,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "zeppin010015",
-      "code": null,
-      "name": "ダブル絶品ビーフバーガー",
-      "nameEn": null,
-      "price": 740,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "zeppin010015-set",
-      "code": null,
-      "name": "ダブル絶品ビーフバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 1090,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "zeppin010016",
-      "code": null,
-      "name": "ダブル絶品チーズバーガー",
-      "nameEn": null,
-      "price": 890,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "zeppin010016-set",
-      "code": null,
-      "name": "ダブル絶品チーズバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 1240,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020004",
-      "code": null,
-      "name": "4種のチーズバーガー",
-      "nameEn": null,
-      "price": 450,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020004-set",
-      "code": null,
-      "name": "4種のチーズバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 800,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020001",
-      "code": null,
-      "name": "えびバーガー",
-      "nameEn": null,
-      "price": 440,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020001-set",
-      "code": null,
-      "name": "えびバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 790,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020064",
-      "code": null,
-      "name": "たまてりバーガー",
-      "nameEn": null,
-      "price": 540,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020064-set",
-      "code": null,
-      "name": "たまてりバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 890,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020005",
-      "code": null,
-      "name": "てりやきビーフバーガー",
-      "nameEn": null,
-      "price": 440,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020005-set",
-      "code": null,
-      "name": "てりやきビーフバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 790,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020002",
-      "code": null,
-      "name": "てりやきチキンバーガー",
-      "nameEn": null,
-      "price": 490,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020002-set",
-      "code": null,
-      "name": "てりやきチキンバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 840,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020003",
-      "code": null,
-      "name": "タルタルチキンバーガー",
-      "nameEn": null,
-      "price": 490,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020003-set",
-      "code": null,
-      "name": "タルタルチキンバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 840,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020037",
-      "code": null,
-      "name": "ハニーマスタードチキンバーガー",
-      "nameEn": null,
-      "price": 490,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020037-set",
-      "code": null,
-      "name": "ハニーマスタードチキンバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 840,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020010",
-      "code": null,
-      "name": "ハンバーガー",
-      "nameEn": null,
-      "price": 280,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020010-set",
-      "code": null,
-      "name": "ハンバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 630,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020011",
-      "code": null,
-      "name": "チーズバーガー",
-      "nameEn": null,
-      "price": 320,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020011-set",
-      "code": null,
-      "name": "チーズバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 670,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020097",
-      "code": null,
-      "name": "柚子香る舞茸竜田チキンバーガー",
-      "nameEn": null,
-      "price": 620,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020097-set",
-      "code": null,
-      "name": "柚子香る舞茸竜田チキンバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 970,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020093",
-      "code": null,
-      "name": "山葵タルタル舞茸ビーフバーガー",
-      "nameEn": null,
-      "price": 620,
-      "calorie": null,
-      "salt": null,
-      "category": "burger",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "burger020093-set",
-      "code": null,
-      "name": "山葵タルタル舞茸ビーフバーガー セット（ポテトM＋ドリンクM）",
-      "nameEn": null,
-      "price": 970,
-      "calorie": null,
-      "salt": null,
-      "category": "set",
-      "covers": [
-        "burger",
-        "side",
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "sweets050010",
-      "code": null,
-      "name": "まるごとプリン塩キャラメルシェーキ",
-      "nameEn": null,
-      "price": 490,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
-      "covers": [],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": true,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "sweets050011",
-      "code": null,
-      "name": "濃厚塩キャラメルシェーキ",
-      "nameEn": null,
-      "price": 380,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
-      "covers": [],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": true,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "sweets050012-s",
-      "code": null,
-      "name": "シェーキ 塩キャラメル（S）",
-      "nameEn": null,
-      "price": 250,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
-      "covers": [],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": true,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "sweets050012-m",
-      "code": null,
-      "name": "シェーキ 塩キャラメル（M）",
-      "nameEn": null,
-      "price": 340,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
-      "covers": [],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": true,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "sweets050013",
-      "code": null,
-      "name": "ディップチュロ塩キャラメル",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
-      "covers": [],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": true,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "sweets050014",
-      "code": null,
-      "name": "塩バター風味キャラメルパイ",
-      "nameEn": null,
-      "price": 260,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
-      "covers": [],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": true,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": true,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "side24",
-      "code": null,
-      "name": "北海道産ごちそうポテトインカのめざめ",
-      "nameEn": null,
-      "price": 390,
+      "price": 460,
       "calorie": null,
       "salt": null,
       "category": "side",
       "covers": [
-        "side"
+        "rice"
       ],
-      "requires": null,
+      "requires": "main",
       "flags": {
         "alcohol": false,
         "dessert": false,
         "drinkBar": false,
-        "lunch": false,
+        "lunch": true,
         "topping": false,
-        "limited": true,
+        "limited": false,
         "takeoutOnly": false
       },
       "available": true
     },
     {
-      "id": "side01-s",
+      "id": "lunch-salad",
       "code": null,
-      "name": "フレンチフライポテト（S）",
+      "name": "ランチサラダ",
+      "nameEn": null,
+      "price": 160,
+      "calorie": 7,
+      "salt": 0.0,
+      "category": "side",
+      "covers": [
+        "salad"
+      ],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-soup",
+      "code": null,
+      "name": "ランチ特製スープ",
+      "nameEn": null,
+      "price": 140,
+      "calorie": 17,
+      "salt": 1.2,
+      "category": "side",
+      "covers": [
+        "soup"
+      ],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-rice",
+      "code": null,
+      "name": "ランチライス（おかわり無料）",
       "nameEn": null,
       "price": 220,
-      "calorie": null,
-      "salt": null,
+      "calorie": 250,
+      "salt": 0.0,
       "category": "side",
       "covers": [
-        "side"
+        "rice"
       ],
-      "requires": null,
+      "requires": "main",
       "flags": {
         "alcohol": false,
         "dessert": false,
         "drinkBar": false,
-        "lunch": false,
+        "lunch": true,
         "topping": false,
         "limited": false,
         "takeoutOnly": false
@@ -936,16 +938,16 @@
       "available": true
     },
     {
-      "id": "side01-m",
+      "id": "grand-wild-150",
       "code": null,
-      "name": "フレンチフライポテト（M）",
+      "name": "ワイルドステーキ 150g",
       "nameEn": null,
-      "price": 350,
-      "calorie": null,
-      "salt": null,
-      "category": "side",
+      "price": 1710,
+      "calorie": 448,
+      "salt": 1.6,
+      "category": "steak",
       "covers": [
-        "side"
+        "main"
       ],
       "requires": null,
       "flags": {
@@ -960,16 +962,16 @@
       "available": true
     },
     {
-      "id": "side01-l",
+      "id": "grand-wild-200",
       "code": null,
-      "name": "フレンチフライポテト（L）",
+      "name": "ワイルドステーキ 200g",
       "nameEn": null,
-      "price": 420,
-      "calorie": null,
-      "salt": null,
-      "category": "side",
+      "price": 2190,
+      "calorie": 595,
+      "salt": 2.1,
+      "category": "steak",
       "covers": [
-        "side"
+        "main"
       ],
       "requires": null,
       "flags": {
@@ -984,16 +986,16 @@
       "available": true
     },
     {
-      "id": "side02",
+      "id": "grand-wild-300",
       "code": null,
-      "name": "ふるポテ",
+      "name": "ワイルドステーキ 300g",
       "nameEn": null,
-      "price": 380,
-      "calorie": null,
-      "salt": null,
-      "category": "side",
+      "price": 2920,
+      "calorie": 861,
+      "salt": 3.0,
+      "category": "steak",
       "covers": [
-        "side"
+        "main"
       ],
       "requires": null,
       "flags": {
@@ -1008,16 +1010,16 @@
       "available": true
     },
     {
-      "id": "side06-3",
+      "id": "grand-wild-450",
       "code": null,
-      "name": "チキンからあげっと（3個入り）",
+      "name": "ワイルドステーキ 450g",
       "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "side",
+      "price": 3890,
+      "calorie": 1260,
+      "salt": 4.3,
+      "category": "steak",
       "covers": [
-        "side"
+        "main"
       ],
       "requires": null,
       "flags": {
@@ -1032,16 +1034,16 @@
       "available": true
     },
     {
-      "id": "side06-6",
+      "id": "grand-katarosu-150",
       "code": null,
-      "name": "チキンからあげっと（6個入り）",
+      "name": "赤身！肩ロースステーキ 150g",
       "nameEn": null,
-      "price": 320,
-      "calorie": null,
-      "salt": null,
-      "category": "side",
+      "price": 1450,
+      "calorie": 366,
+      "salt": 1.6,
+      "category": "steak",
       "covers": [
-        "side"
+        "main"
       ],
       "requires": null,
       "flags": {
@@ -1056,16 +1058,16 @@
       "available": true
     },
     {
-      "id": "side20-3",
+      "id": "grand-katarosu-200",
       "code": null,
-      "name": "ポップコーンシュリンプ（タルタルソース）（3尾入り）",
+      "name": "赤身！肩ロースステーキ 200g",
       "nameEn": null,
-      "price": 320,
-      "calorie": null,
-      "salt": null,
-      "category": "side",
+      "price": 1860,
+      "calorie": 485,
+      "salt": 2.2,
+      "category": "steak",
       "covers": [
-        "side"
+        "main"
       ],
       "requires": null,
       "flags": {
@@ -1080,16 +1082,16 @@
       "available": true
     },
     {
-      "id": "side20-5",
+      "id": "grand-katarosu-300",
       "code": null,
-      "name": "ポップコーンシュリンプ（タルタルソース）（5尾入り）",
+      "name": "赤身！肩ロースステーキ 300g",
       "nameEn": null,
-      "price": 490,
-      "calorie": null,
-      "salt": null,
-      "category": "side",
+      "price": 2470,
+      "calorie": 696,
+      "salt": 3.1,
+      "category": "steak",
       "covers": [
-        "side"
+        "main"
       ],
       "requires": null,
       "flags": {
@@ -1104,16 +1106,16 @@
       "available": true
     },
     {
-      "id": "side08",
+      "id": "grand-katarosu-450",
       "code": null,
-      "name": "チーズスティック（2本入り）",
+      "name": "赤身！肩ロースステーキ 450g",
       "nameEn": null,
-      "price": 250,
-      "calorie": null,
-      "salt": null,
-      "category": "side",
+      "price": 3300,
+      "calorie": 1012,
+      "salt": 4.5,
+      "category": "steak",
       "covers": [
-        "side"
+        "main"
       ],
       "requires": null,
       "flags": {
@@ -1128,18 +1130,840 @@
       "available": true
     },
     {
-      "id": "side04",
+      "id": "grand-blade-150",
+      "code": null,
+      "name": "ブレードミートステーキ 150g",
+      "nameEn": null,
+      "price": 1580,
+      "calorie": 376,
+      "salt": 1.6,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-blade-200",
+      "code": null,
+      "name": "ブレードミートステーキ 200g",
+      "nameEn": null,
+      "price": 2030,
+      "calorie": 499,
+      "salt": 2.1,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-blade-300",
+      "code": null,
+      "name": "ブレードミートステーキ 300g",
+      "nameEn": null,
+      "price": 2700,
+      "calorie": 717,
+      "salt": 3.0,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-blade-450",
+      "code": null,
+      "name": "ブレードミートステーキ 450g",
+      "nameEn": null,
+      "price": 3600,
+      "calorie": 1044,
+      "salt": 4.3,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-ribrosu-150",
+      "code": null,
+      "name": "リブロースステーキ 150g",
+      "nameEn": null,
+      "price": 2200,
+      "calorie": 393,
+      "salt": 1.6,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-ribrosu-200",
+      "code": null,
+      "name": "リブロースステーキ 200g",
+      "nameEn": null,
+      "price": 2940,
+      "calorie": 514,
+      "salt": 2.1,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-ribrosu-300",
+      "code": null,
+      "name": "リブロースステーキ 300g",
+      "nameEn": null,
+      "price": 4410,
+      "calorie": 729,
+      "salt": 3.0,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-ribrosu-400",
+      "code": null,
+      "name": "リブロースステーキ 400g",
+      "nameEn": null,
+      "price": 5880,
+      "calorie": 944,
+      "salt": 3.9,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-hire-150",
+      "code": null,
+      "name": "特選ヒレステーキ 150g",
+      "nameEn": null,
+      "price": 2830,
+      "calorie": 317,
+      "salt": 1.6,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-hire-200",
+      "code": null,
+      "name": "特選ヒレステーキ 200g",
+      "nameEn": null,
+      "price": 3770,
+      "calorie": 412,
+      "salt": 2.1,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-hire-250",
+      "code": null,
+      "name": "特選ヒレステーキ 250g",
+      "nameEn": null,
+      "price": 4710,
+      "calorie": 494,
+      "salt": 2.6,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-hire-300",
+      "code": null,
+      "name": "特選ヒレステーキ 300g",
+      "nameEn": null,
+      "price": 5650,
+      "calorie": 576,
+      "salt": 3.0,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-hirecut-100",
+      "code": null,
+      "name": "ヒレカットステーキ 100g",
+      "nameEn": null,
+      "price": 1770,
+      "calorie": 235,
+      "salt": 1.2,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-hirecut-150",
+      "code": null,
+      "name": "ヒレカットステーキ 150g",
+      "nameEn": null,
+      "price": 2660,
+      "calorie": 317,
+      "salt": 1.6,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-hamburg-150",
+      "code": null,
+      "name": "ワイルドハンバーグ 150g（オニオンソース付き）",
+      "nameEn": null,
+      "price": 1220,
+      "calorie": 504,
+      "salt": 1.9,
+      "category": "hamburg",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-hamburg-200",
+      "code": null,
+      "name": "ワイルドハンバーグ 200g（オニオンソース付き）",
+      "nameEn": null,
+      "price": 1350,
+      "calorie": 669,
+      "salt": 2.5,
+      "category": "hamburg",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-hamburg-300",
+      "code": null,
+      "name": "ワイルドハンバーグ 300g（オニオンソース付き）",
+      "nameEn": null,
+      "price": 1600,
+      "calorie": 972,
+      "salt": 3.6,
+      "category": "hamburg",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-combo-100-150",
+      "code": null,
+      "name": "ワイルドコンボ ステーキ100g＋ハンバーグ150g（オニオンソース付き）",
+      "nameEn": null,
+      "price": 1830,
+      "calorie": 783,
+      "salt": 2.8,
+      "category": "hamburg",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-combo-150-150",
+      "code": null,
+      "name": "ワイルドコンボ ステーキ150g＋ハンバーグ150g（オニオンソース付き）",
+      "nameEn": null,
+      "price": 2250,
+      "calorie": 916,
+      "salt": 3.3,
+      "category": "hamburg",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-combo-300-150",
+      "code": null,
+      "name": "ワイルドコンボ ステーキ300g＋ハンバーグ150g（オニオンソース付き）",
+      "nameEn": null,
+      "price": 3090,
+      "calorie": 1329,
+      "salt": 4.7,
+      "category": "hamburg",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-rangiri-120",
+      "code": null,
+      "name": "乱切りカットステーキ 120g",
+      "nameEn": null,
+      "price": 1830,
+      "calorie": 327,
+      "salt": 1.3,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-rangiri-160",
+      "code": null,
+      "name": "乱切りカットステーキ 160g",
+      "nameEn": null,
+      "price": 2250,
+      "calorie": 413,
+      "salt": 1.7,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-rangiri-200",
+      "code": null,
+      "name": "乱切りカットステーキ 200g",
+      "nameEn": null,
+      "price": 2680,
+      "calorie": 512,
+      "salt": 2.1,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-rangiri-240",
+      "code": null,
+      "name": "乱切りカットステーキ 240g",
+      "nameEn": null,
+      "price": 3110,
+      "calorie": 598,
+      "salt": 2.5,
+      "category": "steak",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-chicken-220",
+      "code": null,
+      "name": "グリルチキンステーキ 220g",
+      "nameEn": null,
+      "price": 1170,
+      "calorie": 397,
+      "salt": 4.0,
+      "category": "hamburg",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-chicken-440",
+      "code": null,
+      "name": "グリルチキンステーキ 440g",
+      "nameEn": null,
+      "price": 1840,
+      "calorie": 758,
+      "salt": 7.8,
+      "category": "hamburg",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-steakju-150",
+      "code": null,
+      "name": "ステーキ重 150g",
+      "nameEn": null,
+      "price": 1740,
+      "calorie": 781,
+      "salt": 2.7,
+      "category": "rice_bowl",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "grand-hirejyu-100",
+      "code": null,
+      "name": "ヒレステーキ重 100g",
+      "nameEn": null,
+      "price": 2040,
+      "calorie": 544,
+      "salt": 2.2,
+      "category": "rice_bowl",
+      "covers": [
+        "main"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "set-curry",
+      "code": null,
+      "name": "ミニカレーライスセット（ミニカレーライス・サラダ・スープ）",
+      "nameEn": null,
+      "price": 810,
+      "calorie": 549,
+      "salt": 2.8,
+      "category": "set",
+      "covers": [
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "set-ikinari",
+      "code": null,
+      "name": "いきなりセット（ライス・サラダ・スープ）",
+      "nameEn": null,
+      "price": 570,
+      "calorie": 414,
+      "salt": 1.2,
+      "category": "set",
+      "covers": [
+        "rice",
+        "salad",
+        "soup"
+      ],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "set-rice-salad",
+      "code": null,
+      "name": "ライス＆サラダセット",
+      "nameEn": null,
+      "price": 510,
+      "calorie": 397,
+      "salt": 0.0,
+      "category": "set",
+      "covers": [
+        "rice",
+        "salad"
+      ],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "set-rice-soup",
+      "code": null,
+      "name": "ライス＆スープセット",
+      "nameEn": null,
+      "price": 510,
+      "calorie": 407,
+      "salt": 1.2,
+      "category": "set",
+      "covers": [
+        "rice",
+        "soup"
+      ],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "side-rice",
+      "code": null,
+      "name": "ライス（おかわり無料）",
+      "nameEn": null,
+      "price": 330,
+      "calorie": 250,
+      "salt": 0.0,
+      "category": "side",
+      "covers": [
+        "rice"
+      ],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "side-curry",
+      "code": null,
+      "name": "ミニカレーライス",
+      "nameEn": null,
+      "price": 580,
+      "calorie": null,
+      "salt": null,
+      "category": "side",
+      "covers": [
+        "rice"
+      ],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "side-salad",
       "code": null,
       "name": "サラダ",
       "nameEn": null,
-      "price": 320,
-      "calorie": null,
-      "salt": null,
+      "price": 260,
+      "calorie": 7,
+      "salt": 0.0,
       "category": "side",
       "covers": [
-        "side"
+        "salad"
       ],
-      "requires": null,
+      "requires": "main",
       "flags": {
         "alcohol": false,
         "dessert": false,
@@ -1152,19 +1976,21 @@
       "available": true
     },
     {
-      "id": "sweets050002",
+      "id": "side-soup",
       "code": null,
-      "name": "コーヒーゼリーシェーキ",
+      "name": "特製スープ",
       "nameEn": null,
-      "price": 350,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
-      "covers": [],
-      "requires": null,
+      "price": 230,
+      "calorie": 17,
+      "salt": 1.2,
+      "category": "side",
+      "covers": [
+        "soup"
+      ],
+      "requires": "main",
       "flags": {
         "alcohol": false,
-        "dessert": true,
+        "dessert": false,
         "drinkBar": false,
         "lunch": false,
         "topping": false,
@@ -1174,85 +2000,267 @@
       "available": true
     },
     {
-      "id": "sweets050001-s",
+      "id": "topping-hamburg-100",
       "code": null,
-      "name": "シェーキ バニラ（S）",
+      "name": "トッピング ハンバーグ 100g（オニオンソース付き）",
       "nameEn": null,
-      "price": 240,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
-      "covers": [],
-      "requires": null,
+      "price": 480,
+      "calorie": 316,
+      "salt": 1.1,
+      "category": "topping",
+      "covers": [
+        "hamburg_topping"
+      ],
+      "requires": "main",
       "flags": {
         "alcohol": false,
-        "dessert": true,
+        "dessert": false,
         "drinkBar": false,
         "lunch": false,
-        "topping": false,
+        "topping": true,
         "limited": false,
         "takeoutOnly": false
       },
       "available": true
     },
     {
-      "id": "sweets050001-m",
+      "id": "topping-hamburg-150",
       "code": null,
-      "name": "シェーキ バニラ（M）",
+      "name": "トッピング ハンバーグ 150g（オニオンソース付き）",
       "nameEn": null,
-      "price": 320,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
-      "covers": [],
-      "requires": null,
+      "price": 710,
+      "calorie": 468,
+      "salt": 1.7,
+      "category": "topping",
+      "covers": [
+        "hamburg_topping"
+      ],
+      "requires": "main",
       "flags": {
         "alcohol": false,
-        "dessert": true,
+        "dessert": false,
         "drinkBar": false,
         "lunch": false,
-        "topping": false,
+        "topping": true,
         "limited": false,
         "takeoutOnly": false
       },
       "available": true
     },
     {
-      "id": "sweets050004",
+      "id": "topping-broccoli",
       "code": null,
-      "name": "チュロ",
-      "nameEn": null,
-      "price": 240,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
-      "covers": [],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": true,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "sweets050004-half",
-      "code": null,
-      "name": "チュロ（ハーフ）",
+      "name": "ブロッコリー",
       "nameEn": null,
       "price": 150,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
+      "calorie": 18,
+      "salt": 0.0,
+      "category": "topping",
       "covers": [],
-      "requires": null,
+      "requires": "main",
       "flags": {
         "alcohol": false,
-        "dessert": true,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": true,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "topping-onion-slice",
+      "code": null,
+      "name": "オニオンスライス",
+      "nameEn": null,
+      "price": 150,
+      "calorie": 20,
+      "salt": 0.0,
+      "category": "topping",
+      "covers": [],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": true,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "topping-corn",
+      "code": null,
+      "name": "コーン",
+      "nameEn": null,
+      "price": 150,
+      "calorie": 50,
+      "salt": 0.4,
+      "category": "topping",
+      "covers": [],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": true,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "topping-carrot",
+      "code": null,
+      "name": "キャロット",
+      "nameEn": null,
+      "price": 150,
+      "calorie": 31,
+      "salt": 0.1,
+      "category": "topping",
+      "covers": [],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": true,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "topping-mashed-potato",
+      "code": null,
+      "name": "マッシュポテト",
+      "nameEn": null,
+      "price": 180,
+      "calorie": 57,
+      "salt": 0.3,
+      "category": "topping",
+      "covers": [],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": true,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "topping-curry",
+      "code": null,
+      "name": "カレールー",
+      "nameEn": null,
+      "price": 270,
+      "calorie": 135,
+      "salt": 1.6,
+      "category": "topping",
+      "covers": [],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": true,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "topping-cheese-sauce",
+      "code": null,
+      "name": "チーズソース",
+      "nameEn": null,
+      "price": 180,
+      "calorie": 112,
+      "salt": 1.1,
+      "category": "topping",
+      "covers": [],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": true,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "topping-onion-sauce",
+      "code": null,
+      "name": "オニオンソース",
+      "nameEn": null,
+      "price": 150,
+      "calorie": 37,
+      "salt": 1.7,
+      "category": "topping",
+      "covers": [],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": true,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "topping-ponzu",
+      "code": null,
+      "name": "和風おろしポン酢",
+      "nameEn": null,
+      "price": 150,
+      "calorie": 27,
+      "salt": 1.5,
+      "category": "topping",
+      "covers": [],
+      "requires": "main",
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": true,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "drink-beer-m",
+      "code": null,
+      "name": "生ビール（中）",
+      "nameEn": null,
+      "price": 690,
+      "calorie": 128,
+      "salt": 0.0,
+      "category": "alcohol",
+      "covers": [
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": true,
+        "dessert": false,
         "drinkBar": false,
         "lunch": false,
         "topping": false,
@@ -1262,35 +2270,229 @@
       "available": true
     },
     {
-      "id": "sweets050005",
+      "id": "drink-beer-s",
       "code": null,
-      "name": "チョコチャンククッキー",
+      "name": "生ビール（小）",
+      "nameEn": null,
+      "price": 460,
+      "calorie": 72,
+      "salt": 0.0,
+      "category": "alcohol",
+      "covers": [
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": true,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "drink-highball",
+      "code": null,
+      "name": "ハイボール",
+      "nameEn": null,
+      "price": 540,
+      "calorie": 75,
+      "salt": 0.0,
+      "category": "alcohol",
+      "covers": [
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": true,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "drink-nonalcohol-beer",
+      "code": null,
+      "name": "ノンアルコールビール",
+      "nameEn": null,
+      "price": 500,
+      "calorie": 40,
+      "salt": 0.0,
+      "category": "alcohol",
+      "covers": [
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": true,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "lunch-wine",
+      "code": null,
+      "name": "ランチ グラスワイン（赤/白）",
+      "nameEn": null,
+      "price": 500,
+      "calorie": 88,
+      "salt": 0.0,
+      "category": "alcohol",
+      "covers": [
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": true,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": true,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "drink-wine",
+      "code": null,
+      "name": "グラスワイン（赤/白）",
+      "nameEn": null,
+      "price": 620,
+      "calorie": 88,
+      "salt": 0.0,
+      "category": "alcohol",
+      "covers": [
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": true,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "drink-kurooolong",
+      "code": null,
+      "name": "サントリー黒烏龍茶",
+      "nameEn": null,
+      "price": 430,
+      "calorie": 0,
+      "salt": 0.1,
+      "category": "drink",
+      "covers": [
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "drink-ikinari-oolong",
+      "code": null,
+      "name": "いきなりブランド黒烏龍茶",
+      "nameEn": null,
+      "price": 430,
+      "calorie": 10,
+      "salt": 0.1,
+      "category": "drink",
+      "covers": [
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "drink-redbull",
+      "code": null,
+      "name": "レッドブル",
+      "nameEn": null,
+      "price": 430,
+      "calorie": 118,
+      "salt": 0.5,
+      "category": "drink",
+      "covers": [
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "drink-cola",
+      "code": null,
+      "name": "コカ・コーラ",
+      "nameEn": null,
+      "price": 300,
+      "calorie": 113,
+      "salt": 0.0,
+      "category": "drink",
+      "covers": [
+        "drink"
+      ],
+      "requires": null,
+      "flags": {
+        "alcohol": false,
+        "dessert": false,
+        "drinkBar": false,
+        "lunch": false,
+        "topping": false,
+        "limited": false,
+        "takeoutOnly": false
+      },
+      "available": true
+    },
+    {
+      "id": "drink-orange",
+      "code": null,
+      "name": "オレンジドリンク",
       "nameEn": null,
       "price": 240,
-      "calorie": null,
-      "salt": null,
-      "category": "sweets",
-      "covers": [],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": true,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink22",
-      "code": null,
-      "name": "コーンスープ",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
+      "calorie": 66,
+      "salt": 0.1,
       "category": "drink",
       "covers": [
         "drink"
@@ -1308,1144 +2510,16 @@
       "available": true
     },
     {
-      "id": "drink01-s",
+      "id": "drink-calpis",
       "code": null,
-      "name": "ホットコーヒー（S）",
+      "name": "カルピスウォーター",
       "nameEn": null,
-      "price": 190,
-      "calorie": null,
-      "salt": null,
+      "price": 300,
+      "calorie": 138,
+      "salt": 0.1,
       "category": "drink",
       "covers": [
         "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink01-m",
-      "code": null,
-      "name": "ホットコーヒー（M）",
-      "nameEn": null,
-      "price": 320,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink02-s",
-      "code": null,
-      "name": "ホットカフェオレ（S）",
-      "nameEn": null,
-      "price": 250,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink02-m",
-      "code": null,
-      "name": "ホットカフェオレ（M）",
-      "nameEn": null,
-      "price": 370,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink03-s",
-      "code": null,
-      "name": "アイスコーヒー（S）",
-      "nameEn": null,
-      "price": 190,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink03-m",
-      "code": null,
-      "name": "アイスコーヒー（M）",
-      "nameEn": null,
-      "price": 320,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink03-l",
-      "code": null,
-      "name": "アイスコーヒー（L）",
-      "nameEn": null,
-      "price": 370,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink04-s",
-      "code": null,
-      "name": "アイスカフェオレ（S）",
-      "nameEn": null,
-      "price": 250,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink04-m",
-      "code": null,
-      "name": "アイスカフェオレ（M）",
-      "nameEn": null,
-      "price": 370,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink04-l",
-      "code": null,
-      "name": "アイスカフェオレ（L）",
-      "nameEn": null,
-      "price": 420,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink05",
-      "code": null,
-      "name": "ダージリンホットティー",
-      "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink06-s",
-      "code": null,
-      "name": "アールグレイアイスティー（S）",
-      "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink06-m",
-      "code": null,
-      "name": "アールグレイアイスティー（M）",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink06-l",
-      "code": null,
-      "name": "アールグレイアイスティー（L）",
-      "nameEn": null,
-      "price": 350,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink07-s",
-      "code": null,
-      "name": "ペプシコーラ（S）",
-      "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink07-m",
-      "code": null,
-      "name": "ペプシコーラ（M）",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink07-l",
-      "code": null,
-      "name": "ペプシコーラ（L）",
-      "nameEn": null,
-      "price": 350,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink08-s",
-      "code": null,
-      "name": "ペプシ ゼロ（S）",
-      "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink08-m",
-      "code": null,
-      "name": "ペプシ ゼロ（M）",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink08-l",
-      "code": null,
-      "name": "ペプシ ゼロ（L）",
-      "nameEn": null,
-      "price": 350,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink09-s",
-      "code": null,
-      "name": "メロンソーダ（S）",
-      "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink09-m",
-      "code": null,
-      "name": "メロンソーダ（M）",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink09-l",
-      "code": null,
-      "name": "メロンソーダ（L）",
-      "nameEn": null,
-      "price": 350,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink10-s",
-      "code": null,
-      "name": "ゆずレモンソーダ（S）",
-      "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink10-m",
-      "code": null,
-      "name": "ゆずレモンソーダ（M）",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink10-l",
-      "code": null,
-      "name": "ゆずレモンソーダ（L）",
-      "nameEn": null,
-      "price": 350,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink25-s",
-      "code": null,
-      "name": "ジンジャーエール（S）",
-      "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink25-m",
-      "code": null,
-      "name": "ジンジャーエール（M）",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink25-l",
-      "code": null,
-      "name": "ジンジャーエール（L）",
-      "nameEn": null,
-      "price": 350,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink11-s",
-      "code": null,
-      "name": "まろやか緑茶（S）",
-      "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink11-m",
-      "code": null,
-      "name": "まろやか緑茶（M）",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink11-l",
-      "code": null,
-      "name": "まろやか緑茶（L）",
-      "nameEn": null,
-      "price": 350,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink12-s",
-      "code": null,
-      "name": "なっちゃんオレンジ（S）",
-      "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink12-m",
-      "code": null,
-      "name": "なっちゃんオレンジ（M）",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink12-l",
-      "code": null,
-      "name": "なっちゃんオレンジ（L）",
-      "nameEn": null,
-      "price": 350,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink14",
-      "code": null,
-      "name": "ミルク",
-      "nameEn": null,
-      "price": 320,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink15",
-      "code": null,
-      "name": "野菜生活100オリジナル",
-      "nameEn": null,
-      "price": 250,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink16",
-      "code": null,
-      "name": "100％アップルジュース",
-      "nameEn": null,
-      "price": 250,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "drink17",
-      "code": null,
-      "name": "100％ぶどうジュース",
-      "nameEn": null,
-      "price": 250,
-      "calorie": null,
-      "salt": null,
-      "category": "drink",
-      "covers": [
-        "drink"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "morning32",
-      "code": null,
-      "name": "モーニングエッグマフィン",
-      "nameEn": null,
-      "price": 440,
-      "calorie": null,
-      "salt": null,
-      "category": "morning",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "morning31",
-      "code": null,
-      "name": "モーニングマフィン",
-      "nameEn": null,
-      "price": 340,
-      "calorie": null,
-      "salt": null,
-      "category": "morning",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "morning37",
-      "code": null,
-      "name": "シンプルマフィン",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "morning",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "morning02",
-      "code": null,
-      "name": "ソーセージエッグマフィン",
-      "nameEn": null,
-      "price": 390,
-      "calorie": null,
-      "salt": null,
-      "category": "morning",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "morning01",
-      "code": null,
-      "name": "ソーセージマフィン",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "morning",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "morning29",
-      "code": null,
-      "name": "モーニングハンバーガー",
-      "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "morning",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "morning26",
-      "code": null,
-      "name": "ベーコンエッグサンド",
-      "nameEn": null,
-      "price": 290,
-      "calorie": null,
-      "salt": null,
-      "category": "morning",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "morning25",
-      "code": null,
-      "name": "BLTエッグサンド",
-      "nameEn": null,
-      "price": 390,
-      "calorie": null,
-      "salt": null,
-      "category": "morning",
-      "covers": [
-        "burger"
-      ],
-      "requires": null,
-      "flags": {
-        "alcohol": false,
-        "dessert": false,
-        "drinkBar": false,
-        "lunch": false,
-        "topping": false,
-        "limited": false,
-        "takeoutOnly": false
-      },
-      "available": true
-    },
-    {
-      "id": "morning33",
-      "code": null,
-      "name": "ハッシュポテト",
-      "nameEn": null,
-      "price": 220,
-      "calorie": null,
-      "salt": null,
-      "category": "morning",
-      "covers": [
-        "side"
       ],
       "requires": null,
       "flags": {

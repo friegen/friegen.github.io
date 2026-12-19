@@ -21,9 +21,9 @@
     },
     {
       "id": "ikinari-steak",
-      "latest": "2026.11.23",
-      "url": "ikinari-steak/menu-2026.11.23.json",
-      "sha256": "e8d00826475cc1801e66bb49e2be581c17750a02433b5e5cfff51f7cc01775a5"
+      "latest": "2026.12.19",
+      "url": "ikinari-steak/menu-2026.12.19.json",
+      "sha256": "b0e469343788f8542d3912006c3091e676c4dade28244e2dad11ea85eebd7d1f"
     },
     {
       "id": "joyfull",
@@ -45,21 +45,21 @@
     },
     {
       "id": "ootoya",
-      "latest": "2026.12.09",
-      "url": "ootoya/menu-2026.12.09.json",
-      "sha256": "280a9d4874c93e27b39b746c22f56c2e2b94826525a9e212e489e5cadfbdff93"
+      "latest": "2026.12.19",
+      "url": "ootoya/menu-2026.12.19.json",
+      "sha256": "0360b0f1f734a3326690073fa8d61022547ca3205b1d3966db34bcf5bd718a6d"
     },
     {
       "id": "saizeriya",
-      "latest": "2026.11.25",
-      "url": "saizeriya/menu-2026.11.25.json",
-      "sha256": "2239eccb1b03cb4003a9cb1debf38be6d11246713c5a798abebbb993123cb22c"
+      "latest": "2026.12.19",
+      "url": "saizeriya/menu-2026.12.19.json",
+      "sha256": "d07511f228e79e32d1dd0d0b8043320897e87c4b4a7cb883f6bb4e60f0444d05"
     },
     {
       "id": "zetteria",
-      "latest": "2026.12.09",
-      "url": "zetteria/menu-2026.12.09.json",
-      "sha256": "c04b5150496b14e663bdd736a87c0805c7f882c2c374e64087ce2143bd29a526"
+      "latest": "2026.12.19",
+      "url": "zetteria/menu-2026.12.19.json",
+      "sha256": "eb3441eb8a65afbae59e9bdbdb1cbc363fff1facd0e4c462732995c350ea365d"
     }
   ]
 }
