@@ -7,7 +7,7 @@ image: /assets/og/irodori-notes-privacy.jpg
 
 # いろどりメモ プライバシーポリシー
 
-最終更新日: 2026年11月24日
+最終更新日: 2026年12月23日
 
 本アプリの開発者（以下「私たち」）は、Android・iOS（iPhone）アプリ「いろどりメモ」（以下「本アプリ」）における利用者の情報の取り扱いについて、以下のとおり定めます。
 
@@ -52,20 +52,38 @@ iPhone では、他社のアプリやウェブサイトを横断したトラッ�
 ## 5. 第三者への提供
 上記の広告配信のための Google による情報の収集を除き、利用者の情報を第三者に提供することはありません。
 
-## 6. 子どもの利用
+## 6. 情報の安全な取り扱い
+- メモ、フォルダ、設定は、端末の中の本アプリ専用の領域に保存されます。この領域は、ほかのアプリから読めないように OS が保護しています。
+- 私たちは、利用者のメモを受け取ったり保管したりするサーバーを持っていません。
+- 広告のために Google が収集する情報は、暗号化された通信（TLS）で送信されます。
+- メモやフォルダのロックは、認証するまで中身を画面に表示しない機能です。保存しているデータを暗号化するものではありません。端末を他の人に使われないよう、端末の画面ロックもあわせて設定することをおすすめします。
+- メモを出力・共有したときは、利用者が選んだアプリや相手に内容が渡ります。渡した後の取り扱いは、そのアプリや相手によります。
+
+## 7. 情報の保存期間と削除
+- メモ、フォルダ、設定: 利用者が削除するまで、端末の中に保存されます。
+- 削除したメモとフォルダ: ゴミ箱に30日間残り、その後、本アプリを起動したときに完全に削除されます。30日たつ前でも、本アプリの「設定」＞「ゴミ箱」から、いつでも完全に削除できます。
+- 出力したファイル: 共有するために本アプリの中に一時的に作り、次に出力するときに削除します。
+- すべてのデータの削除: 本アプリを端末から削除（アンインストール）すると、端末の中のメモ、フォルダ、設定はすべて削除されます。
+- バックアップ: 本アプリを削除しても、端末のバックアップ（上の 2）に保存された分は残ることがあります。Google ドライブ、iCloud、Mac や PC のバックアップの管理画面から、利用者が削除できます。
+- 広告のための情報: Google が、[Google のデータ保持に関するポリシー](https://policies.google.com/technologies/retention)に従って保存・削除します。
+- お問い合わせの内容: お問い合わせのときに受け取ったメールアドレスと内容は、返信と対応のためだけに使い、必要がなくなったら削除します。
+
+メモの内容は私たちの手元にないため、利用者に代わって私たちが削除したり、元に戻したりすることはできません。
+
+## 8. 子どもの利用
 本アプリは、13歳未満の子どもを対象としたものではありません。
 
-## 7. 本ポリシーの変更
+## 9. 本ポリシーの変更
 本ポリシーの内容は、必要に応じて変更することがあります。変更した場合は、このページでお知らせします。
 
-## 8. お問い合わせ
+## 10. お問い合わせ
 本ポリシーに関するお問い合わせは、Google Play または App Store の本アプリのページに記載している開発者の連絡先までご連絡ください。
 
 ---
 
 # Irodori Notes Privacy Policy
 
-Last updated: November 24, 2026
+Last updated: December 23, 2026
 
 The developer of the Android and iOS (iPhone) app "Irodori Notes" (the "App", "we") explains below how the App handles user information.
 
@@ -110,11 +128,29 @@ You can limit ad personalization by:
 ## 5. Sharing with third parties
 Except for the collection of information by Google for advertising described above, we do not share your information with third parties.
 
-## 6. Children
+## 6. How we keep information secure
+- Notes, folders, and settings are stored in the App's private storage area on your device. Your device's operating system protects this area so that other apps cannot read it.
+- We do not operate any server that receives or stores your notes.
+- Information that Google collects for advertising is sent over an encrypted connection (TLS).
+- Locking a note or folder hides its contents on screen until you authenticate. It does not encrypt the stored data. We recommend that you also set a screen lock on your device to keep others from using it.
+- When you export or share a note, its contents are passed to the app or person you choose. How they are handled after that depends on that app or person.
+
+## 7. Data retention and deletion
+- Notes, folders, and settings: Kept on your device until you delete them.
+- Deleted notes and folders: Kept in the Trash for 30 days, then permanently deleted the next time you start the App. You can also permanently delete them at any time before that from Settings > Trash in the App.
+- Exported files: Created temporarily inside the App for sharing, and deleted the next time you export.
+- Deleting all data: Uninstalling the App deletes all notes, folders, and settings from your device.
+- Backups: Data saved in your device's backup (see section 2) may remain after you uninstall the App. You can delete it from the backup settings of Google Drive, iCloud, or your Mac or PC.
+- Advertising information: Retained and deleted by Google under [Google's data retention policy](https://policies.google.com/technologies/retention).
+- Inquiries: If you contact us, we use your email address and message only to reply and resolve your inquiry, and delete them when they are no longer needed.
+
+Because we do not have the contents of your notes, we cannot delete or restore them on your behalf.
+
+## 8. Children
 The App is not directed at children under the age of 13.
 
-## 7. Changes to this policy
+## 9. Changes to this policy
 We may update this policy when necessary. Any changes will be posted on this page.
 
-## 8. Contact
+## 10. Contact
 If you have any questions about this policy, please contact us using the developer contact information shown on the App's Google Play or App Store page.
