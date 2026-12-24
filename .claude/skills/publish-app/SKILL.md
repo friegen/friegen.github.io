@@ -19,14 +19,14 @@ description: friegen.github.io にアプリを載せる・公開の状態を変�
 4. アプリのフォルダの決まりは `.claude/rules/<アプリ>.md`（paths 付き）に書き、`CLAUDE.md` の案内表に1行足す（フォルダの中に .md のメモを置かない。公開される）
 
 ## B. iOS 版が App Store で公開されたとき
-いま未公開（審査中）なのは、片思いチェッカー for Bluesky の iOS 版（いろどりメモは 2026-12-24 に公開済み。紹介ページの App Store のボタンだけ未対応）。App Store の URL（`https://apps.apple.com/jp/app/id…`）をユーザーにもらう。
+いま未公開（審査中）なのは、片思いチェッカー for Bluesky の iOS 版（いろどりメモは 2026-12-24 に公開済み）。App Store の URL（`https://apps.apple.com/jp/app/id…`）をユーザーにもらう。
 
 1. iOS 版のページの先頭の設定から `sitemap: false` と、その理由のコメントを消す
    - いろどりメモ: `irodori-notes/support-ios.md`（プライバシーポリシーは Android 版と共通の `privacy-policy.md` で、もう公開されている）
    - 片思いチェッカー: `kataomoi-bluesky/privacy-policy-ios.md`・`kataomoi-bluesky/support-ios.md`
 2. トップページのカードに、`iOS` のタグ・App Store のボタン・iOS 版のサポート（とプライバシーポリシー）へのリンクを足す（ごはん屋さんのカードが見本）
 3. 紹介ページにも App Store のボタンを足す
-   - いろどりメモ: 手で直さない。memo_android の `tools/lp/build.py` を直して作り直す（`.claude/rules/irodori-notes.md`）
+   - いろどりメモ（済み）: memo_android の `tools/lp/build.py` の `APP_STORE_ID` で出している（`.claude/rules/irodori-notes.md`）
    - 片思いチェッカー: `kataomoi-bluesky/index.html` を手で直す
    - ごはん屋さん（済み）: gohan_android の `build.py` の `APP_STORE_URL` で出している
 4. `CLAUDE.md`（作業の決まり）と `.claude/rules/<アプリ>.md` の「未公開」の記述を直し、この節の「いま未公開」も直す
