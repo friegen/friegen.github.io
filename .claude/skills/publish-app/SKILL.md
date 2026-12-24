@@ -19,7 +19,7 @@ description: friegen.github.io にアプリを載せる・公開の状態を変�
 4. アプリのフォルダの決まりは `.claude/rules/<アプリ>.md`（paths 付き）に書き、`CLAUDE.md` の案内表に1行足す（フォルダの中に .md のメモを置かない。公開される）
 
 ## B. iOS 版が App Store で公開されたとき
-いま未公開（審査中）なのは、いろどりメモと片思いチェッカー for Bluesky の iOS 版。App Store の URL（`https://apps.apple.com/jp/app/id…`）をユーザーにもらう。
+いま未公開（審査中）なのは、片思いチェッカー for Bluesky の iOS 版（いろどりメモは 2026-12-24 に公開済み。紹介ページの App Store のボタンだけ未対応）。App Store の URL（`https://apps.apple.com/jp/app/id…`）をユーザーにもらう。
 
 1. iOS 版のページの先頭の設定から `sitemap: false` と、その理由のコメントを消す
    - いろどりメモ: `irodori-notes/support-ios.md`（プライバシーポリシーは Android 版と共通の `privacy-policy.md` で、もう公開されている）

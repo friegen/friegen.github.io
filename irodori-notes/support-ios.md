@@ -1,6 +1,4 @@
 ---
-# iOS 版は未公開なので、公開するまで検索に出さない（トップページからもリンクしていない）
-sitemap: false
 title: いろどりメモ（iOS 版）サポート / Irodori Notes (iOS) Support
 ---
 

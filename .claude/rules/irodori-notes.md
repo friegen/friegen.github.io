@@ -4,7 +4,8 @@ paths:
 ---
 # いろどりメモ（Irodori Notes）（`irodori-notes/`）
 
-Android 版は公開済み（https://play.google.com/store/apps/details?id=xyz.friegen.memo ）。**iOS 版は未公開（審査中）**。
+Android 版は公開済み（https://play.google.com/store/apps/details?id=xyz.friegen.memo ）。iOS 版も 2026-12-24 に App Store で公開した（https://apps.apple.com/jp/app/id6839061076 ）。トップページのカードに App Store のボタンとサポート（iOS）へのリンクがある。
+- 紹介ページには、まだ App Store のボタンがない（memo_android の `tools/lp/build.py` に足して作り直す必要がある）
 
 ## 紹介ページ（手で直さない）
 - `index.html`・言語のフォルダ・`assets/` は、`friegen/memo_android` の `tools/lp/build.py` が、ストアの説明文（`store/listing/`）とスクリーンショット（`store/screens/`・`store/<lang>/`）から作る。見た目は `tools/lp/style.css`・`main.js`、ボタンなどの決まった文言は `build.py` の `UI`（9言語）
@@ -16,6 +17,6 @@ Android 版は公開済み（https://play.google.com/store/apps/details?id=xyz.f
 ## 手書きのページ
 - `privacy-policy.md`: 日本語と英語（英語は `#irodori-notes-privacy-policy`）。Android 版と iOS 版の共通のページ（アプリはどちらも `privacy-policy.html` を開く）。元の原稿は memo_ios の `docs/privacy-policy.md`。直すときは memo_android・memo_ios の `docs/privacy-policy.md` もそろえる
 - `support-ios.md`: iOS 版のサポート（App Store の「サポート URL」。日本語と英語）
-  - **iOS 版は未公開**なので `sitemap: false` で、トップページからリンクしない。公開されたら skill `publish-app`
+  - iOS 版の公開（2026-12-24）で `sitemap: false` を外し、トップページのカードからリンクしている
   - メールアドレス（`friegen.apps@gmail.com`。片思いチェッカーの `support-ios.md` と同じ）が書いてある
   - アプリの画面の文言・設定の項目が変わったら、このページも直す
